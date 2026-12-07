@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Daily Plan" />
   <title>Daily_Plan — 일정 · 운동 · 체중 관리</title>
-  <!-- 동적 PWA 아이콘 및 매니페스트 등록 -->
+  <!-- 인라인 SVG 아이콘 및 PWA 매니페스트 등록 -->
   <script>
     (function registerInlinePwaAssets() {
       try {
@@ -178,7 +178,6 @@
       box-shadow: 0 8px 22px rgba(2, 6, 23, 0.32);
     }
 
-    /* 일정 탭 최상단 Daily_Plan 헤더 배너 */
     .schedule-brand-hero {
       background: linear-gradient(135deg, #1b2f4b 0%, #162238 55%, #192d3f 100%);
       border: 1px solid var(--accent-sky-border);
@@ -574,11 +573,60 @@
       border-top: 1px solid var(--border-soft);
     }
 
-    .inline-add-controls {
+    .edit-mode-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-gold-bg);
+      border: 1px solid var(--accent-gold-border);
+      color: var(--accent-gold);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .inline-add-top-row {
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
+      grid-template-columns: 1fr auto;
       gap: 8px;
       align-items: center;
+    }
+
+    .time-range-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .time-slot-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .time-slot-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .time-slot-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .error-inline-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-coral);
+      margin: 0;
     }
 
     input, select, textarea {
@@ -587,7 +635,7 @@
       border: 1px solid var(--border-calm);
       border-radius: 12px;
       padding: 10px 11px;
-      font-size: 16px;
+      font-size: 15px;
       width: 100%;
       font-variant-numeric: tabular-nums;
       touch-action: manipulation;
@@ -610,15 +658,26 @@
       border-radius: 15px;
       padding: 13px 14px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: 10px;
       cursor: pointer;
+    }
+
+    .task-card.editing-target {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
     }
 
     .task-card.cat-업무 { border-left: 4px solid var(--accent-gold); }
     .task-card.cat-일상 { border-left: 4px solid var(--accent-mint); }
     .task-card.cat-운동 { border-left: 4px solid var(--accent-sky); }
+
+    .task-card-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
     .task-title {
       font-size: 15px;
@@ -641,22 +700,15 @@
       flex-wrap: wrap;
     }
 
-    .task-actions-inline {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
     .status-badge {
       border: 1px solid var(--accent-sky-border);
       background: var(--accent-sky-bg);
       color: var(--accent-sky);
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .status-badge.done {
@@ -665,12 +717,32 @@
       color: var(--accent-mint);
     }
 
+    .task-drawer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .edit-act-btn {
+      border: 1px solid var(--accent-gold-border);
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .icon-del-btn {
       border: 1px solid var(--accent-coral-border);
       background: var(--accent-coral-bg);
       color: var(--accent-coral);
       border-radius: 10px;
-      padding: 6px 9px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
@@ -687,7 +759,7 @@
       line-height: 1.5;
     }
 
-    /* 탭 2: 운동 (러닝 / 걷기) & 카카오맵 */
+    /* 탭 2: 운동 (걷기 / 러닝) & 카카오맵 */
     .workout-type-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1068,7 +1140,7 @@
         <span>일정</span>
       </button>
       <button type="button" class="nav-btn" id="nav-workout" onclick="switchTab('workout')">
-        <span class="nav-icon">🏃</span>
+        <span class="nav-icon">🚶</span>
         <span>운동</span>
       </button>
       <button type="button" class="nav-btn" id="nav-weight" onclick="switchTab('weight')">
@@ -1092,44 +1164,26 @@
     </div>
   </div>
 
-  <!-- 일정 수정/관리 모달 -->
-  <div class="modal-backdrop" id="task-edit-modal" role="dialog" aria-modal="true" aria-labelledby="task-edit-modal-title">
-    <div class="modal-card">
-      <div>
-        <h3 id="task-edit-modal-title" style="margin:0;font-size:17px;">일정 관리</h3>
-        <p id="task-edit-modal-date" class="section-sub" style="margin-top:4px;"></p>
-      </div>
-      <input type="text" id="task-edit-title-input" placeholder="일정 제목 입력" />
-      <div class="input-row">
-        <select id="task-edit-cat-select" aria-label="카테고리">
-          <option value="업무">업무</option>
-          <option value="일상">일상</option>
-          <option value="운동">운동</option>
-        </select>
-        <input type="time" id="task-edit-time-input" aria-label="시간" />
-      </div>
-      <div class="action-row" style="justify-content:space-between;">
-        <button type="button" class="danger-btn" id="task-edit-delete-btn">삭제</button>
-        <div class="action-row">
-          <button type="button" class="sec-btn" id="task-edit-toggle-btn">완료/예정 전환</button>
-          <button type="button" class="primary-btn" id="task-edit-save-btn">저장</button>
-        </div>
-      </div>
-      <button type="button" class="sec-btn" style="width:100%;" onclick="closeModal('task-edit-modal')">닫기</button>
-    </div>
-  </div>
-
-  <!-- 체중·목표·키 입력 모달 -->
+  <!-- 체중·목표·키 입력 모달 (날짜 및 오전/오후 선택 지원) -->
   <div class="modal-backdrop" id="metric-edit-modal" role="dialog" aria-modal="true" aria-labelledby="metric-edit-title">
     <div class="modal-card">
       <div>
         <h3 id="metric-edit-title" style="margin:0;font-size:17px;">입력</h3>
         <p id="metric-edit-sub" class="section-sub" style="margin-top:4px;"></p>
       </div>
+      <div id="metric-date-group" style="display:none;flex-direction:column;gap:4px;">
+        <label for="metric-date-input" class="time-slot-label">날짜 선택</label>
+        <input type="date" id="metric-date-input" aria-label="체중 기록 날짜" />
+      </div>
+      <div id="metric-ampm-group" class="input-row" style="display:none;">
+        <button type="button" id="ampm-am-btn" class="sec-btn" style="flex:1;" onclick="selectModalAmPm('AM')">오전</button>
+        <button type="button" id="ampm-pm-btn" class="sec-btn" style="flex:1;" onclick="selectModalAmPm('PM')">오후</button>
+      </div>
       <div class="input-row">
         <input type="number" step="0.1" id="metric-edit-input" aria-label="수치 입력" />
         <span id="metric-edit-unit" style="font-size:14px;font-weight:700;color:var(--text-secondary);">kg</span>
       </div>
+      <p id="metric-edit-error" class="error-inline-text" style="display:none;"></p>
       <div class="action-row" style="justify-content:flex-end;">
         <button type="button" class="sec-btn" onclick="closeModal('metric-edit-modal')">취소</button>
         <button type="button" class="primary-btn mint" id="metric-edit-save-btn">저장</button>
@@ -1138,20 +1192,19 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'dailyplan_v3_empty';
+    const STORAGE_KEY = 'dailyplan_v6_complete';
     const KAKAO_APP_KEY = 'c7812d9039ab233b0a8b9f6d1512d2a8';
     const KAKAO_SDK_URL = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_APP_KEY}&autoload=false`;
     const DEFAULT_CENTER = { lat: 37.5665, lng: 126.9780 };
 
-    // 운동 종목은 러닝과 걷기 두 가지만 제공
+    // 걷기 기본, 러닝과 함께 제공
     const WORKOUT_TYPES = [
-      { id: 'running', label: '러닝', icon: '🏃', met: 8.8, distFactor: 1.03 },
-      { id: 'walking', label: '걷기', icon: '🚶', met: 4.0, distFactor: 0.56 }
+      { id: 'walking', label: '걷기', icon: '🚶', met: 4.0, distFactor: 0.56 },
+      { id: 'running', label: '러닝', icon: '🏃', met: 8.8, distFactor: 1.03 }
     ];
 
-    // 대한민국 2026년 · 2027년 공휴일 및 대체공휴일 데이터
+    // 대한민국 공휴일 및 대체공휴일 데이터
     const KOREAN_HOLIDAYS_BY_DATE = {
-      // 2026년 대한민국 공휴일 및 대체공휴일
       '2026-01-01': '신정',
       '2026-02-16': '설날 연휴',
       '2026-02-17': '설날',
@@ -1175,7 +1228,6 @@
       '2026-10-09': '한글날',
       '2026-12-25': '크리스마스',
 
-      // 2027년 대한민국 공휴일 및 대체공휴일
       '2027-01-01': '신정',
       '2027-02-06': '설날 연휴',
       '2027-02-07': '설날',
@@ -1227,6 +1279,7 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
+    // 모든 입력값 및 선택값은 빈 상태('') 또는 미선택('')으로 시작
     function createEmptyState() {
       const now = new Date();
       return {
@@ -1235,15 +1288,28 @@
         calendarMonth: now.getMonth() + 1,
         selectedDate: getTodayIso(),
         draftTitle: '',
-        draftCategory: '업무',
-        draftTime: '09:00',
+        draftCategory: '',
+        draftStartHour: '',
+        draftStartMinute: '',
+        draftEndHour: '',
+        draftEndMinute: '',
+        editingScheduleId: null,
+        scheduleError: '',
+        expandedTaskId: null,
         tasks: [],
-        workoutType: 'running',
+        workoutType: 'walking',
         workoutStatus: 'idle',
         elapsedSeconds: 0,
         distanceKm: 0,
-        liveCoords: [],
-        selectedWorkoutRecordId: null,
+        liveCoordsByType: {
+          walking: [],
+          running: []
+        },
+        selectedWorkoutRecordIdByType: {
+          walking: null,
+          running: null
+        },
+        activeDeleteWorkoutId: null,
         gpsStatus: 'GPS 대기 중',
         workoutRecords: [],
         targetWeightKg: null,
@@ -1251,7 +1317,9 @@
         heightCm: null,
         weightHistory: [],
         weightReportPeriod: 'daily',
-        activeDeleteWeightId: null
+        activeDeleteWeightId: null,
+        modalAmPm: '',
+        modalDate: ''
       };
     }
 
@@ -1267,7 +1335,6 @@
     let kakaoLoadError = false;
     let kakaoScriptPromise = null;
 
-    let editingTaskId = null;
     let editingMetricField = null;
 
     function loadState() {
@@ -1283,14 +1350,19 @@
           calendarMonth: (Number(parsed.calendarMonth) >= 1 && Number(parsed.calendarMonth) <= 12) ? Number(parsed.calendarMonth) : base.calendarMonth,
           selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(parsed.selectedDate || '') ? parsed.selectedDate : base.selectedDate,
           tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-          workoutType: WORKOUT_TYPES.some(t => t.id === parsed.workoutType) ? parsed.workoutType : 'running',
+          workoutType: WORKOUT_TYPES.some(t => t.id === parsed.workoutType) ? parsed.workoutType : 'walking',
           workoutRecords: Array.isArray(parsed.workoutRecords) ? parsed.workoutRecords : [],
           targetWeightKg: typeof parsed.targetWeightKg === 'number' && !Number.isNaN(parsed.targetWeightKg) ? parsed.targetWeightKg : null,
           weightKg: typeof parsed.weightKg === 'number' && !Number.isNaN(parsed.weightKg) ? parsed.weightKg : null,
           heightCm: typeof parsed.heightCm === 'number' && !Number.isNaN(parsed.heightCm) ? parsed.heightCm : null,
           weightHistory: Array.isArray(parsed.weightHistory) ? parsed.weightHistory : [],
           weightReportPeriod: ['daily', 'weekly', 'monthly'].includes(parsed.weightReportPeriod) ? parsed.weightReportPeriod : 'daily',
-          activeDeleteWeightId: null
+          activeDeleteWeightId: null,
+          activeDeleteWorkoutId: null,
+          expandedTaskId: null,
+          editingScheduleId: null,
+          modalAmPm: '',
+          modalDate: ''
         };
       } catch (err) {
         return createEmptyState();
@@ -1397,6 +1469,11 @@
     function switchTab(nextTab) {
       if (!['schedule', 'workout', 'weight'].includes(nextTab)) return;
       state.tab = nextTab;
+      state.activeDeleteWeightId = null;
+      state.activeDeleteWorkoutId = null;
+      if (nextTab === 'workout' && state.workoutStatus === 'idle') {
+        state.workoutType = 'walking';
+      }
       saveState();
       render();
       if (nextTab === 'workout') {
@@ -1407,6 +1484,17 @@
     }
 
     /* ==================== TAB 1: 월간 캘린더 일정 ==================== */
+    function clearScheduleDraftAndEdit() {
+      state.draftTitle = '';
+      state.draftCategory = '';
+      state.draftStartHour = '';
+      state.draftStartMinute = '';
+      state.draftEndHour = '';
+      state.draftEndMinute = '';
+      state.editingScheduleId = null;
+      state.scheduleError = '';
+    }
+
     function changeCalendarMonth(delta) {
       let y = state.calendarYear;
       let m = state.calendarMonth + delta;
@@ -1415,6 +1503,8 @@
       state.calendarYear = y;
       state.calendarMonth = m;
       state.selectedDate = `${y}-${String(m).padStart(2, '0')}-01`;
+      state.expandedTaskId = null;
+      clearScheduleDraftAndEdit();
       saveState();
       render();
     }
@@ -1425,9 +1515,10 @@
       state.calendarYear = y;
       state.calendarMonth = m;
       state.selectedDate = today;
+      state.expandedTaskId = null;
+      clearScheduleDraftAndEdit();
       saveState();
       render();
-      focusTaskInput();
     }
 
     function selectCalendarDate(isoDate) {
@@ -1435,45 +1526,162 @@
       state.selectedDate = isoDate;
       state.calendarYear = y;
       state.calendarMonth = m;
+      state.expandedTaskId = null;
+      clearScheduleDraftAndEdit();
       saveState();
       render();
-      focusTaskInput();
     }
 
-    function focusTaskInput() {
-      setTimeout(() => {
-        const input = document.getElementById('schedule-title-input');
-        if (input) {
-          input.focus();
-          input.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }, 30);
+    function toStartMinutes(task) {
+      if (typeof task.startMinutes === 'number') return task.startMinutes;
+      const sh = parseInt(task.startHour || '0', 10);
+      const sm = parseInt(task.startMinute || '0', 10);
+      return (Number.isNaN(sh) ? 0 : sh) * 60 + (Number.isNaN(sm) ? 0 : sm);
+    }
+
+    function sortTasksAsc(list) {
+      return [...list].sort((a, b) => {
+        const diff = toStartMinutes(a) - toStartMinutes(b);
+        if (diff !== 0) return diff;
+        return (a.id || 0) - (b.id || 0);
+      });
+    }
+
+    function collectScheduleFormValues() {
+      const titleEl = document.getElementById('schedule-title-input');
+      const catEl = document.getElementById('schedule-cat-select');
+      const shEl = document.getElementById('start-hour-select');
+      const smEl = document.getElementById('start-minute-select');
+      const ehEl = document.getElementById('end-hour-select');
+      const emEl = document.getElementById('end-minute-select');
+
+      return {
+        title: (titleEl ? titleEl.value : state.draftTitle).trim(),
+        category: catEl ? catEl.value : state.draftCategory,
+        sh: shEl ? shEl.value : state.draftStartHour,
+        sm: smEl ? smEl.value : state.draftStartMinute,
+        eh: ehEl ? ehEl.value : state.draftEndHour,
+        em: emEl ? emEl.value : state.draftEndMinute
+      };
+    }
+
+    function validateScheduleValues(vals) {
+      if (!vals.title) {
+        return { error: '일정 제목을 입력하세요.', focusId: 'schedule-title-input' };
+      }
+      if (!vals.category) {
+        return { error: '업무, 일상, 운동 중 구분을 선택하세요.', focusId: 'schedule-cat-select' };
+      }
+      if (!vals.sh || !vals.sm || !vals.eh || !vals.em) {
+        return { error: '시작 시간과 종료 시간(시·분)을 모두 선택하세요.', focusId: 'start-hour-select' };
+      }
+      const startMins = parseInt(vals.sh, 10) * 60 + parseInt(vals.sm, 10);
+      const endMins = parseInt(vals.eh, 10) * 60 + parseInt(vals.em, 10);
+      if (endMins < startMins) {
+        return { error: '종료 시간이 시작 시간보다 빠를 수 없습니다.', focusId: 'end-hour-select' };
+      }
+      return { error: '', startMins, endMins };
     }
 
     function addScheduleForSelectedDate() {
-      const titleEl = document.getElementById('schedule-title-input');
-      const catEl = document.getElementById('schedule-cat-select');
-      const timeEl = document.getElementById('schedule-time-input');
-      const title = (titleEl ? titleEl.value : state.draftTitle).trim();
-      if (!title) {
-        if (titleEl) titleEl.focus();
+      const vals = collectScheduleFormValues();
+      const check = validateScheduleValues(vals);
+      if (check.error) {
+        state.scheduleError = check.error;
+        render();
+        const focusEl = document.getElementById(check.focusId);
+        if (focusEl) focusEl.focus();
         return;
       }
-      const category = catEl ? catEl.value : state.draftCategory;
-      const time = timeEl ? timeEl.value : state.draftTime;
 
+      state.scheduleError = '';
       state.tasks.push({
         id: Date.now(),
         date: state.selectedDate,
-        title,
-        category,
-        time,
+        title: vals.title,
+        category: vals.category,
+        startHour: vals.sh,
+        startMinute: vals.sm,
+        endHour: vals.eh,
+        endMinute: vals.em,
+        startMinutes: check.startMins,
+        timeLabel: `${vals.sh}:${vals.sm} - ${vals.eh}:${vals.em}`,
         done: false
       });
-      state.draftTitle = '';
+
+      clearScheduleDraftAndEdit();
       saveState();
       render();
-      focusTaskInput();
+    }
+
+    function updateScheduleFromInput() {
+      if (!state.editingScheduleId) return;
+      const vals = collectScheduleFormValues();
+      const check = validateScheduleValues(vals);
+      if (check.error) {
+        state.scheduleError = check.error;
+        render();
+        const focusEl = document.getElementById(check.focusId);
+        if (focusEl) focusEl.focus();
+        return;
+      }
+
+      const targetId = state.editingScheduleId;
+      state.tasks = state.tasks.map(t => t.id === targetId ? {
+        ...t,
+        title: vals.title,
+        category: vals.category,
+        startHour: vals.sh,
+        startMinute: vals.sm,
+        endHour: vals.eh,
+        endMinute: vals.em,
+        startMinutes: check.startMins,
+        timeLabel: `${vals.sh}:${vals.sm} - ${vals.eh}:${vals.em}`
+      } : t);
+
+      state.expandedTaskId = null;
+      clearScheduleDraftAndEdit();
+      saveState();
+      render();
+    }
+
+    function cancelScheduleEdit() {
+      state.expandedTaskId = null;
+      clearScheduleDraftAndEdit();
+      render();
+    }
+
+    // 일정 항목 클릭 시 상단 입력칸 자동 세팅 및 완료/수정/삭제 버튼 노출
+    function handleScheduleItemTap(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+
+      const isAlreadySelected = state.expandedTaskId === id && state.editingScheduleId === id;
+      if (isAlreadySelected) {
+        state.expandedTaskId = null;
+        clearScheduleDraftAndEdit();
+        render();
+        return;
+      }
+
+      state.expandedTaskId = id;
+      state.editingScheduleId = id;
+      state.draftTitle = task.title || '';
+      state.draftCategory = task.category || '';
+      state.draftStartHour = task.startHour || '';
+      state.draftStartMinute = task.startMinute || '';
+      state.draftEndHour = task.endHour || '';
+      state.draftEndMinute = task.endMinute || '';
+      state.scheduleError = '';
+      render();
+
+      setTimeout(() => {
+        const titleInput = document.getElementById('schedule-title-input');
+        if (titleInput) {
+          titleInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          titleInput.focus();
+        }
+      }, 30);
     }
 
     function toggleTaskDone(id) {
@@ -1484,44 +1692,31 @@
 
     function deleteTaskItem(id) {
       state.tasks = state.tasks.filter(t => t.id !== id);
+      if (state.expandedTaskId === id) {
+        state.expandedTaskId = null;
+      }
+      if (state.editingScheduleId === id) {
+        clearScheduleDraftAndEdit();
+      }
       saveState();
       render();
     }
 
-    function openTaskEditModal(id) {
-      const task = state.tasks.find(t => t.id === id);
-      if (!task) return;
-      editingTaskId = id;
+    function buildHourOptions(selectedVal) {
+      const opts = ['<option value="">시</option>'];
+      for (let h = 0; h < 24; h += 1) {
+        const hh = String(h).padStart(2, '0');
+        opts.push(`<option value="${hh}" ${selectedVal === hh ? 'selected' : ''}>${hh}시</option>`);
+      }
+      return opts.join('');
+    }
 
-      document.getElementById('task-edit-modal-date').textContent = formatIsoKorean(task.date);
-      document.getElementById('task-edit-title-input').value = task.title;
-      document.getElementById('task-edit-cat-select').value = task.category;
-      document.getElementById('task-edit-time-input').value = task.time || '';
-
-      const toggleBtn = document.getElementById('task-edit-toggle-btn');
-      toggleBtn.textContent = task.done ? '예정으로 전환' : '완료로 전환';
-      toggleBtn.onclick = () => {
-        toggleTaskDone(id);
-        closeModal('task-edit-modal');
-      };
-
-      document.getElementById('task-edit-delete-btn').onclick = () => {
-        deleteTaskItem(id);
-        closeModal('task-edit-modal');
-      };
-
-      document.getElementById('task-edit-save-btn').onclick = () => {
-        const newTitle = document.getElementById('task-edit-title-input').value.trim();
-        if (!newTitle) return;
-        const newCat = document.getElementById('task-edit-cat-select').value;
-        const newTime = document.getElementById('task-edit-time-input').value;
-        state.tasks = state.tasks.map(t => t.id === id ? { ...t, title: newTitle, category: newCat, time: newTime } : t);
-        saveState();
-        closeModal('task-edit-modal');
-        render();
-      };
-
-      document.getElementById('task-edit-modal').classList.add('open');
+    function buildMinute30Options(selectedVal) {
+      return `
+        <option value="">분</option>
+        <option value="00" ${selectedVal === '00' ? 'selected' : ''}>00분</option>
+        <option value="30" ${selectedVal === '30' ? 'selected' : ''}>30분</option>
+      `;
     }
 
     function buildCalendarCells(year, month) {
@@ -1555,6 +1750,7 @@
         }
         const iso = `${cy}-${String(cm).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         const holidayName = getHolidayName(iso);
+        const sortedDayTasks = sortTasksAsc(byDate.get(iso) || []);
         cells.push({
           iso,
           day,
@@ -1563,7 +1759,7 @@
           isToday: iso === today,
           isSelected: iso === state.selectedDate,
           dow: i % 7,
-          tasks: byDate.get(iso) || []
+          tasks: sortedDayTasks
         });
       }
       return cells;
@@ -1571,12 +1767,13 @@
 
     function renderScheduleTab() {
       const cells = buildCalendarCells(state.calendarYear, state.calendarMonth);
-      const dayTasks = state.tasks.filter(t => t.date === state.selectedDate);
+      const dayTasks = sortTasksAsc(state.tasks.filter(t => t.date === state.selectedDate));
       const selectedHoliday = getHolidayName(state.selectedDate);
       const doneCount = dayTasks.filter(t => t.done).length;
       const totalCount = dayTasks.length;
       const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
       const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+      const isEditing = Boolean(state.editingScheduleId);
 
       return `
         <section class="schedule-brand-hero">
@@ -1647,51 +1844,108 @@
           </div>
 
           <div class="inline-add-form">
-            <input
-              type="text"
-              id="schedule-title-input"
-              value="${escapeHtml(state.draftTitle)}"
-              placeholder="일정 제목 입력"
-              oninput="state.draftTitle=this.value;"
-              onkeydown="if(event.key==='Enter'){event.preventDefault();addScheduleForSelectedDate();}"
-            />
-            <div class="inline-add-controls">
-              <select id="schedule-cat-select" onchange="state.draftCategory=this.value;">
+            ${isEditing ? `
+              <div class="edit-mode-banner">
+                <span>일정 수정 모드 — 입력값이 세팅되었습니다</span>
+                <button type="button" class="sec-btn" style="padding:4px 9px;font-size:11px;" onclick="cancelScheduleEdit()">취소</button>
+              </div>
+            ` : ''}
+
+            <div class="inline-add-top-row">
+              <input
+                type="text"
+                id="schedule-title-input"
+                value="${escapeHtml(state.draftTitle)}"
+                placeholder="일정 제목 입력"
+                oninput="state.draftTitle=this.value;"
+              />
+              <select id="schedule-cat-select" aria-label="일정 구분" style="max-width:110px;" onchange="state.draftCategory=this.value;">
+                <option value="" ${state.draftCategory === '' ? 'selected' : ''}>구분</option>
                 <option value="업무" ${state.draftCategory === '업무' ? 'selected' : ''}>업무</option>
                 <option value="일상" ${state.draftCategory === '일상' ? 'selected' : ''}>일상</option>
                 <option value="운동" ${state.draftCategory === '운동' ? 'selected' : ''}>운동</option>
               </select>
-              <input type="time" id="schedule-time-input" value="${state.draftTime}" onchange="state.draftTime=this.value;" />
-              <button type="button" class="primary-btn" onclick="addScheduleForSelectedDate()">추가</button>
             </div>
+
+            <div class="time-range-grid">
+              <div class="time-slot-box">
+                <span class="time-slot-label">시작 시간</span>
+                <div class="time-slot-pair">
+                  <select id="start-hour-select" aria-label="시작 시" onchange="state.draftStartHour=this.value;">
+                    ${buildHourOptions(state.draftStartHour)}
+                  </select>
+                  <select id="start-minute-select" aria-label="시작 분" onchange="state.draftStartMinute=this.value;">
+                    ${buildMinute30Options(state.draftStartMinute)}
+                  </select>
+                </div>
+              </div>
+
+              <div class="time-slot-box">
+                <span class="time-slot-label">종료 시간</span>
+                <div class="time-slot-pair">
+                  <select id="end-hour-select" aria-label="종료 시" onchange="state.draftEndHour=this.value;">
+                    ${buildHourOptions(state.draftEndHour)}
+                  </select>
+                  <select id="end-minute-select" aria-label="종료 분" onchange="state.draftEndMinute=this.value;">
+                    ${buildMinute30Options(state.draftEndMinute)}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            ${state.scheduleError ? `<p class="error-inline-text">${escapeHtml(state.scheduleError)}</p>` : ''}
+
+            ${isEditing ? `
+              <div class="action-row">
+                <button type="button" class="primary-btn gold" style="flex:1;" onclick="updateScheduleFromInput()">수정</button>
+                <button type="button" class="sec-btn" onclick="cancelScheduleEdit()">취소</button>
+              </div>
+            ` : `
+              <button type="button" class="primary-btn" style="width:100%;" onclick="addScheduleForSelectedDate()">저장</button>
+            `}
           </div>
         </section>
 
         <div class="task-list">
-          ${dayTasks.length > 0 ? dayTasks.map(t => `
-            <article class="task-card cat-${t.category}" onclick="openTaskEditModal(${t.id})">
-              <div style="min-width:0;flex:1;">
-                <h3 class="task-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</h3>
-                <div class="task-meta">
-                  <span class="pill ${t.category === '업무' ? 'pill-work' : t.category === '일상' ? 'pill-life' : 'pill-fit'}">${t.category}</span>
-                  ${t.time ? `<span>${t.time}</span>` : ''}
+          ${dayTasks.length > 0 ? dayTasks.map(t => {
+            const isExpanded = state.expandedTaskId === t.id;
+            const isEditingThis = state.editingScheduleId === t.id;
+            const rangeText = t.timeLabel || ((t.startHour && t.startMinute && t.endHour && t.endMinute) ? `${t.startHour}:${t.startMinute} - ${t.endHour}:${t.endMinute}` : '');
+            return `
+              <article class="task-card cat-${t.category} ${isEditingThis ? 'editing-target' : ''}" onclick="handleScheduleItemTap(${t.id})">
+                <div class="task-card-main">
+                  <div style="min-width:0;flex:1;">
+                    <h3 class="task-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</h3>
+                    <div class="task-meta">
+                      <span class="pill ${t.category === '업무' ? 'pill-work' : t.category === '일상' ? 'pill-life' : 'pill-fit'}">${escapeHtml(t.category)}</span>
+                      ${rangeText ? `<span>${escapeHtml(rangeText)}</span>` : ''}
+                    </div>
+                  </div>
+                  <span class="status-badge ${t.done ? 'done' : ''}">
+                    ${t.done ? '완료' : '예정'}
+                  </span>
                 </div>
-              </div>
-              <div class="task-actions-inline">
-                <button type="button" class="status-badge ${t.done ? 'done' : ''}" onclick="event.stopPropagation();toggleTaskDone(${t.id});">
-                  ${t.done ? '완료' : '예정'}
-                </button>
-                <button type="button" class="icon-del-btn" onclick="event.stopPropagation();deleteTaskItem(${t.id});">삭제</button>
-              </div>
-            </article>
-          `).join('') : `
+                ${isExpanded ? `
+                  <div class="task-drawer-actions" onclick="event.stopPropagation();">
+                    <button type="button" class="sec-btn" onclick="toggleTaskDone(${t.id});">${t.done ? '예정' : '완료'}</button>
+                    <button type="button" class="edit-act-btn" onclick="updateScheduleFromInput();">수정</button>
+                    <button type="button" class="icon-del-btn" onclick="deleteTaskItem(${t.id});">삭제</button>
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('') : `
             <div class="empty-state">${formatIsoKorean(state.selectedDate)} 일정이 없습니다.</div>
           `}
         </div>
       `;
     }
 
-    /* ==================== TAB 2: 운동 (러닝 / 걷기) & 카카오맵 ==================== */
+    /* ==================== TAB 2: 운동 (걷기 / 러닝) & 카카오맵 ==================== */
+    function getActiveLiveCoords() {
+      return state.liveCoordsByType[state.workoutType] || [];
+    }
+
     function loadKakaoMapsSdk(forceReload = false) {
       if (window.kakao && window.kakao.maps && typeof window.kakao.maps.load === 'function') {
         return Promise.resolve();
@@ -1794,28 +2048,31 @@
       if (!kakaoMap || !kakaoMapReady || typeof window.kakao === 'undefined') return;
       clearKakaoOverlays();
 
+      const currentType = state.workoutType;
+      const selectedRecId = state.selectedWorkoutRecordIdByType[currentType];
       let coords = [];
       let fitBounds = false;
 
-      if (state.selectedWorkoutRecordId) {
-        const saved = state.workoutRecords.find(r => r.id === state.selectedWorkoutRecordId);
+      if (selectedRecId) {
+        const saved = state.workoutRecords.find(r => r.id === selectedRecId && r.typeId === currentType);
         if (saved && Array.isArray(saved.coords)) {
           coords = saved.coords;
           fitBounds = true;
         }
       } else {
-        coords = state.liveCoords;
+        coords = getActiveLiveCoords();
       }
 
       if (!coords || coords.length === 0) return;
 
       const path = coords.map(pt => new kakao.maps.LatLng(pt.lat, pt.lng));
+      const strokeColor = currentType === 'walking' ? '#34d399' : '#38bdf8';
 
       if (path.length >= 2) {
         kakaoPolyline = new kakao.maps.Polyline({
           path,
           strokeWeight: 5,
-          strokeColor: '#38bdf8',
+          strokeColor,
           strokeOpacity: 0.92,
           strokeStyle: 'solid'
         });
@@ -1831,7 +2088,7 @@
       if (path.length >= 2) {
         kakaoEndMarker = new kakao.maps.Marker({
           position: path[path.length - 1],
-          title: state.selectedWorkoutRecordId ? '도착 지점' : '현재 위치'
+          title: selectedRecId ? '도착 지점' : '현재 위치'
         });
         kakaoEndMarker.setMap(kakaoMap);
       }
@@ -1862,7 +2119,7 @@
           state.gpsStatus = `현재 위치 (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
           updateGpsStripText();
 
-          if (kakaoMap && kakaoMapReady && !state.selectedWorkoutRecordId) {
+          if (kakaoMap && kakaoMapReady && !state.selectedWorkoutRecordIdByType[state.workoutType]) {
             kakaoMap.setCenter(new kakao.maps.LatLng(lat, lng));
           }
           if (recordPoint) {
@@ -1883,7 +2140,7 @@
     }
 
     function appendGpsPoint(lat, lng) {
-      const list = state.liveCoords;
+      const list = getActiveLiveCoords();
       if (list.length === 0) {
         list.push({ lat, lng });
       } else {
@@ -1901,13 +2158,16 @@
       if (state.workoutStatus !== 'idle') return;
       if (!WORKOUT_TYPES.some(t => t.id === typeId)) return;
       state.workoutType = typeId;
+      state.activeDeleteWorkoutId = null;
       saveState();
       render();
       setTimeout(() => initOrRelayoutKakaoMap(), 50);
     }
 
     function startOrResumeWorkout() {
-      state.selectedWorkoutRecordId = null;
+      const currentType = state.workoutType;
+      state.selectedWorkoutRecordIdByType[currentType] = null;
+      state.activeDeleteWorkoutId = null;
       state.workoutStatus = 'running';
       state.gpsStatus = '실시간 GPS 기록 중';
 
@@ -1952,9 +2212,11 @@
     }
 
     function finishAndSaveWorkout() {
-      const typeInfo = WORKOUT_TYPES.find(t => t.id === state.workoutType) || WORKOUT_TYPES[0];
-      const kcal = calculateCalories(state.workoutType, state.elapsedSeconds, state.distanceKm);
+      const currentType = state.workoutType;
+      const typeInfo = WORKOUT_TYPES.find(t => t.id === currentType) || WORKOUT_TYPES[0];
+      const kcal = calculateCalories(currentType, state.elapsedSeconds, state.distanceKm);
       const paceText = formatPace(state.elapsedSeconds, state.distanceKm);
+      const savedCoords = [...getActiveLiveCoords()];
 
       const newRecord = {
         id: `wo-${Date.now()}`,
@@ -1965,7 +2227,7 @@
         distanceKm: Number(state.distanceKm.toFixed(2)),
         paceText,
         calories: kcal,
-        coords: [...state.liveCoords]
+        coords: savedCoords
       };
 
       state.workoutRecords.unshift(newRecord);
@@ -1973,8 +2235,9 @@
       state.workoutStatus = 'idle';
       state.elapsedSeconds = 0;
       state.distanceKm = 0;
-      state.liveCoords = [];
-      state.selectedWorkoutRecordId = newRecord.id;
+      state.liveCoordsByType[currentType] = [];
+      state.selectedWorkoutRecordIdByType[currentType] = newRecord.id;
+      state.activeDeleteWorkoutId = null;
       state.gpsStatus = '기록 저장 완료';
       saveState();
       render();
@@ -1992,14 +2255,19 @@
       }
     }
 
-    function viewSavedWorkoutRoute(recordId) {
-      state.selectedWorkoutRecordId = recordId;
+    // 운동 기록 클릭 시 경로 보기 및 삭제 버튼 노출 토글
+    function handleWorkoutRecordTap(recordId) {
+      const currentType = state.workoutType;
+      state.selectedWorkoutRecordIdByType[currentType] = recordId;
+      state.activeDeleteWorkoutId = state.activeDeleteWorkoutId === recordId ? null : recordId;
       render();
       setTimeout(() => initOrRelayoutKakaoMap(), 50);
     }
 
     function exitSavedRouteView() {
-      state.selectedWorkoutRecordId = null;
+      const currentType = state.workoutType;
+      state.selectedWorkoutRecordIdByType[currentType] = null;
+      state.activeDeleteWorkoutId = null;
       render();
       setTimeout(() => {
         initOrRelayoutKakaoMap();
@@ -2008,9 +2276,13 @@
     }
 
     function deleteWorkoutRecord(recordId) {
+      const currentType = state.workoutType;
       state.workoutRecords = state.workoutRecords.filter(r => r.id !== recordId);
-      if (state.selectedWorkoutRecordId === recordId) {
-        state.selectedWorkoutRecordId = null;
+      if (state.selectedWorkoutRecordIdByType[currentType] === recordId) {
+        state.selectedWorkoutRecordIdByType[currentType] = null;
+      }
+      if (state.activeDeleteWorkoutId === recordId) {
+        state.activeDeleteWorkoutId = null;
       }
       saveState();
       render();
@@ -2029,18 +2301,23 @@
     }
 
     function renderWorkoutTab() {
-      const activeType = WORKOUT_TYPES.find(t => t.id === state.workoutType) || WORKOUT_TYPES[0];
-      const liveKcal = calculateCalories(state.workoutType, state.elapsedSeconds, state.distanceKm);
-      const savedRec = state.selectedWorkoutRecordId
-        ? state.workoutRecords.find(r => r.id === state.selectedWorkoutRecordId)
+      const currentType = state.workoutType;
+      const activeType = WORKOUT_TYPES.find(t => t.id === currentType) || WORKOUT_TYPES[0];
+      const liveKcal = calculateCalories(currentType, state.elapsedSeconds, state.distanceKm);
+      const selectedRecId = state.selectedWorkoutRecordIdByType[currentType];
+      const savedRec = selectedRecId
+        ? state.workoutRecords.find(r => r.id === selectedRecId && r.typeId === currentType)
         : null;
+
+      // 선택한 종목(걷기 또는 러닝)의 기록만 단독 표시
+      const filteredRecords = state.workoutRecords.filter(r => r.typeId === currentType);
 
       return `
         <section class="card">
           <div class="header-row">
             <div>
               <h1 class="section-title">운동 · 카카오맵</h1>
-              <p class="section-sub">러닝과 걷기 경로를 기록합니다</p>
+              <p class="section-sub">${activeType.label} 경로 및 기록</p>
             </div>
             <span class="pill pill-fit">${activeType.icon} ${activeType.label}</span>
           </div>
@@ -2049,7 +2326,7 @@
             ${WORKOUT_TYPES.map(t => `
               <button
                 type="button"
-                class="type-chip-btn ${state.workoutType === t.id ? 'active' : ''}"
+                class="type-chip-btn ${currentType === t.id ? 'active' : ''}"
                 onclick="selectWorkoutType('${t.id}')"
               >
                 <span style="font-size:16px;">${t.icon}</span>
@@ -2060,7 +2337,7 @@
 
           ${savedRec ? `
             <div class="replay-banner">
-              <span>저장 경로: ${savedRec.date} · ${savedRec.typeLabel} (${savedRec.distanceKm.toFixed(2)} km)</span>
+              <span>${savedRec.typeLabel} 저장 경로: ${savedRec.date} (${savedRec.distanceKm.toFixed(2)} km)</span>
               <button type="button" class="sec-btn" style="padding:5px 10px;font-size:11px;" onclick="exitSavedRouteView()">실시간 지도</button>
             </div>
           ` : ''}
@@ -2102,7 +2379,7 @@
 
           <div class="action-row">
             ${state.workoutStatus === 'idle' ? `
-              <button type="button" class="primary-btn mint" style="flex:1;" onclick="startOrResumeWorkout()">운동 시작</button>
+              <button type="button" class="primary-btn mint" style="flex:1;" onclick="startOrResumeWorkout()">${activeType.label} 시작</button>
             ` : state.workoutStatus === 'running' ? `
               <button type="button" class="primary-btn gold" style="flex:1;" onclick="pauseWorkout()">일시정지</button>
               <button type="button" class="primary-btn" style="flex:1;" onclick="finishAndSaveWorkout()">종료 및 저장</button>
@@ -2115,26 +2392,35 @@
 
         <section class="card">
           <div class="header-row">
-            <h2 class="section-title" style="font-size:16px;">운동 기록</h2>
-            <span class="pill pill-life">${state.workoutRecords.length}건</span>
+            <h2 class="section-title" style="font-size:16px;">${activeType.label} 기록</h2>
+            <span class="pill pill-life">${filteredRecords.length}건</span>
           </div>
 
           <div class="history-list">
-            ${state.workoutRecords.length > 0 ? state.workoutRecords.map(rec => `
-              <div
-                class="history-item ${state.selectedWorkoutRecordId === rec.id ? 'active-route' : ''}"
-                onclick="viewSavedWorkoutRoute('${rec.id}')"
-              >
-                <div>
-                  <div style="font-weight:700;font-size:14px;">${rec.date} · ${escapeHtml(rec.typeLabel)}</div>
-                  <div class="section-sub" style="margin-top:3px;font-size:12px;">
-                    ${rec.distanceKm.toFixed(2)} km · ${formatHMS(rec.elapsedSeconds)} · ${rec.paceText} · ${rec.calories} kcal
+            ${filteredRecords.length > 0 ? filteredRecords.map(rec => {
+              const isRevealed = state.activeDeleteWorkoutId === rec.id;
+              return `
+                <div
+                  class="history-item ${selectedRecId === rec.id ? 'active-route' : ''} ${isRevealed ? 'delete-revealed' : ''}"
+                  onclick="event.stopPropagation();handleWorkoutRecordTap('${rec.id}');"
+                >
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">${rec.date} · ${escapeHtml(rec.typeLabel)}</div>
+                    <div class="section-sub" style="margin-top:3px;font-size:12px;">
+                      ${rec.distanceKm.toFixed(2)} km · ${formatHMS(rec.elapsedSeconds)} · ${rec.paceText} · ${rec.calories} kcal
+                    </div>
+                  </div>
+                  <div class="history-item-actions">
+                    <button
+                      type="button"
+                      class="icon-del-btn history-delete-reveal"
+                      onclick="event.stopPropagation();deleteWorkoutRecord('${rec.id}');"
+                    >삭제</button>
                   </div>
                 </div>
-                <button type="button" class="icon-del-btn" onclick="event.stopPropagation();deleteWorkoutRecord('${rec.id}');">삭제</button>
-              </div>
-            `).join('') : `
-              <div class="empty-state">저장된 운동 기록이 없습니다.</div>
+              `;
+            }).join('') : `
+              <div class="empty-state">${activeType.label} 기록이 없습니다.</div>
             `}
           </div>
         </section>
@@ -2142,37 +2428,100 @@
     }
 
     /* ==================== TAB 3: 체중 & BMI ==================== */
+    function selectModalAmPm(ampm) {
+      state.modalAmPm = ampm;
+      syncModalAmPmButtons();
+      const errEl = document.getElementById('metric-edit-error');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.style.display = 'none';
+      }
+    }
+
+    function syncModalAmPmButtons() {
+      const amBtn = document.getElementById('ampm-am-btn');
+      const pmBtn = document.getElementById('ampm-pm-btn');
+      if (!amBtn || !pmBtn) return;
+
+      amBtn.style.borderColor = state.modalAmPm === 'AM' ? 'var(--accent-mint)' : 'var(--border-calm)';
+      amBtn.style.background = state.modalAmPm === 'AM' ? 'var(--accent-mint-bg)' : 'var(--bg-card-elev)';
+      amBtn.style.color = state.modalAmPm === 'AM' ? 'var(--accent-mint)' : 'var(--text-primary)';
+
+      pmBtn.style.borderColor = state.modalAmPm === 'PM' ? 'var(--accent-gold)' : 'var(--border-calm)';
+      pmBtn.style.background = state.modalAmPm === 'PM' ? 'var(--accent-gold-bg)' : 'var(--bg-card-elev)';
+      pmBtn.style.color = state.modalAmPm === 'PM' ? 'var(--accent-gold)' : 'var(--text-primary)';
+    }
+
     function openMetricModal(field) {
       state.activeDeleteWeightId = null;
       editingMetricField = field;
+      state.modalAmPm = '';
+      state.modalDate = '';
+
       const titleEl = document.getElementById('metric-edit-title');
       const subEl = document.getElementById('metric-edit-sub');
+      const dateGroup = document.getElementById('metric-date-group');
+      const dateInput = document.getElementById('metric-date-input');
+      const ampmGroup = document.getElementById('metric-ampm-group');
       const inputEl = document.getElementById('metric-edit-input');
       const unitEl = document.getElementById('metric-edit-unit');
+      const errEl = document.getElementById('metric-edit-error');
+
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.style.display = 'none';
+      }
+
+      inputEl.value = '';
+      inputEl.placeholder = '';
+      dateInput.value = '';
 
       if (field === 'targetWeightKg') {
         titleEl.textContent = '목표 체중';
         subEl.textContent = '목표 체중 (kg)';
         unitEl.textContent = 'kg';
-        inputEl.value = state.targetWeightKg !== null ? state.targetWeightKg : '';
-        inputEl.placeholder = '62.0';
+        dateGroup.style.display = 'none';
+        ampmGroup.style.display = 'none';
       } else if (field === 'heightCm') {
         titleEl.textContent = '키';
         subEl.textContent = '키 (cm)';
         unitEl.textContent = 'cm';
-        inputEl.value = state.heightCm !== null ? state.heightCm : '';
-        inputEl.placeholder = '173.5';
+        dateGroup.style.display = 'none';
+        ampmGroup.style.display = 'none';
       } else {
         titleEl.textContent = '현재 체중';
-        subEl.textContent = '현재 체중 (kg)';
+        subEl.textContent = '날짜 및 오전 / 오후 선택 후 체중 (kg) 입력';
         unitEl.textContent = 'kg';
-        inputEl.value = state.weightKg !== null ? state.weightKg : '';
-        inputEl.placeholder = '65.4';
+        dateGroup.style.display = 'flex';
+        ampmGroup.style.display = 'flex';
+        syncModalAmPmButtons();
       }
 
       document.getElementById('metric-edit-save-btn').onclick = () => {
+        const chosenDate = dateInput.value;
+        if (editingMetricField === 'weightKg' && !chosenDate) {
+          if (errEl) {
+            errEl.textContent = '날짜를 선택하세요.';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+        if (editingMetricField === 'weightKg' && !state.modalAmPm) {
+          if (errEl) {
+            errEl.textContent = '오전 또는 오후를 선택하세요.';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+
         const val = parseFloat(inputEl.value);
-        if (Number.isNaN(val) || val <= 0) return;
+        if (Number.isNaN(val) || val <= 0) {
+          if (errEl) {
+            errEl.textContent = '올바른 수치를 입력하세요.';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
         const rounded = Number(val.toFixed(1));
 
         if (editingMetricField === 'targetWeightKg' && rounded < 350) {
@@ -2185,19 +2534,29 @@
           const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
           state.weightHistory.unshift({
             id: `wh-${Date.now()}`,
-            date: getTodayIso(),
+            date: chosenDate,
             time: timeStr,
+            ampm: state.modalAmPm,
             weightKg: rounded
+          });
+          state.weightHistory.sort((a, b) => {
+            if (a.date !== b.date) return b.date.localeCompare(a.date);
+            return String(b.id).localeCompare(String(a.id));
           });
         }
 
+        state.modalAmPm = '';
+        state.modalDate = '';
         saveState();
         closeModal('metric-edit-modal');
         render();
       };
 
       document.getElementById('metric-edit-modal').classList.add('open');
-      setTimeout(() => inputEl.focus(), 40);
+      setTimeout(() => {
+        if (field === 'weightKg' && dateInput) dateInput.focus();
+        else inputEl.focus();
+      }, 40);
     }
 
     function setWeightReportPeriod(period) {
@@ -2236,15 +2595,16 @@
     }
 
     function buildWeightSeriesByPeriod(period) {
-      const chrono = [...state.weightHistory].reverse();
+      const chrono = [...state.weightHistory].sort((a, b) => a.date.localeCompare(b.date));
       if (chrono.length === 0) return [];
 
       if (period === 'daily') {
         const grouped = new Map();
         for (const item of chrono) {
-          grouped.set(item.date, {
-            label: item.date.slice(5),
-            fullLabel: item.date,
+          const apLabel = item.ampm === 'AM' ? '오전' : item.ampm === 'PM' ? '오후' : '';
+          grouped.set(item.id, {
+            label: `${item.date.slice(5)} ${apLabel}`.trim(),
+            fullLabel: `${item.date} ${apLabel} ${item.time}`.trim(),
             weightKg: item.weightKg
           });
         }
@@ -2467,13 +2827,14 @@
           <div class="history-list">
             ${state.weightHistory.length > 0 ? state.weightHistory.map(item => {
               const isRevealed = state.activeDeleteWeightId === item.id;
+              const apLabel = item.ampm === 'AM' ? '오전' : item.ampm === 'PM' ? '오후' : '';
               return `
                 <div
                   class="history-item ${isRevealed ? 'delete-revealed' : ''}"
                   onclick="event.stopPropagation();toggleWeightItemDelete('${item.id}');"
                 >
                   <div>
-                    <div style="font-weight:700;font-size:14px;">${item.weightKg.toFixed(1)} kg</div>
+                    <div style="font-weight:700;font-size:14px;">${item.weightKg.toFixed(1)} kg ${apLabel ? `<span class="pill ${item.ampm === 'AM' ? 'pill-life' : 'pill-work'}" style="margin-left:6px;">${apLabel}</span>` : ''}</div>
                     <div class="section-sub" style="margin-top:2px;font-size:12px;">${item.date} · ${item.time}</div>
                   </div>
                   <div class="history-item-actions">
@@ -2518,7 +2879,7 @@
       }
     }
 
-    ['reset-confirm-modal', 'task-edit-modal', 'metric-edit-modal'].forEach(id => {
+    ['reset-confirm-modal', 'metric-edit-modal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('click', (e) => {
@@ -2533,7 +2894,6 @@
       }
     });
 
-    // 전체 페이지 핀치 줌 / 더블 탭 / 제스처 확대는 막되 카카오맵 영역(#kakao-map-wrap, #kakao-map) 내부 제스처는 허용
     function isInsideKakaoMap(target) {
       return Boolean(target && target.closest && target.closest('#kakao-map-wrap, #kakao-map'));
     }
@@ -2556,8 +2916,9 @@
     }, { passive: false });
 
     document.addEventListener('click', (e) => {
-      if (state.activeDeleteWeightId && !e.target.closest('.history-item')) {
+      if ((state.activeDeleteWeightId || state.activeDeleteWorkoutId) && !e.target.closest('.history-item')) {
         state.activeDeleteWeightId = null;
+        state.activeDeleteWorkoutId = null;
         render();
       }
     });
