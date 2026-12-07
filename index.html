@@ -851,6 +851,28 @@
       background: var(--bg-card-elev);
     }
 
+    .history-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .history-delete-reveal {
+      display: none;
+    }
+
+    .history-item.delete-revealed .history-delete-reveal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .history-item.delete-revealed {
+      border-color: var(--accent-coral-border);
+      background: rgba(251, 113, 133, 0.08);
+    }
+
     /* 탭 3: 체중 & BMI */
     .goal-hero-row {
       display: flex;
@@ -875,6 +897,62 @@
 
     .tappable-surface:active {
       transform: scale(0.985);
+    }
+
+    .report-period-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .report-period-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .report-period-btn.active {
+      background: var(--bg-card-elev);
+      border-color: var(--accent-gold-border);
+      color: var(--accent-gold);
+    }
+
+    .report-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .report-mini-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .report-mini-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .report-mini-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
     }
 
     .chart-wrap {
@@ -1171,7 +1249,9 @@
         targetWeightKg: null,
         weightKg: null,
         heightCm: null,
-        weightHistory: []
+        weightHistory: [],
+        weightReportPeriod: 'daily',
+        activeDeleteWeightId: null
       };
     }
 
@@ -1208,7 +1288,9 @@
           targetWeightKg: typeof parsed.targetWeightKg === 'number' && !Number.isNaN(parsed.targetWeightKg) ? parsed.targetWeightKg : null,
           weightKg: typeof parsed.weightKg === 'number' && !Number.isNaN(parsed.weightKg) ? parsed.weightKg : null,
           heightCm: typeof parsed.heightCm === 'number' && !Number.isNaN(parsed.heightCm) ? parsed.heightCm : null,
-          weightHistory: Array.isArray(parsed.weightHistory) ? parsed.weightHistory : []
+          weightHistory: Array.isArray(parsed.weightHistory) ? parsed.weightHistory : [],
+          weightReportPeriod: ['daily', 'weekly', 'monthly'].includes(parsed.weightReportPeriod) ? parsed.weightReportPeriod : 'daily',
+          activeDeleteWeightId: null
         };
       } catch (err) {
         return createEmptyState();
@@ -1228,7 +1310,8 @@
           targetWeightKg: state.targetWeightKg,
           weightKg: state.weightKg,
           heightCm: state.heightCm,
-          weightHistory: state.weightHistory
+          weightHistory: state.weightHistory,
+          weightReportPeriod: state.weightReportPeriod
         }));
       } catch (err) {
         // 저장 공간 제한 시 안전하게 무시
@@ -2060,6 +2143,7 @@
 
     /* ==================== TAB 3: 체중 & BMI ==================== */
     function openMetricModal(field) {
+      state.activeDeleteWeightId = null;
       editingMetricField = field;
       const titleEl = document.getElementById('metric-edit-title');
       const subEl = document.getElementById('metric-edit-sub');
@@ -2116,37 +2200,170 @@
       setTimeout(() => inputEl.focus(), 40);
     }
 
-    function deleteWeightHistoryItem(id) {
-      state.weightHistory = state.weightHistory.filter(w => w.id !== id);
-      state.weightKg = state.weightHistory.length > 0 ? state.weightHistory[0].weightKg : null;
+    function setWeightReportPeriod(period) {
+      if (!['daily', 'weekly', 'monthly'].includes(period)) return;
+      state.weightReportPeriod = period;
+      state.activeDeleteWeightId = null;
       saveState();
       render();
     }
 
-    function renderWeightTrendSvg() {
-      if (state.weightHistory.length < 2) {
-        return '';
+    function toggleWeightItemDelete(id) {
+      state.activeDeleteWeightId = state.activeDeleteWeightId === id ? null : id;
+      render();
+    }
+
+    function deleteWeightHistoryItem(id) {
+      state.weightHistory = state.weightHistory.filter(w => w.id !== id);
+      state.weightKg = state.weightHistory.length > 0 ? state.weightHistory[0].weightKg : null;
+      if (state.activeDeleteWeightId === id) {
+        state.activeDeleteWeightId = null;
+      }
+      saveState();
+      render();
+    }
+
+    function getWeekKey(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dayOfWeek = dt.getDay();
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(y, m - 1, d + diffToMonday);
+      const wy = monday.getFullYear();
+      const wm = String(monday.getMonth() + 1).padStart(2, '0');
+      const wd = String(monday.getDate()).padStart(2, '0');
+      return `${wy}-${wm}-${wd}`;
+    }
+
+    function buildWeightSeriesByPeriod(period) {
+      const chrono = [...state.weightHistory].reverse();
+      if (chrono.length === 0) return [];
+
+      if (period === 'daily') {
+        const grouped = new Map();
+        for (const item of chrono) {
+          grouped.set(item.date, {
+            label: item.date.slice(5),
+            fullLabel: item.date,
+            weightKg: item.weightKg
+          });
+        }
+        return Array.from(grouped.values());
       }
 
-      const chrono = [...state.weightHistory].reverse();
+      if (period === 'weekly') {
+        const buckets = new Map();
+        for (const item of chrono) {
+          const wk = getWeekKey(item.date);
+          if (!buckets.has(wk)) buckets.set(wk, []);
+          buckets.get(wk).push(item.weightKg);
+        }
+        return Array.from(buckets.entries()).map(([wk, vals]) => {
+          const avg = Number((vals.reduce((acc, v) => acc + v, 0) / vals.length).toFixed(1));
+          return {
+            label: `${wk.slice(5)}주`,
+            fullLabel: `${wk} 주간 평균`,
+            weightKg: avg
+          };
+        });
+      }
+
+      const monthBuckets = new Map();
+      for (const item of chrono) {
+        const ym = item.date.slice(0, 7);
+        if (!monthBuckets.has(ym)) monthBuckets.set(ym, []);
+        monthBuckets.get(ym).push(item.weightKg);
+      }
+      return Array.from(monthBuckets.entries()).map(([ym, vals]) => {
+        const avg = Number((vals.reduce((acc, v) => acc + v, 0) / vals.length).toFixed(1));
+        const [, mm] = ym.split('-');
+        return {
+          label: `${Number(mm)}월`,
+          fullLabel: `${ym} 월간 평균`,
+          weightKg: avg
+        };
+      });
+    }
+
+    function renderWeightReportSection() {
+      const period = state.weightReportPeriod || 'daily';
+      const series = buildWeightSeriesByPeriod(period);
+      const periodLabels = {
+        daily: '일별',
+        weekly: '주별',
+        monthly: '월별'
+      };
+
+      const switcherHtml = `
+        <div class="report-period-bar" role="tablist" aria-label="체중 리포트 기간">
+          <button type="button" class="report-period-btn ${period === 'daily' ? 'active' : ''}" onclick="setWeightReportPeriod('daily')">일별</button>
+          <button type="button" class="report-period-btn ${period === 'weekly' ? 'active' : ''}" onclick="setWeightReportPeriod('weekly')">주별</button>
+          <button type="button" class="report-period-btn ${period === 'monthly' ? 'active' : ''}" onclick="setWeightReportPeriod('monthly')">월별</button>
+        </div>
+      `;
+
+      if (series.length === 0) {
+        return `
+          ${switcherHtml}
+          <div class="empty-state" style="margin-top:10px;">${periodLabels[period]} 리포트를 표시할 체중 기록이 없습니다.</div>
+        `;
+      }
+
+      const vals = series.map(p => p.weightKg);
+      const minRecorded = Math.min(...vals);
+      const maxRecorded = Math.max(...vals);
+      const delta = Number((vals[vals.length - 1] - vals[0]).toFixed(1));
+      const deltaStr = delta > 0 ? `+${delta.toFixed(1)} kg` : `${delta.toFixed(1)} kg`;
+
+      const summaryHtml = `
+        <div class="report-summary-strip">
+          <div class="report-mini-box">
+            <div class="report-mini-label">${periodLabels[period]} 최저</div>
+            <div class="report-mini-val">${minRecorded.toFixed(1)} kg</div>
+          </div>
+          <div class="report-mini-box">
+            <div class="report-mini-label">${periodLabels[period]} 최고</div>
+            <div class="report-mini-val">${maxRecorded.toFixed(1)} kg</div>
+          </div>
+          <div class="report-mini-box">
+            <div class="report-mini-label">${periodLabels[period]} 변화</div>
+            <div class="report-mini-val" style="color:${delta <= 0 ? 'var(--accent-mint)' : 'var(--accent-coral)'};">${deltaStr}</div>
+          </div>
+        </div>
+      `;
+
+      if (series.length < 2) {
+        return `
+          ${switcherHtml}
+          ${summaryHtml}
+          <div class="chart-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">
+              <span>${escapeHtml(series[0].fullLabel)}</span>
+              <strong style="color:var(--accent-gold);font-size:14px;">${series[0].weightKg.toFixed(1)} kg</strong>
+            </div>
+          </div>
+        `;
+      }
+
       const width = 400;
       const height = 165;
-      const padL = 36, padR = 14, padT = 18, padB = 26;
+      const padL = 38, padR = 14, padT = 18, padB = 26;
       const plotW = width - padL - padR;
       const plotH = height - padT - padB;
 
-      const vals = chrono.map(d => d.weightKg);
-      const minVal = Math.max(0, Math.floor((Math.min(...vals) - 1) * 2) / 2);
-      const maxVal = Math.max(minVal + 2, Math.ceil((Math.max(...vals) + 1) * 2) / 2);
+      const minVal = Math.max(0, Math.floor((minRecorded - 0.8) * 2) / 2);
+      const maxVal = Math.max(minVal + 1.5, Math.ceil((maxRecorded + 0.8) * 2) / 2);
       const span = maxVal - minVal;
 
-      const pts = chrono.map((d, idx) => {
-        const x = padL + (chrono.length === 1 ? plotW / 2 : (idx / (chrono.length - 1)) * plotW);
+      const pts = series.map((d, idx) => {
+        const x = padL + (idx / (series.length - 1)) * plotW;
         const y = padT + plotH - ((d.weightKg - minVal) / span) * plotH;
-        return { x, y, label: d.date.slice(5), val: d.weightKg };
+        return { x, y, label: d.label, val: d.weightKg };
       });
 
       const polyPoints = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPoints = `${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${polyPoints} ${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
       const ticks = [minVal, (minVal + maxVal) / 2, maxVal].map(v => {
         const y = padT + plotH - ((v - minVal) / span) * plotH;
         return `
@@ -2156,13 +2373,22 @@
       }).join('');
 
       return `
+        ${switcherHtml}
+        ${summaryHtml}
         <div class="chart-wrap">
-          <svg class="report-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="체중 추이 차트">
+          <svg class="report-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${periodLabels[period]} 체중 추이 그래프">
+            <defs>
+              <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
             ${ticks}
+            <polygon fill="url(#weightAreaGrad)" points="${areaPoints}" />
             <polyline fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
             ${pts.map(p => `
               <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5" />
-              <text x="${p.x.toFixed(1)}" y="${height - 7}" text-anchor="middle" fill="#cbd5e1" font-size="10">${p.label}</text>
+              <text x="${p.x.toFixed(1)}" y="${height - 7}" text-anchor="middle" fill="#cbd5e1" font-size="10">${escapeHtml(p.label)}</text>
             `).join('')}
           </svg>
         </div>
@@ -2205,7 +2431,6 @@
               </div>
               ${diffText ? `<p class="section-sub" style="margin:0;color:var(--accent-sky);font-weight:700;">${diffText}</p>` : ''}
             </div>
-            <button type="button" class="sec-btn" style="padding:6px 11px;font-size:11.5px;" onclick="event.stopPropagation();openMetricModal('targetWeightKg');">목표 수정</button>
           </div>
         </section>
 
@@ -2230,12 +2455,7 @@
             </div>
           </div>
 
-          <div class="action-row" style="margin-top:8px;">
-            <button type="button" class="primary-btn gold" style="flex:1;" onclick="openMetricModal('weightKg')">체중 입력</button>
-            <button type="button" class="sec-btn" style="flex:1;" onclick="openMetricModal('heightCm')">키 입력</button>
-          </div>
-
-          ${renderWeightTrendSvg()}
+          ${renderWeightReportSection()}
         </section>
 
         <section class="card">
@@ -2245,15 +2465,27 @@
           </div>
 
           <div class="history-list">
-            ${state.weightHistory.length > 0 ? state.weightHistory.map(item => `
-              <div class="history-item">
-                <div>
-                  <div style="font-weight:700;font-size:14px;">${item.weightKg.toFixed(1)} kg</div>
-                  <div class="section-sub" style="margin-top:2px;font-size:12px;">${item.date} · ${item.time}</div>
+            ${state.weightHistory.length > 0 ? state.weightHistory.map(item => {
+              const isRevealed = state.activeDeleteWeightId === item.id;
+              return `
+                <div
+                  class="history-item ${isRevealed ? 'delete-revealed' : ''}"
+                  onclick="event.stopPropagation();toggleWeightItemDelete('${item.id}');"
+                >
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">${item.weightKg.toFixed(1)} kg</div>
+                    <div class="section-sub" style="margin-top:2px;font-size:12px;">${item.date} · ${item.time}</div>
+                  </div>
+                  <div class="history-item-actions">
+                    <button
+                      type="button"
+                      class="icon-del-btn history-delete-reveal"
+                      onclick="event.stopPropagation();deleteWeightHistoryItem('${item.id}');"
+                    >삭제</button>
+                  </div>
                 </div>
-                <button type="button" class="icon-del-btn" onclick="deleteWeightHistoryItem('${item.id}')">삭제</button>
-              </div>
-            `).join('') : `
+              `;
+            }).join('') : `
               <div class="empty-state">등록된 체중 기록이 없습니다.</div>
             `}
           </div>
@@ -2322,6 +2554,13 @@
       }
       lastNonMapTouchEnd = now;
     }, { passive: false });
+
+    document.addEventListener('click', (e) => {
+      if (state.activeDeleteWeightId && !e.target.closest('.history-item')) {
+        state.activeDeleteWeightId = null;
+        render();
+      }
+    });
 
     ['gesturestart', 'gesturechange', 'gestureend'].forEach((evtName) => {
       document.addEventListener(evtName, (e) => {
