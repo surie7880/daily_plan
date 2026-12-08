@@ -1194,6 +1194,101 @@
       gap: 8px;
       align-items: center;
     }
+
+    /* 상단 + 버튼 */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-navy);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .add-btn:active {
+      background: var(--accent-navy-dark);
+      transform: scale(0.95);
+    }
+
+    /* 일정 입력창 (하단 시트) */
+    .modal-backdrop.sheet {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--border-calm);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 -12px 32px rgba(17, 24, 39, 0.14);
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--border-calm);
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 제목 글자 위에 얹는 투명 연·월 선택 입력 (디자인 변화 없음) */
+    .cal-pick {
+      position: relative;
+      display: inline-block;
+    }
+
+    input.cal-pick-input {
+      position: absolute;
+      left: -6px;
+      top: -10px;
+      width: calc(100% + 12px);
+      height: calc(100% + 20px);
+      margin: 0;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: transparent;
+      opacity: 0;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: none;
+    }
   </style>
 </head>
 <body>
@@ -1384,6 +1479,7 @@
         draftEndMinute: '',
         draftAlarmOffsets: [],
         editingScheduleId: null,
+        scheduleModalOpen: false,
         scheduleError: '',
         expandedTaskId: null,
         tasks: [],
@@ -1819,6 +1915,7 @@
       state.calendarYear = y;
       state.calendarMonth = m;
 
+      state.scheduleModalOpen = false;
       clearScheduleDraftAndEdit();
       saveState();
       render();
@@ -1867,6 +1964,7 @@
       state.calendarMonth = m;
 
       state.expandedTaskId = null;
+      state.scheduleModalOpen = false;
       clearScheduleDraftAndEdit();
       saveState();
       render();
@@ -1877,10 +1975,47 @@
       }
     }
 
-    function cancelScheduleEdit() {
+    // 캘린더의 연·월을 눌러 선택한 값으로 이동
+    function jumpCalendarTo(year, month) {
+      const y = Number(year);
+      const m = Number(month);
+      if (!y || !m) return;
+      const todayIso = getTodayIso();
+      state.calendarYear = y;
+      state.calendarMonth = m;
+      state.selectedDate = todayIso.slice(0, 7) === `${y}-${pad2(m)}` ? todayIso : `${y}-${pad2(m)}-01`;
       state.expandedTaskId = null;
       clearScheduleDraftAndEdit();
+      saveState();
       render();
+    }
+
+    function onCalendarMonthInput(value) {
+      if (!/^\d{4}-\d{2}$/.test(value || '')) return;
+      jumpCalendarTo(value.slice(0, 4), value.slice(5, 7));
+    }
+
+    // 캘린더 + 버튼: 선택한 날짜 기준으로 새 일정 입력창 열기
+    function openScheduleSheet() {
+      state.expandedTaskId = null;
+      clearScheduleDraftAndEdit();
+      state.scheduleModalOpen = true;
+      render();
+      setTimeout(() => {
+        const titleInput = document.getElementById('schedule-title-input');
+        if (titleInput) titleInput.focus();
+      }, 60);
+    }
+
+    function closeScheduleSheet() {
+      state.expandedTaskId = null;
+      state.scheduleModalOpen = false;
+      clearScheduleDraftAndEdit();
+      render();
+    }
+
+    function cancelScheduleEdit() {
+      closeScheduleSheet();
     }
 
     function escapeCalendarText(text) {
@@ -1973,18 +2108,10 @@
       }
     }
 
-    // 일정 항목 클릭 시 상단 입력칸 자동 세팅 및 완료/삭제/캘린더 알람 버튼 노출
+    // 일정 항목 클릭 시 해당 일정이 채워진 수정 입력창 열기
     function handleScheduleItemTap(id) {
       const task = state.tasks.find(t => t.id === id);
       if (!task) return;
-
-      const isAlreadySelected = state.expandedTaskId === id && state.editingScheduleId === id;
-      if (isAlreadySelected) {
-        state.expandedTaskId = null;
-        clearScheduleDraftAndEdit();
-        render();
-        return;
-      }
 
       state.expandedTaskId = id;
       state.editingScheduleId = id;
@@ -1998,31 +2125,24 @@
       state.draftEndMinute = task.endMinute || '';
       state.draftAlarmOffsets = normalizeAlarmOffsets(task.alarmOffsets);
       state.scheduleError = '';
+      state.scheduleModalOpen = true;
       render();
-
-      setTimeout(() => {
-        const titleInput = document.getElementById('schedule-title-input');
-        if (titleInput) {
-          titleInput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          titleInput.focus();
-        }
-      }, 30);
     }
 
     function toggleTaskDone(id) {
       state.tasks = state.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      state.scheduleModalOpen = false;
+      clearScheduleDraftAndEdit();
+      state.expandedTaskId = null;
       saveState();
       render();
     }
 
     function deleteTaskItem(id) {
       state.tasks = state.tasks.filter(t => t.id !== id);
-      if (state.expandedTaskId === id) {
-        state.expandedTaskId = null;
-      }
-      if (state.editingScheduleId === id) {
-        clearScheduleDraftAndEdit();
-      }
+      state.scheduleModalOpen = false;
+      state.expandedTaskId = null;
+      clearScheduleDraftAndEdit();
       saveState();
       render();
     }
@@ -2125,11 +2245,10 @@
 
         <section class="card calendar-card">
           <div class="cal-header">
-            <h2 class="cal-month-title">${state.calendarMonth}월 <span style="font-size:13px;font-weight:600;color:var(--text-muted);">${state.calendarYear}</span></h2>
+            <h2 class="cal-month-title cal-pick">${state.calendarMonth}월 <span style="font-size:13px;font-weight:600;color:var(--text-muted);">${state.calendarYear}</span><input type="month" class="cal-pick-input" id="cal-month-input" aria-label="연도와 월 선택" value="${state.calendarYear}-${pad2(state.calendarMonth)}" min="1970-01" max="2100-12" onclick="try{this.showPicker()}catch(e){}" onchange="onCalendarMonthInput(this.value)" /></h2>
             <div class="cal-nav-group">
-              <button type="button" class="cal-nav-btn" aria-label="이전 달" onclick="changeCalendarMonth(-1)">‹</button>
               <button type="button" class="cal-nav-btn" onclick="goCalendarToday()">TODAY</button>
-              <button type="button" class="cal-nav-btn" aria-label="다음 달" onclick="changeCalendarMonth(1)">›</button>
+              <button type="button" class="add-btn" style="width:30px;height:30px;font-size:20px;" aria-label="일정 추가" onclick="openScheduleSheet()">+</button>
             </div>
           </div>
 
@@ -2182,7 +2301,54 @@
             <div class="progress-fill" style="width:${pct}%;"></div>
           </div>
 
-          <div class="inline-add-form">
+          <div class="task-list" style="margin-top:12px;">
+            ${dayTasks.length > 0 ? dayTasks.map(t => {
+              const rangeText = buildTimeLabel(t.date, getTaskEndDate(t), t.startHour, t.startMinute, t.endHour, t.endMinute) || t.timeLabel || '';
+              const alarmBadges = getAlarmBadgesList(t.alarmOffsets);
+              return `
+                <article class="task-card cat-${t.category}" onclick="handleScheduleItemTap(${t.id})">
+                  <div class="task-card-main">
+                    <div style="min-width:0;flex:1;">
+                      <h3 class="task-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</h3>
+                      <div class="task-meta">
+                        <span class="pill ${t.category === '업무' ? 'pill-work' : t.category === '일상' ? 'pill-life' : 'pill-fit'}">${escapeHtml(t.category)}</span>
+                        ${rangeText ? `<span>${escapeHtml(rangeText)}</span>` : ''}
+                        ${alarmBadges.map(label => `<span class="pill pill-gray">🔔 ${escapeHtml(label)}</span>`).join('')}
+                      </div>
+                    </div>
+                    <span class="status-badge ${t.done ? 'done' : ''}">${t.done ? '완료' : '예정'}</span>
+                  </div>
+                </article>
+              `;
+            }).join('') : `
+              <div class="empty-state">${formatIsoKorean(state.selectedDate)} 일정이 없습니다.<br>상단의 + 버튼으로 일정을 추가하세요.</div>
+            `}
+          </div>
+        </section>
+
+        ${state.scheduleModalOpen ? renderScheduleSheet() : ''}
+      `;
+    }
+
+    // 일정 추가/수정 입력창 (하단 시트)
+    function renderScheduleSheet() {
+      const isEditing = Boolean(state.editingScheduleId);
+      const editingTask = isEditing ? state.tasks.find(t => t.id === state.editingScheduleId) : null;
+      const selectedAlarms = normalizeAlarmOffsets(state.draftAlarmOffsets);
+      const startDateVal = state.draftStartDate || state.selectedDate;
+      const endDateVal = state.draftEndDate || startDateVal;
+
+      return `
+        <div class="modal-backdrop sheet open" onclick="if(event.target===this)closeScheduleSheet()">
+          <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="schedule-sheet-title">
+            <div class="sheet-head">
+              <div>
+                <h3 id="schedule-sheet-title" style="margin:0;font-size:17px;">${isEditing ? '일정 수정' : '일정 추가'}</h3>
+                <p class="section-sub" style="margin-top:3px;">${formatIsoKorean(state.selectedDate)}</p>
+              </div>
+              <button type="button" class="sheet-close" aria-label="닫기" onclick="closeScheduleSheet()">✕</button>
+            </div>
+
             <div class="inline-add-top-row">
               <input
                 type="text"
@@ -2265,47 +2431,19 @@
             ${isEditing ? `
               <div class="action-row">
                 <button type="button" class="primary-btn slate" style="flex:1;" onclick="updateScheduleFromInput()">수정</button>
-                <button type="button" class="sec-btn" onclick="cancelScheduleEdit()">취소</button>
+                <button type="button" class="sec-btn" onclick="closeScheduleSheet()">취소</button>
               </div>
+              ${editingTask ? `
+                <div class="task-drawer-actions">
+                  <button type="button" class="cal-alarm-act-btn" onclick="exportScheduleToCalendarAlarm(${editingTask.id});">🔔 캘린더 알람</button>
+                  <button type="button" class="sec-btn" onclick="toggleTaskDone(${editingTask.id});">${editingTask.done ? '예정' : '완료'}</button>
+                  <button type="button" class="icon-del-btn" onclick="deleteTaskItem(${editingTask.id});">삭제</button>
+                </div>
+              ` : ''}
             ` : `
               <button type="button" class="primary-btn" style="width:100%;" onclick="addScheduleForSelectedDate()">저장</button>
             `}
           </div>
-        </section>
-
-        <div class="task-list">
-          ${dayTasks.length > 0 ? dayTasks.map(t => {
-            const isExpanded = state.expandedTaskId === t.id;
-            const isEditingThis = state.editingScheduleId === t.id;
-            const rangeText = buildTimeLabel(t.date, getTaskEndDate(t), t.startHour, t.startMinute, t.endHour, t.endMinute) || t.timeLabel || '';
-            const alarmBadges = getAlarmBadgesList(t.alarmOffsets);
-            return `
-              <article class="task-card cat-${t.category} ${isEditingThis ? 'editing-target' : ''}" onclick="handleScheduleItemTap(${t.id})">
-                <div class="task-card-main">
-                  <div style="min-width:0;flex:1;">
-                    <h3 class="task-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</h3>
-                    <div class="task-meta">
-                      <span class="pill ${t.category === '업무' ? 'pill-work' : t.category === '일상' ? 'pill-life' : 'pill-fit'}">${escapeHtml(t.category)}</span>
-                      ${rangeText ? `<span>${escapeHtml(rangeText)}</span>` : ''}
-                      ${alarmBadges.map(label => `<span class="pill pill-gray">🔔 ${escapeHtml(label)}</span>`).join('')}
-                    </div>
-                  </div>
-                  <span class="status-badge ${t.done ? 'done' : ''}">
-                    ${t.done ? '완료' : '예정'}
-                  </span>
-                </div>
-                ${isExpanded ? `
-                  <div class="task-drawer-actions" onclick="event.stopPropagation();">
-                    <button type="button" class="cal-alarm-act-btn" onclick="exportScheduleToCalendarAlarm(${t.id});">🔔 캘린더 알람</button>
-                    <button type="button" class="sec-btn" onclick="toggleTaskDone(${t.id});">${t.done ? '예정' : '완료'}</button>
-                    <button type="button" class="icon-del-btn" onclick="deleteTaskItem(${t.id});">삭제</button>
-                  </div>
-                ` : ''}
-              </article>
-            `;
-          }).join('') : `
-            <div class="empty-state">${formatIsoKorean(state.selectedDate)} 일정이 없습니다.</div>
-          `}
         </div>
       `;
     }
@@ -3239,6 +3377,9 @@
       const activeNav = document.getElementById(`nav-${state.tab}`);
       if (activeNav) activeNav.classList.add('active');
 
+      const prevSheet = container.querySelector('.sheet-card');
+      const prevScroll = prevSheet ? prevSheet.scrollTop : 0;
+
       if (state.tab === 'workout') {
         container.innerHTML = renderWorkoutTab();
       } else if (state.tab === 'weight') {
@@ -3246,6 +3387,9 @@
       } else {
         container.innerHTML = renderScheduleTab();
       }
+
+      const nextSheet = container.querySelector('.sheet-card');
+      if (nextSheet && prevScroll) nextSheet.scrollTop = prevScroll;
     }
 
     ['reset-confirm-modal', 'metric-edit-modal'].forEach(id => {
