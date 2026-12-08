@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Daily Plan" />
   <title>Daily_Plan — 일정 · 운동 · 체중 관리</title>
-  <!-- 인라인 SVG 아이콘 및 PWA 매니페스트 등록 -->
+  <!-- 인라인 SVG 아이콘 및 PWA 매니페스트 등록 (순백 · 딥네이비 · 연두(업무) · 하늘(일상) · 살구노랑(운동)) -->
   <script>
     (function registerInlinePwaAssets() {
       try {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#0f172a"/><rect x="28" y="34" width="136" height="128" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="6"/><path d="M28 74h136" stroke="#38bdf8" stroke-width="6"/><circle cx="64" cy="54" r="6" fill="#34d399"/><circle cx="128" cy="54" r="6" fill="#fbbf24"/><text x="96" y="124" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="44" font-weight="800">DP</text></svg>`;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#f1f3f5"/><rect x="28" y="34" width="136" height="128" rx="22" fill="#ffffff" stroke="#1e4079" stroke-width="6"/><path d="M28 74h136" stroke="#1e4079" stroke-width="6"/><circle cx="64" cy="54" r="6" fill="#84bd32"/><circle cx="128" cy="54" r="6" fill="#3898ec"/><text x="96" y="124" text-anchor="middle" fill="#1e4079" font-family="sans-serif" font-size="44" font-weight="800">DP</text></svg>`;
         const iconHref = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
         const iconLink = document.createElement('link');
@@ -31,8 +31,8 @@
           short_name: 'Daily_Plan',
           start_url: '.',
           display: 'standalone',
-          background_color: '#0f172a',
-          theme_color: '#0f172a',
+          background_color: '#ffffff',
+          theme_color: '#ffffff',
           icons: [{ src: iconHref, sizes: '192x192', type: 'image/svg+xml' }]
         };
         const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
@@ -47,33 +47,48 @@
   </script>
   <style>
     :root {
-      --bg-outer: #090e1a;
-      --bg-app: #0f172a;
-      --bg-card: #1e293b;
-      --bg-card-elev: #26354d;
-      --bg-subtle: #141e33;
-      --border-calm: rgba(148, 163, 184, 0.18);
-      --border-soft: rgba(148, 163, 184, 0.1);
+      /* 첨부 캘린더 레퍼런스 팔레트: 순백 + 딥네이비 + 라이트그레이 + 주말 슬레이트블루 */
+      --bg-outer: #f5f6f8;
+      --bg-app: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f3f5;
+      --bg-today-gray: #e6e8ec;
+      --border-calm: #e5e7eb;
+      --border-soft: #f0f1f4;
 
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
 
-      --accent-sky: #38bdf8;
-      --accent-sky-bg: rgba(56, 189, 248, 0.15);
-      --accent-sky-border: rgba(56, 189, 248, 0.42);
+      /* 딥 네이비 (선택된 날짜 카드, 월 타이틀, 주요 버튼) */
+      --accent-navy: #1e4079;
+      --accent-navy-dark: #16315e;
+      --accent-navy-bg: rgba(30, 64, 121, 0.08);
+      --accent-navy-border: rgba(30, 64, 121, 0.26);
 
-      --accent-mint: #34d399;
-      --accent-mint-bg: rgba(52, 211, 153, 0.15);
-      --accent-mint-border: rgba(52, 211, 153, 0.42);
+      /* 주말 날짜 숫자 (슬레이트 블루) */
+      --weekend-blue: #3b6ea5;
 
-      --accent-gold: #fbbf24;
-      --accent-gold-bg: rgba(251, 191, 36, 0.15);
-      --accent-gold-border: rgba(251, 191, 36, 0.42);
+      /* 구분 1: 업무 - 연두색에 가까운 그린 */
+      --cat-work-bar: #84bd32;
+      --cat-work-text: #4d7c0f;
+      --cat-work-bg: #f3f9ea;
+      --cat-work-border: rgba(132, 189, 50, 0.42);
 
-      --accent-coral: #fb7185;
-      --accent-coral-bg: rgba(251, 113, 133, 0.16);
-      --accent-coral-border: rgba(251, 113, 133, 0.45);
+      /* 구분 2: 일상 - 하늘색에 가까운 블루 */
+      --cat-life-bar: #3898ec;
+      --cat-life-text: #1d6fb8;
+      --cat-life-bg: #eef6fe;
+      --cat-life-border: rgba(56, 152, 236, 0.42);
+
+      /* 구분 3: 운동 - 상아/살구톤에 가까운 노랑 */
+      --cat-fit-bar: #eab676;
+      --cat-fit-text: #9a6523;
+      --cat-fit-bg: #fdf6ec;
+      --cat-fit-border: rgba(234, 182, 118, 0.52);
+
+      --accent-slate-act: #374151;
+      --accent-slate-border: rgba(55, 65, 81, 0.25);
     }
 
     * {
@@ -101,10 +116,11 @@
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
-      background: linear-gradient(180deg, #131c31 0%, var(--bg-app) 55%, #0b1120 100%);
+      background: var(--bg-app);
       display: flex;
       flex-direction: column;
       padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      box-shadow: 0 0 24px rgba(17, 24, 39, 0.04);
     }
 
     /* 상단 바 */
@@ -116,9 +132,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border-soft);
-      background: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-calm);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
     }
 
     .brand-group {
@@ -128,37 +144,36 @@
     }
 
     .brand-badge {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.3px;
-      background: linear-gradient(90deg, #f8fafc 0%, var(--accent-sky) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent-navy);
     }
 
     .live-clock {
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
-      padding: 3px 8px;
+      border: 1px solid var(--border-calm);
+      padding: 3px 9px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
 
     .reset-btn {
-      background: var(--accent-coral-bg);
-      border: 1px solid var(--accent-coral-border);
-      color: var(--accent-coral);
+      background: #ffffff;
+      border: 1px solid var(--text-primary);
+      color: var(--text-primary);
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .reset-btn:active {
+      background: var(--bg-subtle);
       transform: scale(0.97);
     }
 
@@ -173,21 +188,19 @@
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-calm);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 16px;
-      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.32);
     }
 
     .schedule-brand-hero {
-      background: linear-gradient(135deg, #1b2f4b 0%, #162238 55%, #192d3f 100%);
-      border: 1px solid var(--accent-sky-border);
-      border-radius: 18px;
-      padding: 15px 16px;
+      background: #ffffff;
+      border: 1px solid var(--border-calm);
+      border-radius: 16px;
+      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.38);
     }
 
     .schedule-brand-title {
@@ -195,18 +208,8 @@
       font-size: 22px;
       font-weight: 900;
       letter-spacing: -0.4px;
-      color: var(--text-primary);
+      color: var(--accent-navy);
       line-height: 1.15;
-    }
-
-    .card-goal {
-      background: linear-gradient(145deg, #1d3247 0%, #17253b 100%);
-      border-color: var(--accent-mint-border);
-    }
-
-    .card-body-metrics {
-      background: linear-gradient(145deg, #212e47 0%, #192338 100%);
-      border-color: var(--accent-gold-border);
     }
 
     .header-row {
@@ -232,8 +235,8 @@
     }
 
     .primary-btn {
-      background: linear-gradient(135deg, var(--accent-sky) 0%, #60a5fa 100%);
-      color: #081224;
+      background: var(--accent-navy);
+      color: #ffffff;
       border: none;
       border-radius: 12px;
       padding: 10px 14px;
@@ -241,19 +244,11 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.24);
     }
 
-    .primary-btn.mint {
-      background: linear-gradient(135deg, var(--accent-mint) 0%, #10b981 100%);
-      color: #041b11;
-      box-shadow: 0 4px 12px rgba(52, 211, 153, 0.24);
-    }
-
-    .primary-btn.gold {
-      background: linear-gradient(135deg, var(--accent-gold) 0%, #f59e0b 100%);
-      color: #1f1302;
-      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.22);
+    .primary-btn.slate {
+      background: var(--weekend-blue);
+      color: #ffffff;
     }
 
     .primary-btn:active, .sec-btn:active, .danger-btn:active {
@@ -261,7 +256,7 @@
     }
 
     .sec-btn {
-      background: var(--bg-card-elev);
+      background: var(--bg-subtle);
       color: var(--text-primary);
       border: 1px solid var(--border-calm);
       border-radius: 12px;
@@ -273,9 +268,9 @@
     }
 
     .danger-btn {
-      background: var(--accent-coral-bg);
-      border: 1px solid var(--accent-coral-border);
-      color: var(--accent-coral);
+      background: var(--bg-subtle);
+      border: 1px solid var(--accent-slate-border);
+      color: var(--accent-slate-act);
       border-radius: 12px;
       padding: 9px 12px;
       font-size: 12px;
@@ -296,31 +291,40 @@
       white-space: nowrap;
     }
 
+    /* 구분 1: 업무 (연두색에 가까운 그린) */
     .pill-work {
-      background: var(--accent-gold-bg);
-      border-color: var(--accent-gold-border);
-      color: var(--accent-gold);
+      background: var(--cat-work-bg);
+      border-color: var(--cat-work-border);
+      color: var(--cat-work-text);
     }
 
+    /* 구분 2: 일상 (하늘색에 가까운 블루) */
     .pill-life {
-      background: var(--accent-mint-bg);
-      border-color: var(--accent-mint-border);
-      color: var(--accent-mint);
+      background: var(--cat-life-bg);
+      border-color: var(--cat-life-border);
+      color: var(--cat-life-text);
     }
 
+    /* 구분 3: 운동 (상아/살구톤에 가까운 노랑) */
     .pill-fit {
-      background: var(--accent-sky-bg);
-      border-color: var(--accent-sky-border);
-      color: var(--accent-sky);
+      background: var(--cat-fit-bg);
+      border-color: var(--cat-fit-border);
+      color: var(--cat-fit-text);
     }
 
-    .pill-coral {
-      background: var(--accent-coral-bg);
-      border-color: var(--accent-coral-border);
-      color: var(--accent-coral);
+    .pill-navy {
+      background: var(--accent-navy-bg);
+      border-color: var(--accent-navy-border);
+      color: var(--accent-navy);
     }
 
-    /* 탭 1: 월간 캘린더 */
+    .pill-gray {
+      background: var(--bg-subtle);
+      border-color: var(--border-calm);
+      color: var(--text-secondary);
+    }
+
+    /* 탭 1: 월간 캘린더 (첨부 레퍼런스 스타일) */
     .calendar-card {
       padding: 14px 10px 12px;
     }
@@ -330,15 +334,16 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 0 4px 12px;
+      padding: 0 6px 12px;
     }
 
     .cal-month-title {
       margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
       font-variant-numeric: tabular-nums;
+      color: var(--accent-navy);
     }
 
     .cal-nav-group {
@@ -348,14 +353,14 @@
     }
 
     .cal-nav-btn {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-calm);
+      background: #ffffff;
+      border: 1.5px solid var(--text-primary);
       color: var(--text-primary);
-      border-radius: 10px;
-      min-width: 34px;
-      height: 32px;
-      padding: 0 10px;
-      font-size: 13px;
+      border-radius: 999px;
+      min-width: 32px;
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -363,167 +368,169 @@
       justify-content: center;
     }
 
+    .cal-nav-btn:active {
+      background: var(--bg-subtle);
+    }
+
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
+      gap: 2px;
       margin-bottom: 6px;
       text-align: center;
+      border-bottom: 1px solid var(--border-calm);
+      padding-bottom: 5px;
     }
 
     .cal-weekday {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--text-muted);
-      padding: 3px 0;
+      color: var(--text-primary);
+      padding: 2px 0;
     }
 
+    .cal-weekday.sat,
     .cal-weekday.sun {
-      color: var(--accent-coral);
-    }
-
-    .cal-weekday.sat {
-      color: var(--accent-sky);
+      color: var(--weekend-blue);
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
+      gap: 3px;
     }
 
     .cal-cell {
-      min-height: 84px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
-      border-radius: 11px;
-      padding: 5px 4px;
+      min-height: 86px;
+      background: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
-      gap: 2.5px;
+      gap: 3px;
       cursor: pointer;
       overflow: hidden;
       transition: background 0.14s ease, border-color 0.14s ease;
     }
 
     .cal-cell.outside {
-      opacity: 0.4;
+      opacity: 0.38;
     }
 
-    .cal-cell.holiday-day {
-      background: rgba(251, 113, 133, 0.09);
-      border-color: rgba(251, 113, 133, 0.3);
+    /* 오늘 날짜: 첨부 이미지의 8번 칸처럼 부드러운 라이트 그레이 박스 */
+    .cal-cell.today:not(.selected) {
+      background: var(--bg-today-gray);
     }
 
-    .cal-cell.today {
-      border-color: var(--accent-mint-border);
-      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.25);
-    }
-
+    /* 선택된 날짜: 첨부 이미지의 30번 칸처럼 딥 네이비 카드 + 흰색 텍스트 */
     .cal-cell.selected {
-      background: #233554;
-      border-color: var(--accent-sky);
-      box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.45);
+      background: var(--accent-navy);
+      border-color: var(--accent-navy);
     }
 
     .cal-day-row {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      padding: 0 2px;
+      padding: 0 2px 2px;
     }
 
     .cal-day-num {
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 13.5px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--text-primary);
     }
 
+    .cal-cell.sat .cal-day-num,
     .cal-cell.sun .cal-day-num,
     .cal-cell.holiday-day .cal-day-num {
-      color: var(--accent-coral);
+      color: var(--weekend-blue);
     }
 
-    .cal-cell.sat:not(.holiday-day) .cal-day-num {
-      color: var(--accent-sky);
+    .cal-cell.selected .cal-day-num {
+      color: #ffffff !important;
     }
 
-    .cal-today-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--accent-mint);
-    }
-
+    /* 공휴일 배지: 첨부 이미지의 '25 크리스마스' 스타일 */
     .cal-holiday-badge {
       font-size: 9px;
-      line-height: 1.2;
-      font-weight: 800;
-      color: #fda4af;
-      background: rgba(251, 113, 133, 0.24);
-      border-radius: 4px;
-      padding: 1.5px 3.5px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--cat-fit-text);
+      background: var(--cat-fit-bg);
+      border-left: 2.5px solid var(--cat-fit-bar);
+      border-radius: 3px;
+      padding: 1.5px 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       display: block;
+    }
+
+    .cal-cell.selected .cal-holiday-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
     }
 
     .cal-items {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 2.5px;
       min-width: 0;
     }
 
+    /* 캘린더 일정 칩: 좌측 세로 컬러 바 (업무=연두, 일상=하늘, 운동=살구노랑) */
     .cal-chip {
       font-size: 10px;
       line-height: 1.25;
       font-weight: 700;
-      padding: 2px 4px;
-      border-radius: 5px;
+      padding: 1.5px 3px 1.5px 4px;
+      border-radius: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       display: block;
+      background: transparent;
+      color: var(--text-primary);
+      border-left: 3px solid var(--cat-work-bar);
     }
 
-    .cal-chip.pending {
-      background: rgba(56, 189, 248, 0.18);
-      color: #e0f2fe;
-      border-left: 2px solid var(--accent-sky);
+    .cal-chip.cat-업무 {
+      border-left-color: var(--cat-work-bar);
     }
 
-    .cal-chip.pending.cat-업무 {
-      background: rgba(251, 191, 36, 0.2);
-      color: #fef3c7;
-      border-left-color: var(--accent-gold);
+    .cal-chip.cat-일상 {
+      border-left-color: var(--cat-life-bar);
     }
 
-    .cal-chip.pending.cat-운동 {
-      background: rgba(251, 113, 133, 0.2);
-      color: #ffe4e6;
-      border-left-color: var(--accent-coral);
+    .cal-chip.cat-운동 {
+      border-left-color: var(--cat-fit-bar);
+    }
+
+    .cal-cell.selected .cal-chip {
+      color: #ffffff;
     }
 
     .cal-chip.done {
-      background: rgba(52, 211, 153, 0.15);
-      color: var(--accent-mint);
-      border-left: 2px solid var(--accent-mint);
       text-decoration: line-through;
-      opacity: 0.85;
+      opacity: 0.65;
     }
 
     .cal-more {
       font-size: 9.5px;
       font-weight: 800;
-      color: var(--accent-gold);
+      color: var(--accent-navy);
       padding: 0 3px;
     }
 
+    .cal-cell.selected .cal-more {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
     .selected-date-card {
-      border-color: var(--accent-sky-border);
+      border-color: var(--border-calm);
     }
 
     .selected-holiday-tag {
@@ -531,10 +538,10 @@
       align-items: center;
       margin-top: 6px;
       font-size: 11.5px;
-      font-weight: 800;
-      color: #fda4af;
-      background: rgba(251, 113, 133, 0.18);
-      border: 1px solid rgba(251, 113, 133, 0.4);
+      font-weight: 700;
+      color: var(--weekend-blue);
+      background: var(--cat-life-bg);
+      border: 1px solid var(--cat-life-border);
       padding: 3px 9px;
       border-radius: 999px;
     }
@@ -548,10 +555,11 @@
       margin-bottom: 8px;
       gap: 8px;
       flex-wrap: wrap;
+      color: var(--text-primary);
     }
 
     .progress-track {
-      height: 8px;
+      height: 7px;
       background: var(--bg-subtle);
       border-radius: 999px;
       overflow: hidden;
@@ -559,7 +567,7 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent-sky) 0%, var(--accent-mint) 100%);
+      background: var(--accent-navy);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
@@ -567,7 +575,7 @@
     .inline-add-form {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border-soft);
@@ -578,9 +586,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: var(--accent-gold-bg);
-      border: 1px solid var(--accent-gold-border);
-      color: var(--accent-gold);
+      background: var(--accent-navy-bg);
+      border: 1px solid var(--accent-navy-border);
+      color: var(--accent-navy);
       border-radius: 11px;
       padding: 8px 11px;
       font-size: 12px;
@@ -602,7 +610,7 @@
 
     .time-slot-box {
       background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-calm);
       border-radius: 12px;
       padding: 8px;
       display: flex;
@@ -613,7 +621,7 @@
     .time-slot-label {
       font-size: 11px;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     .time-slot-pair {
@@ -622,15 +630,60 @@
       gap: 6px;
     }
 
+    /* 다중 선택 캘린더 알람 옵션 영역 */
+    .alarm-multi-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-calm);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .alarm-multi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .alarm-chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .alarm-chip-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-calm);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+
+    .alarm-chip-btn.selected {
+      background: var(--accent-navy);
+      border-color: var(--accent-navy);
+      color: #ffffff;
+    }
+
     .error-inline-text {
       font-size: 12px;
       font-weight: 700;
-      color: var(--accent-coral);
+      color: var(--accent-navy);
       margin: 0;
     }
 
     input, select, textarea {
-      background: var(--bg-subtle);
+      background: #ffffff;
       color: var(--text-primary);
       border: 1px solid var(--border-calm);
       border-radius: 12px;
@@ -643,7 +696,8 @@
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--accent-sky);
+      border-color: var(--accent-navy);
+      box-shadow: 0 0 0 2.5px rgba(30, 64, 121, 0.14);
     }
 
     .task-list {
@@ -655,7 +709,7 @@
     .task-card {
       background: var(--bg-card);
       border: 1px solid var(--border-calm);
-      border-radius: 15px;
+      border-radius: 14px;
       padding: 13px 14px;
       display: flex;
       flex-direction: column;
@@ -664,13 +718,14 @@
     }
 
     .task-card.editing-target {
-      border-color: var(--accent-gold);
-      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+      background: var(--bg-subtle);
+      border-color: var(--accent-navy);
     }
 
-    .task-card.cat-업무 { border-left: 4px solid var(--accent-gold); }
-    .task-card.cat-일상 { border-left: 4px solid var(--accent-mint); }
-    .task-card.cat-운동 { border-left: 4px solid var(--accent-sky); }
+    /* 일정 리스트 좌측 세로 바: 업무(연두), 일상(하늘), 운동(살구노랑) */
+    .task-card.cat-업무 { border-left: 4px solid var(--cat-work-bar); }
+    .task-card.cat-일상 { border-left: 4px solid var(--cat-life-bar); }
+    .task-card.cat-운동 { border-left: 4px solid var(--cat-fit-bar); }
 
     .task-card-main {
       display: flex;
@@ -684,6 +739,7 @@
       font-weight: 700;
       margin: 0 0 6px;
       word-break: break-word;
+      color: var(--text-primary);
     }
 
     .task-title.done {
@@ -694,16 +750,16 @@
     .task-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-size: 12px;
       color: var(--text-secondary);
       flex-wrap: wrap;
     }
 
     .status-badge {
-      border: 1px solid var(--accent-sky-border);
-      background: var(--accent-sky-bg);
-      color: var(--accent-sky);
+      border: 1px solid var(--accent-navy-border);
+      background: var(--accent-navy-bg);
+      color: var(--accent-navy);
       padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
@@ -712,24 +768,35 @@
     }
 
     .status-badge.done {
-      background: var(--accent-mint-bg);
-      border-color: var(--accent-mint-border);
-      color: var(--accent-mint);
+      background: var(--bg-subtle);
+      border-color: var(--border-calm);
+      color: var(--text-secondary);
     }
 
     .task-drawer-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 7px;
       padding-top: 8px;
       border-top: 1px solid var(--border-soft);
       flex-wrap: wrap;
     }
 
+    .cal-alarm-act-btn {
+      border: 1px solid var(--accent-navy);
+      background: var(--accent-navy);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .edit-act-btn {
-      border: 1px solid var(--accent-gold-border);
-      background: var(--accent-gold-bg);
-      color: var(--accent-gold);
+      border: 1px solid var(--accent-navy-border);
+      background: var(--accent-navy-bg);
+      color: var(--accent-navy);
       border-radius: 10px;
       padding: 6px 11px;
       font-size: 12px;
@@ -738,9 +805,9 @@
     }
 
     .icon-del-btn {
-      border: 1px solid var(--accent-coral-border);
-      background: var(--accent-coral-bg);
-      color: var(--accent-coral);
+      border: 1px solid var(--border-calm);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
       border-radius: 10px;
       padding: 6px 11px;
       font-size: 12px;
@@ -783,10 +850,9 @@
     }
 
     .type-chip-btn.active {
-      background: var(--accent-sky-bg);
-      border-color: var(--accent-sky);
-      color: var(--text-primary);
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+      background: var(--accent-navy);
+      border-color: var(--accent-navy);
+      color: #ffffff;
     }
 
     .replay-banner {
@@ -794,9 +860,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: var(--accent-mint-bg);
-      border: 1px solid var(--accent-mint-border);
-      color: var(--accent-mint);
+      background: var(--bg-subtle);
+      border: 1px solid var(--accent-navy-border);
+      color: var(--accent-navy);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 12px;
@@ -811,8 +877,8 @@
       height: 245px;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--accent-sky-border);
-      background: #111c33;
+      border: 1px solid var(--border-calm);
+      background: var(--bg-subtle);
       margin: 12px 0 10px;
       touch-action: none;
     }
@@ -826,7 +892,7 @@
     .map-fallback-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -846,7 +912,7 @@
       font-size: 11.5px;
       color: var(--text-secondary);
       background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-calm);
       border-radius: 12px;
       padding: 8px 10px;
       margin-bottom: 10px;
@@ -869,20 +935,20 @@
 
     .metric-box {
       background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-calm);
       border-radius: 14px;
       padding: 12px 10px;
       text-align: center;
     }
 
-    .metric-box.highlight-sky { border-color: var(--accent-sky-border); background: rgba(56, 189, 248, 0.08); }
-    .metric-box.highlight-mint { border-color: var(--accent-mint-border); background: rgba(52, 211, 153, 0.08); }
-    .metric-box.highlight-gold { border-color: var(--accent-gold-border); background: rgba(251, 191, 36, 0.08); }
-    .metric-box.highlight-coral { border-color: var(--accent-coral-border); background: rgba(251, 113, 133, 0.09); }
+    .metric-box.highlight-navy { border-color: var(--accent-navy-border); background: #f8fafd; }
+    .metric-box.highlight-work { border-color: var(--cat-work-border); background: var(--cat-work-bg); }
+    .metric-box.highlight-life { border-color: var(--cat-life-border); background: var(--cat-life-bg); }
+    .metric-box.highlight-fit { border-color: var(--cat-fit-border); background: var(--cat-fit-bg); }
 
     .metric-label {
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       margin-bottom: 4px;
     }
 
@@ -912,15 +978,15 @@
       align-items: center;
       gap: 10px;
       background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-calm);
       border-radius: 13px;
       padding: 11px 12px;
       cursor: pointer;
     }
 
     .history-item.active-route {
-      border-color: var(--accent-mint);
-      background: var(--bg-card-elev);
+      border-color: var(--accent-navy);
+      background: #f4f7fb;
     }
 
     .history-item-actions {
@@ -941,8 +1007,8 @@
     }
 
     .history-item.delete-revealed {
-      border-color: var(--accent-coral-border);
-      background: rgba(251, 113, 133, 0.08);
+      border-color: var(--accent-navy);
+      background: #eef2f8;
     }
 
     /* 탭 3: 체중 & BMI */
@@ -958,7 +1024,7 @@
     .goal-big-num {
       font-size: 26px;
       font-weight: 900;
-      color: var(--accent-mint);
+      color: var(--accent-navy);
       font-variant-numeric: tabular-nums;
     }
 
@@ -979,13 +1045,13 @@
       background: var(--bg-subtle);
       padding: 4px;
       border-radius: 12px;
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-calm);
     }
 
     .report-period-btn {
       background: transparent;
       border: 1px solid transparent;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       border-radius: 9px;
       padding: 7px 6px;
       font-size: 12px;
@@ -994,9 +1060,9 @@
     }
 
     .report-period-btn.active {
-      background: var(--bg-card-elev);
-      border-color: var(--accent-gold-border);
-      color: var(--accent-gold);
+      background: var(--accent-navy);
+      border-color: var(--accent-navy);
+      color: #ffffff;
     }
 
     .report-summary-strip {
@@ -1008,7 +1074,7 @@
 
     .report-mini-box {
       background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-calm);
       border-radius: 11px;
       padding: 8px 6px;
       text-align: center;
@@ -1017,8 +1083,9 @@
 
     .report-mini-label {
       font-size: 10.5px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       margin-bottom: 2px;
+      font-weight: 700;
     }
 
     .report-mini-val {
@@ -1028,8 +1095,8 @@
     }
 
     .chart-wrap {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      border: 1px solid var(--border-calm);
       border-radius: 15px;
       padding: 12px;
       margin-top: 10px;
@@ -1050,8 +1117,8 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-calm);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1075,8 +1142,8 @@
     }
 
     .nav-btn.active {
-      color: var(--text-primary);
-      background: var(--accent-sky-bg);
+      color: #ffffff;
+      background: var(--accent-navy);
     }
 
     .nav-icon {
@@ -1088,7 +1155,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(17, 24, 39, 0.42);
+      backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1103,13 +1171,14 @@
     .modal-card {
       width: 100%;
       max-width: 400px;
-      background: var(--bg-card);
+      background: #ffffff;
       border: 1px solid var(--border-calm);
       border-radius: 20px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.14);
     }
 
     .input-row {
@@ -1186,16 +1255,25 @@
       <p id="metric-edit-error" class="error-inline-text" style="display:none;"></p>
       <div class="action-row" style="justify-content:flex-end;">
         <button type="button" class="sec-btn" onclick="closeModal('metric-edit-modal')">취소</button>
-        <button type="button" class="primary-btn mint" id="metric-edit-save-btn">저장</button>
+        <button type="button" class="primary-btn" id="metric-edit-save-btn">저장</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'dailyplan_v6_complete';
+    const STORAGE_KEY = 'dailyplan_v10_cal_reference';
     const KAKAO_APP_KEY = 'c7812d9039ab233b0a8b9f6d1512d2a8';
     const KAKAO_SDK_URL = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_APP_KEY}&autoload=false`;
     const DEFAULT_CENTER = { lat: 37.5665, lng: 126.9780 };
+
+    // 알람 옵션 (중복 선택 가능: 정시, 10분 전, 30분 전, 1시간 전, 1일 전)
+    const ALARM_OPTIONS = [
+      { id: '0', label: '정시', minutes: 0 },
+      { id: '10', label: '10분 전', minutes: 10 },
+      { id: '30', label: '30분 전', minutes: 30 },
+      { id: '60', label: '1시간 전', minutes: 60 },
+      { id: '1440', label: '1일 전', minutes: 1440 }
+    ];
 
     // 걷기 기본, 러닝과 함께 제공
     const WORKOUT_TYPES = [
@@ -1279,7 +1357,7 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
-    // 모든 입력값 및 선택값은 빈 상태('') 또는 미선택('')으로 시작
+    // 모든 입력값 및 선택값은 빈 상태('') 또는 미선택([], '')으로 시작
     function createEmptyState() {
       const now = new Date();
       return {
@@ -1293,6 +1371,7 @@
         draftStartMinute: '',
         draftEndHour: '',
         draftEndMinute: '',
+        draftAlarmOffsets: [],
         editingScheduleId: null,
         scheduleError: '',
         expandedTaskId: null,
@@ -1337,6 +1416,13 @@
 
     let editingMetricField = null;
 
+    function normalizeAlarmOffsets(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      const validIds = new Set(ALARM_OPTIONS.map(o => o.id));
+      const unique = Array.from(new Set(rawList.map(String).filter(id => validIds.has(id))));
+      return unique.sort((a, b) => Number(a) - Number(b));
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1349,7 +1435,10 @@
           calendarYear: Number(parsed.calendarYear) || base.calendarYear,
           calendarMonth: (Number(parsed.calendarMonth) >= 1 && Number(parsed.calendarMonth) <= 12) ? Number(parsed.calendarMonth) : base.calendarMonth,
           selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(parsed.selectedDate || '') ? parsed.selectedDate : base.selectedDate,
-          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks.map(t => ({
+            ...t,
+            alarmOffsets: normalizeAlarmOffsets(t.alarmOffsets || (t.alarmOffset ? [t.alarmOffset] : []))
+          })) : [],
           workoutType: WORKOUT_TYPES.some(t => t.id === parsed.workoutType) ? parsed.workoutType : 'walking',
           workoutRecords: Array.isArray(parsed.workoutRecords) ? parsed.workoutRecords : [],
           targetWeightKg: typeof parsed.targetWeightKg === 'number' && !Number.isNaN(parsed.targetWeightKg) ? parsed.targetWeightKg : null,
@@ -1361,6 +1450,7 @@
           activeDeleteWorkoutId: null,
           expandedTaskId: null,
           editingScheduleId: null,
+          draftAlarmOffsets: [],
           modalAmPm: '',
           modalDate: ''
         };
@@ -1491,8 +1581,20 @@
       state.draftStartMinute = '';
       state.draftEndHour = '';
       state.draftEndMinute = '';
+      state.draftAlarmOffsets = [];
       state.editingScheduleId = null;
       state.scheduleError = '';
+    }
+
+    function toggleDraftAlarmOption(alarmId) {
+      const current = new Set(state.draftAlarmOffsets || []);
+      if (current.has(alarmId)) {
+        current.delete(alarmId);
+      } else {
+        current.add(alarmId);
+      }
+      state.draftAlarmOffsets = normalizeAlarmOffsets(Array.from(current));
+      render();
     }
 
     function changeCalendarMonth(delta) {
@@ -1561,7 +1663,8 @@
         sh: shEl ? shEl.value : state.draftStartHour,
         sm: smEl ? smEl.value : state.draftStartMinute,
         eh: ehEl ? ehEl.value : state.draftEndHour,
-        em: emEl ? emEl.value : state.draftEndMinute
+        em: emEl ? emEl.value : state.draftEndMinute,
+        alarmOffsets: normalizeAlarmOffsets(state.draftAlarmOffsets)
       };
     }
 
@@ -1595,7 +1698,7 @@
       }
 
       state.scheduleError = '';
-      state.tasks.push({
+      const newTask = {
         id: Date.now(),
         date: state.selectedDate,
         title: vals.title,
@@ -1606,12 +1709,17 @@
         endMinute: vals.em,
         startMinutes: check.startMins,
         timeLabel: `${vals.sh}:${vals.sm} - ${vals.eh}:${vals.em}`,
+        alarmOffsets: vals.alarmOffsets,
         done: false
-      });
+      };
+      state.tasks.push(newTask);
 
       clearScheduleDraftAndEdit();
       saveState();
       render();
+      if (newTask.alarmOffsets.length > 0) {
+        exportScheduleToCalendarAlarm(newTask);
+      }
     }
 
     function updateScheduleFromInput() {
@@ -1636,7 +1744,8 @@
         endHour: vals.eh,
         endMinute: vals.em,
         startMinutes: check.startMins,
-        timeLabel: `${vals.sh}:${vals.sm} - ${vals.eh}:${vals.em}`
+        timeLabel: `${vals.sh}:${vals.sm} - ${vals.eh}:${vals.em}`,
+        alarmOffsets: vals.alarmOffsets
       } : t);
 
       state.expandedTaskId = null;
@@ -1651,7 +1760,101 @@
       render();
     }
 
-    // 일정 항목 클릭 시 상단 입력칸 자동 세팅 및 완료/수정/삭제 버튼 노출
+    function escapeCalendarText(text) {
+      return String(text || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
+    }
+
+    function formatCalendarLocalTimestamp(dateIso, hourStr, minStr) {
+      const cleanDate = (dateIso || getTodayIso()).replace(/-/g, '');
+      const hh = String(hourStr || '09').padStart(2, '0');
+      const mm = String(minStr || '00').padStart(2, '0');
+      return `${cleanDate}T${hh}${mm}00`;
+    }
+
+    function getAlarmBadgesList(offsets) {
+      const list = normalizeAlarmOffsets(offsets);
+      return list.map(id => {
+        const found = ALARM_OPTIONS.find(o => o.id === id);
+        return found ? found.label : '';
+      }).filter(Boolean);
+    }
+
+    // 스마트폰 기본 캘린더(iOS·Samsung·Google Calendar)용 다중 알람 일정(.ics) 내보내기
+    function exportScheduleToCalendarAlarm(taskOrId) {
+      const task = typeof taskOrId === 'object'
+        ? taskOrId
+        : state.tasks.find(t => t.id === taskOrId);
+      if (!task) return;
+
+      const startH = task.startHour || '09';
+      const startM = task.startMinute || '00';
+      let endH = task.endHour || startH;
+      let endM = task.endMinute || startM;
+      if (endH === startH && endM === startM) {
+        const total = parseInt(startH, 10) * 60 + parseInt(startM, 10) + 30;
+        endH = String(Math.min(23, Math.floor(total / 60))).padStart(2, '0');
+        endM = String(total % 60).padStart(2, '0');
+      }
+
+      const dtStart = formatCalendarLocalTimestamp(task.date, startH, startM);
+      const dtEnd = formatCalendarLocalTimestamp(task.date, endH, endM);
+      const now = new Date();
+      const dtStamp = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(now.getUTCDate()).padStart(2, '0')}T${String(now.getUTCHours()).padStart(2, '0')}${String(now.getUTCMinutes()).padStart(2, '0')}${String(now.getUTCSeconds()).padStart(2, '0')}Z`;
+
+      const offsets = normalizeAlarmOffsets(task.alarmOffsets);
+      const effectiveOffsets = offsets.length > 0 ? offsets : ['10'];
+      const summary = `[${task.category || '일정'}] ${task.title}`;
+
+      const valarmBlocks = effectiveOffsets.map(id => {
+        const mins = Math.max(0, parseInt(id, 10) || 0);
+        const triggerStr = mins === 0 ? '-PT0M' : `-PT${mins}M`;
+        return [
+          'BEGIN:VALARM',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeCalendarText(summary)}`,
+          `TRIGGER:${triggerStr}`,
+          'END:VALARM'
+        ].join('\r\n');
+      }).join('\r\n');
+
+      const calLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Daily_Plan//Schedule Alarm//KO',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:dailyplan-${task.id}@dailyplan.local`,
+        `DTSTAMP:${dtStamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${escapeCalendarText(summary)}`,
+        `DESCRIPTION:${escapeCalendarText(`Daily_Plan 일정 (${task.date} ${startH}:${startM} - ${endH}:${endM})`)}`,
+        valarmBlocks,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      try {
+        const blob = new Blob([calLines], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `DailyPlan_${task.date}_${startH}${startM}.ics`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      } catch (err) {
+        // 다운로드 차단 환경 예외 처리
+      }
+    }
+
+    // 일정 항목 클릭 시 상단 입력칸 자동 세팅 및 완료/수정/삭제/캘린더 알람 버튼 노출
     function handleScheduleItemTap(id) {
       const task = state.tasks.find(t => t.id === id);
       if (!task) return;
@@ -1672,6 +1875,7 @@
       state.draftStartMinute = task.startMinute || '';
       state.draftEndHour = task.endHour || '';
       state.draftEndMinute = task.endMinute || '';
+      state.draftAlarmOffsets = normalizeAlarmOffsets(task.alarmOffsets);
       state.scheduleError = '';
       render();
 
@@ -1720,7 +1924,9 @@
     }
 
     function buildCalendarCells(year, month) {
-      const firstDow = new Date(year, month - 1, 1).getDay();
+      // 첨부 레퍼런스처럼 월요일 시작 주간 배열 (월 화 수 목 금 토 일)
+      const rawDow = new Date(year, month - 1, 1).getDay();
+      const firstDow = rawDow === 0 ? 6 : rawDow - 1;
       const daysInMonth = new Date(year, month, 0).getDate();
       const prevDays = new Date(year, month - 1, 0).getDate();
       const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
@@ -1772,35 +1978,36 @@
       const doneCount = dayTasks.filter(t => t.done).length;
       const totalCount = dayTasks.length;
       const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-      const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+      const weekdays = ['월', '화', '수', '목', '금', '토', '일'];
       const isEditing = Boolean(state.editingScheduleId);
+      const selectedAlarms = normalizeAlarmOffsets(state.draftAlarmOffsets);
 
       return `
         <section class="schedule-brand-hero">
           <div>
             <h1 class="schedule-brand-title">Daily_Plan</h1>
           </div>
-          <span class="pill pill-fit">${state.calendarYear}.${String(state.calendarMonth).padStart(2, '0')}</span>
+          <span class="pill pill-navy">${state.calendarYear}.${String(state.calendarMonth).padStart(2, '0')}</span>
         </section>
 
         <section class="card calendar-card">
           <div class="cal-header">
-            <h2 class="cal-month-title">${state.calendarYear}년 ${state.calendarMonth}월</h2>
+            <h2 class="cal-month-title">${state.calendarMonth}월 <span style="font-size:13px;font-weight:600;color:var(--text-muted);">${state.calendarYear}</span></h2>
             <div class="cal-nav-group">
               <button type="button" class="cal-nav-btn" aria-label="이전 달" onclick="changeCalendarMonth(-1)">‹</button>
-              <button type="button" class="cal-nav-btn" onclick="goCalendarToday()">오늘</button>
+              <button type="button" class="cal-nav-btn" onclick="goCalendarToday()">TODAY</button>
               <button type="button" class="cal-nav-btn" aria-label="다음 달" onclick="changeCalendarMonth(1)">›</button>
             </div>
           </div>
 
           <div class="cal-weekdays">
-            ${weekdays.map((w, idx) => `<div class="cal-weekday ${idx === 0 ? 'sun' : idx === 6 ? 'sat' : ''}">${w}</div>`).join('')}
+            ${weekdays.map((w, idx) => `<div class="cal-weekday ${idx === 5 ? 'sat' : idx === 6 ? 'sun' : ''}">${w}</div>`).join('')}
           </div>
 
           <div class="cal-grid">
             ${cells.map(cell => {
               const hasHoliday = Boolean(cell.holidayName);
-              const preview = cell.tasks.slice(0, hasHoliday ? 1 : 2);
+              const preview = cell.tasks.slice(0, hasHoliday ? 2 : 3);
               const extra = Math.max(0, cell.tasks.length - preview.length);
               const cls = [
                 'cal-cell',
@@ -1808,20 +2015,19 @@
                 hasHoliday ? 'holiday-day' : '',
                 cell.isToday ? 'today' : '',
                 cell.isSelected ? 'selected' : '',
-                cell.dow === 0 ? 'sun' : '',
-                cell.dow === 6 ? 'sat' : ''
+                cell.dow === 5 ? 'sat' : '',
+                cell.dow === 6 ? 'sun' : ''
               ].filter(Boolean).join(' ');
 
               return `
                 <div class="${cls}" onclick="selectCalendarDate('${cell.iso}')">
                   <div class="cal-day-row">
                     <span class="cal-day-num">${cell.day}</span>
-                    ${cell.isToday ? '<span class="cal-today-dot"></span>' : ''}
                   </div>
                   ${hasHoliday ? `<span class="cal-holiday-badge">${escapeHtml(cell.holidayName)}</span>` : ''}
                   <div class="cal-items">
                     ${preview.map(item => `
-                      <span class="cal-chip ${item.done ? 'done' : `pending cat-${item.category}`}">${escapeHtml(item.title)}</span>
+                      <span class="cal-chip cat-${item.category} ${item.done ? 'done' : ''}">${escapeHtml(item.title)}</span>
                     `).join('')}
                     ${extra > 0 ? `<span class="cal-more">+${extra}</span>` : ''}
                   </div>
@@ -1835,9 +2041,9 @@
           <div class="progress-header">
             <div>
               <span>${formatIsoKorean(state.selectedDate)}</span>
-              ${selectedHoliday ? `<div><span class="selected-holiday-tag">🇰🇷 ${escapeHtml(selectedHoliday)}</span></div>` : ''}
+              ${selectedHoliday ? `<div><span class="selected-holiday-tag">★ ${escapeHtml(selectedHoliday)}</span></div>` : ''}
             </div>
-            <span style="color:var(--accent-mint);">완료 ${doneCount}/${totalCount} (${pct}%)</span>
+            <span style="color:var(--accent-navy);">완료 ${doneCount}/${totalCount} (${pct}%)</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" style="width:${pct}%;"></div>
@@ -1893,11 +2099,30 @@
               </div>
             </div>
 
+            <div class="alarm-multi-box">
+              <div class="alarm-multi-header">
+                <span class="time-slot-label">🔔 캘린더 알람 (중복 선택 가능)</span>
+                ${selectedAlarms.length > 0 ? `<span class="pill pill-navy" style="padding:2px 8px;font-size:11px;">${selectedAlarms.length}개 선택</span>` : ''}
+              </div>
+              <div class="alarm-chips-grid">
+                ${ALARM_OPTIONS.map(opt => {
+                  const isSelected = selectedAlarms.includes(opt.id);
+                  return `
+                    <button
+                      type="button"
+                      class="alarm-chip-btn ${isSelected ? 'selected' : ''}"
+                      onclick="toggleDraftAlarmOption('${opt.id}')"
+                    >${isSelected ? '✓ ' : ''}${opt.label}</button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
             ${state.scheduleError ? `<p class="error-inline-text">${escapeHtml(state.scheduleError)}</p>` : ''}
 
             ${isEditing ? `
               <div class="action-row">
-                <button type="button" class="primary-btn gold" style="flex:1;" onclick="updateScheduleFromInput()">수정</button>
+                <button type="button" class="primary-btn slate" style="flex:1;" onclick="updateScheduleFromInput()">수정</button>
                 <button type="button" class="sec-btn" onclick="cancelScheduleEdit()">취소</button>
               </div>
             ` : `
@@ -1911,6 +2136,7 @@
             const isExpanded = state.expandedTaskId === t.id;
             const isEditingThis = state.editingScheduleId === t.id;
             const rangeText = t.timeLabel || ((t.startHour && t.startMinute && t.endHour && t.endMinute) ? `${t.startHour}:${t.startMinute} - ${t.endHour}:${t.endMinute}` : '');
+            const alarmBadges = getAlarmBadgesList(t.alarmOffsets);
             return `
               <article class="task-card cat-${t.category} ${isEditingThis ? 'editing-target' : ''}" onclick="handleScheduleItemTap(${t.id})">
                 <div class="task-card-main">
@@ -1919,6 +2145,7 @@
                     <div class="task-meta">
                       <span class="pill ${t.category === '업무' ? 'pill-work' : t.category === '일상' ? 'pill-life' : 'pill-fit'}">${escapeHtml(t.category)}</span>
                       ${rangeText ? `<span>${escapeHtml(rangeText)}</span>` : ''}
+                      ${alarmBadges.map(label => `<span class="pill pill-gray">🔔 ${escapeHtml(label)}</span>`).join('')}
                     </div>
                   </div>
                   <span class="status-badge ${t.done ? 'done' : ''}">
@@ -1927,6 +2154,7 @@
                 </div>
                 ${isExpanded ? `
                   <div class="task-drawer-actions" onclick="event.stopPropagation();">
+                    <button type="button" class="cal-alarm-act-btn" onclick="exportScheduleToCalendarAlarm(${t.id});">🔔 캘린더 알람</button>
                     <button type="button" class="sec-btn" onclick="toggleTaskDone(${t.id});">${t.done ? '예정' : '완료'}</button>
                     <button type="button" class="edit-act-btn" onclick="updateScheduleFromInput();">수정</button>
                     <button type="button" class="icon-del-btn" onclick="deleteTaskItem(${t.id});">삭제</button>
@@ -2066,7 +2294,7 @@
       if (!coords || coords.length === 0) return;
 
       const path = coords.map(pt => new kakao.maps.LatLng(pt.lat, pt.lng));
-      const strokeColor = currentType === 'walking' ? '#34d399' : '#38bdf8';
+      const strokeColor = currentType === 'walking' ? '#84bd32' : '#1e4079';
 
       if (path.length >= 2) {
         kakaoPolyline = new kakao.maps.Polyline({
@@ -2345,9 +2573,9 @@
           <div id="kakao-map-wrap" class="kakao-map-wrap">
             <div id="kakao-map" class="kakao-map-canvas"></div>
             <div id="kakao-map-fallback" class="map-fallback-overlay" style="display:${kakaoLoadError ? 'flex' : 'none'};">
-              <strong style="color:var(--accent-gold);font-size:14px;">카카오맵 연결 확인 필요</strong>
+              <strong style="color:var(--accent-navy);font-size:14px;">카카오맵 연결 확인 필요</strong>
               <p class="section-sub" style="margin:0;">
-                도메인(<code style="color:var(--accent-sky);">https://surie7880.github.io</code>) 및 카카오맵 활성화를 확인해 주세요.
+                도메인(<code style="color:var(--accent-navy);">https://surie7880.github.io</code>) 및 카카오맵 활성화를 확인해 주세요.
               </p>
               <button type="button" class="sec-btn" style="margin-top:4px;" onclick="retryKakaoMapConnection()">다시 시도</button>
             </div>
@@ -2359,19 +2587,19 @@
           </div>
 
           <div class="metrics-grid-four">
-            <div class="metric-box highlight-sky">
+            <div class="metric-box highlight-navy">
               <div class="metric-label">경과 시간</div>
               <div class="metric-val" id="live-elapsed-val">${formatHMS(state.elapsedSeconds)}</div>
             </div>
-            <div class="metric-box highlight-mint">
+            <div class="metric-box highlight-work">
               <div class="metric-label">이동 거리</div>
               <div class="metric-val" id="live-dist-val">${state.distanceKm.toFixed(2)} km</div>
             </div>
-            <div class="metric-box highlight-gold">
+            <div class="metric-box highlight-life">
               <div class="metric-label">평균 페이스</div>
               <div class="metric-val" id="live-pace-val">${formatPace(state.elapsedSeconds, state.distanceKm)}</div>
             </div>
-            <div class="metric-box highlight-coral">
+            <div class="metric-box highlight-fit">
               <div class="metric-label">소모 칼로리</div>
               <div class="metric-val" id="live-kcal-val">${liveKcal} kcal</div>
             </div>
@@ -2379,13 +2607,13 @@
 
           <div class="action-row">
             ${state.workoutStatus === 'idle' ? `
-              <button type="button" class="primary-btn mint" style="flex:1;" onclick="startOrResumeWorkout()">${activeType.label} 시작</button>
+              <button type="button" class="primary-btn" style="flex:1;" onclick="startOrResumeWorkout()">${activeType.label} 시작</button>
             ` : state.workoutStatus === 'running' ? `
-              <button type="button" class="primary-btn gold" style="flex:1;" onclick="pauseWorkout()">일시정지</button>
+              <button type="button" class="primary-btn slate" style="flex:1;" onclick="pauseWorkout()">일시정지</button>
               <button type="button" class="primary-btn" style="flex:1;" onclick="finishAndSaveWorkout()">종료 및 저장</button>
             ` : `
-              <button type="button" class="primary-btn mint" style="flex:1;" onclick="startOrResumeWorkout()">계속하기</button>
-              <button type="button" class="primary-btn" style="flex:1;" onclick="finishAndSaveWorkout()">종료 및 저장</button>
+              <button type="button" class="primary-btn" style="flex:1;" onclick="startOrResumeWorkout()">계속하기</button>
+              <button type="button" class="primary-btn slate" style="flex:1;" onclick="finishAndSaveWorkout()">종료 및 저장</button>
             `}
           </div>
         </section>
@@ -2393,7 +2621,7 @@
         <section class="card">
           <div class="header-row">
             <h2 class="section-title" style="font-size:16px;">${activeType.label} 기록</h2>
-            <span class="pill pill-life">${filteredRecords.length}건</span>
+            <span class="pill pill-fit">${filteredRecords.length}건</span>
           </div>
 
           <div class="history-list">
@@ -2443,13 +2671,13 @@
       const pmBtn = document.getElementById('ampm-pm-btn');
       if (!amBtn || !pmBtn) return;
 
-      amBtn.style.borderColor = state.modalAmPm === 'AM' ? 'var(--accent-mint)' : 'var(--border-calm)';
-      amBtn.style.background = state.modalAmPm === 'AM' ? 'var(--accent-mint-bg)' : 'var(--bg-card-elev)';
-      amBtn.style.color = state.modalAmPm === 'AM' ? 'var(--accent-mint)' : 'var(--text-primary)';
+      amBtn.style.borderColor = state.modalAmPm === 'AM' ? 'var(--accent-navy)' : 'var(--border-calm)';
+      amBtn.style.background = state.modalAmPm === 'AM' ? 'var(--accent-navy)' : 'var(--bg-subtle)';
+      amBtn.style.color = state.modalAmPm === 'AM' ? '#ffffff' : 'var(--text-primary)';
 
-      pmBtn.style.borderColor = state.modalAmPm === 'PM' ? 'var(--accent-gold)' : 'var(--border-calm)';
-      pmBtn.style.background = state.modalAmPm === 'PM' ? 'var(--accent-gold-bg)' : 'var(--bg-card-elev)';
-      pmBtn.style.color = state.modalAmPm === 'PM' ? 'var(--accent-gold)' : 'var(--text-primary)';
+      pmBtn.style.borderColor = state.modalAmPm === 'PM' ? 'var(--weekend-blue)' : 'var(--border-calm)';
+      pmBtn.style.background = state.modalAmPm === 'PM' ? 'var(--weekend-blue)' : 'var(--bg-subtle)';
+      pmBtn.style.color = state.modalAmPm === 'PM' ? '#ffffff' : 'var(--text-primary)';
     }
 
     function openMetricModal(field) {
@@ -2687,7 +2915,7 @@
           </div>
           <div class="report-mini-box">
             <div class="report-mini-label">${periodLabels[period]} 변화</div>
-            <div class="report-mini-val" style="color:${delta <= 0 ? 'var(--accent-mint)' : 'var(--accent-coral)'};">${deltaStr}</div>
+            <div class="report-mini-val" style="color:${delta <= 0 ? 'var(--cat-work-text)' : 'var(--accent-navy)'};">${deltaStr}</div>
           </div>
         </div>
       `;
@@ -2699,7 +2927,7 @@
           <div class="chart-wrap">
             <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">
               <span>${escapeHtml(series[0].fullLabel)}</span>
-              <strong style="color:var(--accent-gold);font-size:14px;">${series[0].weightKg.toFixed(1)} kg</strong>
+              <strong style="color:var(--accent-navy);font-size:14px;">${series[0].weightKg.toFixed(1)} kg</strong>
             </div>
           </div>
         `;
@@ -2727,8 +2955,8 @@
       const ticks = [minVal, (minVal + maxVal) / 2, maxVal].map(v => {
         const y = padT + plotH - ((v - minVal) / span) * plotH;
         return `
-          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3" />
-          <text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10">${v.toFixed(1)}</text>
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="rgba(107,114,128,0.18)" stroke-dasharray="3 3" />
+          <text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#6b7280" font-size="10">${v.toFixed(1)}</text>
         `;
       }).join('');
 
@@ -2739,16 +2967,16 @@
           <svg class="report-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${periodLabels[period]} 체중 추이 그래프">
             <defs>
               <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28" />
-                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.0" />
+                <stop offset="0%" stop-color="#1e4079" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#1e4079" stop-opacity="0.0" />
               </linearGradient>
             </defs>
             ${ticks}
             <polygon fill="url(#weightAreaGrad)" points="${areaPoints}" />
-            <polyline fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
+            <polyline fill="none" stroke="#1e4079" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
             ${pts.map(p => `
-              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5" />
-              <text x="${p.x.toFixed(1)}" y="${height - 7}" text-anchor="middle" fill="#cbd5e1" font-size="10">${escapeHtml(p.label)}</text>
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#1e4079" stroke="#ffffff" stroke-width="1.5" />
+              <text x="${p.x.toFixed(1)}" y="${height - 7}" text-anchor="middle" fill="#4b5563" font-size="10">${escapeHtml(p.label)}</text>
             `).join('')}
           </svg>
         </div>
@@ -2770,38 +2998,38 @@
 
       let bmiVal = null;
       let bmiLabel = '미계산';
-      let bmiBadge = 'pill-fit';
+      let bmiBadge = 'pill-gray';
       if (hasWeight && hasHeight && state.heightCm > 0) {
         const hm = state.heightCm / 100;
         bmiVal = (state.weightKg / (hm * hm)).toFixed(1);
         const b = parseFloat(bmiVal);
-        if (b < 18.5) { bmiLabel = '저체중'; bmiBadge = 'pill-fit'; }
-        else if (b < 23) { bmiLabel = '정상'; bmiBadge = 'pill-life'; }
-        else if (b < 25) { bmiLabel = '과체중'; bmiBadge = 'pill-work'; }
-        else { bmiLabel = '비만'; bmiBadge = 'pill-coral'; }
+        if (b < 18.5) { bmiLabel = '저체중'; bmiBadge = 'pill-life'; }
+        else if (b < 23) { bmiLabel = '정상'; bmiBadge = 'pill-work'; }
+        else if (b < 25) { bmiLabel = '과체중'; bmiBadge = 'pill-fit'; }
+        else { bmiLabel = '관리 필요'; bmiBadge = 'pill-navy'; }
       }
 
       return `
-        <section class="card card-goal tappable-surface" onclick="openMetricModal('targetWeightKg')">
+        <section class="card tappable-surface" onclick="openMetricModal('targetWeightKg')">
           <div class="header-row">
             <div>
-              <span class="pill pill-life">목표 체중</span>
+              <span class="pill pill-navy">목표 체중</span>
               <div class="goal-hero-row">
                 <span class="goal-big-num">${hasTarget ? `${state.targetWeightKg.toFixed(1)} kg` : '-'}</span>
               </div>
-              ${diffText ? `<p class="section-sub" style="margin:0;color:var(--accent-sky);font-weight:700;">${diffText}</p>` : ''}
+              ${diffText ? `<p class="section-sub" style="margin:0;color:var(--accent-navy);font-weight:700;">${diffText}</p>` : ''}
             </div>
           </div>
         </section>
 
-        <section class="card card-body-metrics">
+        <section class="card">
           <div class="header-row">
             <h1 class="section-title">체중 및 BMI</h1>
             <span class="pill ${bmiBadge}">${bmiLabel}</span>
           </div>
 
           <div class="metrics-grid">
-            <div class="metric-box highlight-gold tappable-surface" onclick="openMetricModal('weightKg')">
+            <div class="metric-box highlight-navy tappable-surface" onclick="openMetricModal('weightKg')">
               <div class="metric-label">현재 체중</div>
               <div class="metric-val">${hasWeight ? `${state.weightKg.toFixed(1)} kg` : '-'}</div>
             </div>
@@ -2809,7 +3037,7 @@
               <div class="metric-label">키</div>
               <div class="metric-val">${hasHeight ? `${state.heightCm.toFixed(1)} cm` : '-'}</div>
             </div>
-            <div class="metric-box highlight-sky">
+            <div class="metric-box highlight-life">
               <div class="metric-label">BMI</div>
               <div class="metric-val">${bmiVal !== null ? bmiVal : '-'}</div>
             </div>
@@ -2821,7 +3049,7 @@
         <section class="card">
           <div class="header-row">
             <h2 class="section-title" style="font-size:16px;">체중 기록</h2>
-            <span class="pill pill-work">${state.weightHistory.length}건</span>
+            <span class="pill pill-navy">${state.weightHistory.length}건</span>
           </div>
 
           <div class="history-list">
@@ -2834,7 +3062,7 @@
                   onclick="event.stopPropagation();toggleWeightItemDelete('${item.id}');"
                 >
                   <div>
-                    <div style="font-weight:700;font-size:14px;">${item.weightKg.toFixed(1)} kg ${apLabel ? `<span class="pill ${item.ampm === 'AM' ? 'pill-life' : 'pill-work'}" style="margin-left:6px;">${apLabel}</span>` : ''}</div>
+                    <div style="font-weight:700;font-size:14px;">${item.weightKg.toFixed(1)} kg ${apLabel ? `<span class="pill ${item.ampm === 'AM' ? 'pill-life' : 'pill-navy'}" style="margin-left:6px;">${apLabel}</span>` : ''}</div>
                     <div class="section-sub" style="margin-top:2px;font-size:12px;">${item.date} · ${item.time}</div>
                   </div>
                   <div class="history-item-actions">
