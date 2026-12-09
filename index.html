@@ -8,13 +8,1421 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Daily Plan" />
   <title>Daily_Plan — 일정 · 운동 · 체중 관리</title>
+  <!-- 인라인 SVG 아이콘 및 PWA 매니페스트 등록 (순백 · 딥네이비 · 연두(업무) · 하늘(일상) · 살구노랑(운동)) -->
   <script>
     (function registerInlinePwaAssets() {
       try {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#f1f3f5"/><rect x="28" y="34" width="136" height="128" rx="22" fill="#ffffff" stroke="#1e4079" stroke-width="6"/><path d="M28 74h136" stroke="#1e4079" stroke-width="6"/><circle cx="64" cy="54" r="6" fill="#84bd32"/><circle cx="128" cy="54" r="6" fill="#3898ec"/><text x="96" y="124" text-anchor="middle" fill="#1e4079" font-family="sans-serif" font-size="44" font-weight="800">DP</text></svg>`;
-        const iconHref = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;  const iconLink = document.createElement('link'); iconLink.rel = 'icon'; iconLink.type = 'image/svg+xml'; iconLink.href = iconHref; document.head.appendChild(iconLink);  const appleLink = document.createElement('link'); appleLink.rel = 'apple-touch-icon'; appleLink.href = iconHref; document.head.appendChild(appleLink);  const manifest = { name: 'Daily Plan', short_name: 'Daily_Plan', start_url: '.', display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', icons: [{ src: iconHref, sizes: '192x192', type: 'image/svg+xml' }] }; const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' }); const manifestLink = document.createElement('link'); manifestLink.rel = 'manifest'; manifestLink.href = URL.createObjectURL(blob); document.head.appendChild(manifestLink); } catch (err) { // 샌드박스 프리뷰 환경에서 Blob/Manifest 제한 시 안전하게 무시 } })(); </script> <style> :root { --bg-outer: #f5f6f8; --bg-app: #ffffff; --bg-card: #ffffff; --bg-subtle: #f1f3f5; --bg-today-gray: #e6e8ec; --border-calm: #e5e7eb; --border-soft: #f0f1f4;  --text-primary: #111827; --text-secondary: #4b5563; --text-muted: #6b7280;  --accent-navy: #1e4079; --accent-navy-dark: #16315e; --accent-navy-bg: rgba(30, 64, 121, 0.08); --accent-navy-border: rgba(30, 64, 121, 0.26);  --weekend-blue: #3b6ea5;  --cat-work-bar: #84bd32; --cat-work-text: #4d7c0f; --cat-work-bg: #f3f9ea; --cat-work-border: rgba(132, 189, 50, 0.42);  --cat-life-bar: #3898ec; --cat-life-text: #1d6fb8; --cat-life-bg: #eef6fe; --cat-life-border: rgba(56, 152, 236, 0.42);  --cat-fit-bar: #eab676; --cat-fit-text: #9a6523; --cat-fit-bg: #fdf6ec; --cat-fit-border: rgba(234, 182, 118, 0.52);  --accent-slate-act: #374151; --accent-slate-border: rgba(55, 65, 81, 0.25); }  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }  html, body { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100\%; }  body { margin: 0; background: var(--bg-outer); color: var(--text-primary); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Inter", sans-serif; min-height: 100vh; display: flex; justify-content: center; }  .app-shell { width: 100\%; max-width: 480px; min-height: 100vh; background: var(--bg-app); display: flex; flex-direction: column; padding-bottom: calc(84px + env(safe-area-inset-bottom)); box-shadow: 0 0 24px rgba(17, 24, 39, 0.04); }  .top-bar { position: sticky; top: 0; z-index: 25; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-calm); background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px); }  .brand-group { display: flex; align-items: center; gap: 8px; }  .brand-badge { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; color: var(--accent-navy); }  .live-clock { font-size: 12px; font-weight: 700; color: var(--text-secondary); background: var(--bg-subtle); border: 1px solid var(--border-calm); padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; }  .reset-btn { background: #ffffff; border: 1px solid var(--text-primary); color: var(--text-primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; }  .reset-btn:active { background: var(--bg-subtle); transform: scale(0.97); }  .content { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }  .card { background: var(--bg-card); border: 1px solid var(--border-calm); border-radius: 16px; padding: 16px; }  .schedule-brand-hero { background: #ffffff; border: 1px solid var(--border-calm); border-radius: 16px; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }  .schedule-brand-title { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.4px; color: var(--accent-navy); line-height: 1.15; }  .header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }  .section-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; color: var(--text-primary); }  .section-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.4; }  .primary-btn { background: var(--accent-navy); color: #ffffff; border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }  .primary-btn.slate { background: var(--weekend-blue); color: #ffffff; }  .primary-btn:active, .sec-btn:active, .danger-btn:active { transform: scale(0.98); }  .sec-btn { background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-calm); border-radius: 12px; padding: 9px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }  .danger-btn { background: var(--bg-subtle); border: 1px solid var(--accent-slate-border); color: var(--accent-slate-act); border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }  .pill { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }  .pill-work { background: var(--cat-work-bg); border-color: var(--cat-work-border); color: var(--cat-work-text); }  .pill-life { background: var(--cat-life-bg); border-color: var(--cat-life-border); color: var(--cat-life-text); }  .pill-fit { background: var(--cat-fit-bg); border-color: var(--cat-fit-border); color: var(--cat-fit-text); }  .pill-navy { background: var(--accent-navy-bg); border-color: var(--accent-navy-border); color: var(--accent-navy); }  .pill-gray { background: var(--bg-subtle); border-color: var(--border-calm); color: var(--text-secondary); }  /* 탭 1: 월간 캘린더 */ .calendar-card { padding: 14px 10px 12px; }  .cal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 6px 12px; }  .cal-month-trigger { background: transparent; border: none; padding: 2px 4px; margin: 0; font-family: inherit; font-size: 24px; font-weight: 700; letter-spacing: -0.4px; font-variant-numeric: tabular-nums; color: var(--accent-navy); cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; border-radius: 8px; }  .cal-month-trigger:active { background: var(--bg-subtle); }  .cal-nav-group { display: flex; align-items: center; gap: 6px; }  .cal-nav-btn { background: #ffffff; border: 1.5px solid var(--text-primary); color: var(--text-primary); border-radius: 999px; min-width: 32px; height: 30px; padding: 0 11px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }  .cal-nav-btn:active { background: var(--bg-subtle); }  .cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-bottom: 6px; text-align: center; border-bottom: 1px solid var(--border-calm); padding-bottom: 5px; }  .cal-weekday { font-size: 11.5px; font-weight: 700; color: var(--text-primary); padding: 2px 0; }  .cal-weekday.sat, .cal-weekday.sun { color: var(--weekend-blue); }  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }  .cal-cell { min-height: 86px; background: #ffffff; border: 1px solid transparent; border-radius: 12px; padding: 6px 4px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; overflow: hidden; transition: background 0.14s ease, border-color 0.14s ease; }  .cal-cell.outside { opacity: 0.38; }  .cal-cell.today:not(.selected) { background: var(--bg-today-gray); }  .cal-cell.selected { background: var(--accent-navy); border-color: var(--accent-navy); }  .cal-day-row { display: flex; justify-content: center; align-items: center; padding: 0 2px 2px; }  .cal-day-num { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }  .cal-cell.sat .cal-day-num, .cal-cell.sun .cal-day-num, .cal-cell.holiday-day .cal-day-num { color: var(--weekend-blue); }  .cal-cell.selected .cal-day-num { color: #ffffff !important; }  .cal-holiday-badge { font-size: 9px; line-height: 1.25; font-weight: 700; color: var(--cat-fit-text); background: var(--cat-fit-bg); border-left: 2.5px solid var(--cat-fit-bar); border-radius: 3px; padding: 1.5px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }  .cal-cell.selected .cal-holiday-badge { background: rgba(255, 255, 255, 0.16); color: #ffffff; }  .cal-items { display: flex; flex-direction: column; gap: 2.5px; min-width: 0; }  .cal-chip { font-size: 10px; line-height: 1.25; font-weight: 700; padding: 1.5px 3px 1.5px 4px; border-radius: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; background: transparent; color: var(--text-primary); border-left: 3px solid var(--cat-work-bar); }  .cal-chip.cat-업무 { border-left-color: var(--cat-work-bar); } .cal-chip.cat-일상 { border-left-color: var(--cat-life-bar); } .cal-chip.cat-운동 { border-left-color: var(--cat-fit-bar); }  .cal-cell.selected .cal-chip { color: #ffffff; }  .cal-chip.done { text-decoration: line-through; opacity: 0.65; }  .cal-more { font-size: 9.5px; font-weight: 800; color: var(--accent-navy); padding: 0 3px; }  .cal-cell.selected .cal-more { color: rgba(255, 255, 255, 0.88); }  /* 연·월 선택기 모달 & 파란 체크 버튼 */ .ym-modal-card { width: 100\%; max-width: 320px; background: #ffffff; border: 1px solid var(--border-calm); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 18px 40px rgba(17, 24, 39, 0.16); }  .ym-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }  .ym-confirm-check-btn { width: 34px; height: 34px; border: none; border-radius: 999px; background: #2563eb; color: #ffffff; font-size: 16px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28); }  .ym-confirm-check-btn:active { background: #1d4ed8; transform: scale(0.95); }  .ym-picker-row { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 8px; }  .ym-picker-row select { height: 40px; padding: 8px 10px; font-size: 14px; font-weight: 700; border-radius: 11px; }  .selected-date-card { border-color: var(--border-calm); }  .selected-holiday-tag { display: inline-flex; align-items: center; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--weekend-blue); background: var(--cat-life-bg); border: 1px solid var(--cat-life-border); padding: 3px 9px; border-radius: 999px; }  .progress-header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; color: var(--text-primary); }  .progress-track { height: 7px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }  .progress-fill { height: 100\%; background: var(--accent-navy); border-radius: 999px; transition: width 0.25s ease; }  .inline-add-top-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }  .time-range-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }  .time-slot-box { background: var(--bg-subtle); border: 1px solid var(--border-calm); border-radius: 12px; padding: 8px 9px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }  .time-slot-label { font-size: 11px; font-weight: 700; color: var(--text-secondary); }  .time-slot-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; min-width: 0; }  input.date-compact { display: block; width: 100\%; min-width: 0; max-width: 100\%; height: 36px; padding: 6px 9px; font-size: 13.5px; font-weight: 600; border-radius: 10px; -webkit-appearance: none; appearance: none; text-align: left; line-height: 1.2; }  input.date-compact::-webkit-date-and-time-value { text-align: left; min-height: 1.2em; }  select.compact-select { min-width: 0; height: 36px; padding: 6px 8px; font-size: 14px; border-radius: 10px; }  .alarm-multi-box { background: var(--bg-subtle); border: 1px solid var(--border-calm); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; }  .alarm-multi-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }  .alarm-chips-grid { display: flex; flex-wrap: wrap; gap: 6px; }  .alarm-chip-btn { background: #ffffff; border: 1px solid var(--border-calm); color: var(--text-secondary); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.14s ease; }  .alarm-chip-btn.selected { background: var(--accent-navy); border-color: var(--accent-navy); color: #ffffff; }  .error-inline-text { font-size: 12px; font-weight: 700; color: var(--accent-navy); margin: 0; }  input, select, textarea { background: #ffffff; color: var(--text-primary); border: 1px solid var(--border-calm); border-radius: 12px; padding: 10px 11px; font-size: 15px; width: 100\%; font-variant-numeric: tabular-nums; touch-action: manipulation; }  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-navy); box-shadow: 0 0 0 2.5px rgba(30, 64, 121, 0.14); }  .task-list { display: flex; flex-direction: column; gap: 9px; }  .task-card { background: var(--bg-card); border: 1px solid var(--border-calm); border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }  .task-card.cat-업무 { border-left: 4px solid var(--cat-work-bar); } .task-card.cat-일상 { border-left: 4px solid var(--cat-life-bar); } .task-card.cat-운동 { border-left: 4px solid var(--cat-fit-bar); }  .task-card-main { display: flex; justify-content: space-between; align-items: center; gap: 10px; }  .task-title { font-size: 15px; font-weight: 700; margin: 0 0 6px; word-break: break-word; color: var(--text-primary); }  .task-title.done { text-decoration: line-through; color: var(--text-muted); }  .task-meta { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }  .status-badge { border: 1px solid var(--accent-navy-border); background: var(--accent-navy-bg); color: var(--accent-navy); padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; flex-shrink: 0; }  .status-badge.done { background: var(--bg-subtle); border-color: var(--border-calm); color: var(--text-secondary); }  .task-drawer-actions { display: flex; justify-content: flex-end; gap: 7px; padding-top: 8px; border-top: 1px solid var(--border-soft); flex-wrap: wrap; }  .cal-alarm-act-btn { border: 1px solid var(--accent-navy); background: var(--accent-navy); color: #ffffff; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }  .icon-del-btn { border: 1px solid var(--border-calm); background: var(--bg-subtle); color: var(--text-secondary); border-radius: 10px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }  .empty-state { text-align: center; color: var(--text-muted); font-size: 13px; padding: 20px 14px; background: var(--bg-subtle); border: 1px dashed var(--border-calm); border-radius: 14px; line-height: 1.5; }  /* 탭 2: 운동 */ .workout-type-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }  .type-chip-btn { background: var(--bg-subtle); border: 1px solid var(--border-calm); color: var(--text-secondary); border-radius: 12px; padding: 10px 8px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }  .type-chip-btn.active { background: var(--accent-navy); border-color: var(--accent-navy); color: #ffffff; }  .replay-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--bg-subtle); border: 1px solid var(--accent-navy-border); color: var(--accent-navy); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700; margin-top: 10px; flex-wrap: wrap; }  #kakao-map-wrap.kakao-map-wrap { position: relative; width: 100\%; height: 245px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-calm); background: var(--bg-subtle); margin: 12px 0 10px; touch-action: none; }  #kakao-map.kakao-map-canvas { width: 100\%; height: 100\%; touch-action: none; }  .map-fallback-overlay { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.96); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 18px; gap: 8px; z-index: 5; }  .map-info-strip { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-secondary); background: var(--bg-subtle); border: 1px solid var(--border-calm); border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; font-variant-numeric: tabular-nums; }  .metrics-grid-four { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 10px 0 12px; }  .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 12px 0 6px; }  .metric-box { background: var(--bg-subtle); border: 1px solid var(--border-calm); border-radius: 14px; padding: 12px 10px; text-align: center; }  .metric-box.highlight-navy { border-color: var(--accent-navy-border); background: #f8fafd; } .metric-box.highlight-work { border-color: var(--cat-work-border); background: var(--cat-work-bg); } .metric-box.highlight-life { border-color: var(--cat-life-border); background: var(--cat-life-bg); } .metric-box.highlight-fit { border-color: var(--cat-fit-border); background: var(--cat-fit-bg); }  .metric-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }  .metric-val { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-primary); }  .action-row { display: flex; gap: 8px; flex-wrap: wrap; }  .history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }  .history-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg-subtle); border: 1px solid var(--border-calm); border-radius: 13px; padding: 11px 12px; cursor: pointer; }  .history-item.active-route { border-color: var(--accent-navy); background: #f4f7fb; }  .history-item-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }  .history-delete-reveal { display: none; }  .history-item.delete-revealed .history-delete-reveal { display: inline-flex; align-items: center; justify-content: center; }  .history-item.delete-revealed { border-color: var(--accent-navy); background: #eef2f8; }  /* 탭 3: 체중 & BMI */ .goal-hero-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 8px 0 4px; flex-wrap: wrap; }  .goal-big-num { font-size: 26px; font-weight: 900; color: var(--accent-navy); font-variant-numeric: tabular-nums; }  .tappable-surface { cursor: pointer; transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease; }  .tappable-surface:active { transform: scale(0.985); }  .report-period-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; background: var(--bg-subtle); padding: 4px; border-radius: 12px; border: 1px solid var(--border-calm); }  .report-period-btn { background: transparent; border: 1px solid transparent; color: var(--text-secondary); border-radius: 9px; padding: 7px 6px; font-size: 12px; font-weight: 700; cursor: pointer; }  .report-period-btn.active { background: var(--accent-navy); border-color: var(--accent-navy); color: #ffffff; }  .report-summary-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }  .report-mini-box { background: var(--bg-subtle); border: 1px solid var(--border-calm); border-radius: 11px; padding: 8px 6px; text-align: center; font-variant-numeric: tabular-nums; }  .report-mini-label { font-size: 10.5px; color: var(--text-secondary); margin-bottom: 2px; font-weight: 700; }  .report-mini-val { font-size: 13px; font-weight: 800; color: var(--text-primary); }  .chart-wrap { background: #ffffff; border: 1px solid var(--border-calm); border-radius: 15px; padding: 12px; margin-top: 10px; }  .report-svg { width: 100\%; height: auto; display: block; overflow: visible; }  .bottom-nav { position: fixed; bottom: 0; left: 50\%; transform: translateX(-50\%); width: 100\%; max-width: 480px; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px); border-top: 1px solid var(--border-calm); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); z-index: 30; }  .nav-btn { background: transparent; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; padding: 6px 4px; cursor: pointer; border-radius: 12px; }  .nav-btn.active { color: #ffffff; background: var(--accent-navy); }  .nav-icon { font-size: 18px; line-height: 1; }  .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.42); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60; }  .modal-backdrop.open { display: flex; }  .modal-card { width: 100\%; max-width: 400px; background: #ffffff; border: 1px solid var(--border-calm); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 18px 40px rgba(17, 24, 39, 0.14); }  /* 현재 체중 모달에서는 날짜 입력칸만 작게 줄이고 체중 입력칸은 원래대로 유지 */ .modal-card.compact-weight #metric-date-input { width: auto; max-width: 148px; padding: 6px 9px; font-size: 12.5px; border-radius: 9px; }  .input-row { display: flex; gap: 8px; align-items: center; }  .add-btn { width: 32px; height: 32px; padding: 0; border: none; border-radius: 999px; background: var(--accent-navy); color: #ffffff; font-size: 22px; font-weight: 600; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }  .add-btn:active { background: var(--accent-navy-dark); transform: scale(0.95); }  .modal-backdrop.sheet { align-items: flex-end; padding: 0; }  .sheet-card { width: 100\%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: #ffffff; border: 1px solid var(--border-calm); border-radius: 20px 20px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -12px 32px rgba(17, 24, 39, 0.14); }  .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }  .sheet-close { width: 30px; height: 30px; padding: 0; border: 1px solid var(--border-calm); border-radius: 999px; background: var(--bg-subtle); color: var(--text-secondary); font-size: 14px; font-weight: 800; cursor: pointer; flex-shrink: 0; } </style> </head> <body> <div class="app-shell"> <header class="top-bar"> <div class="brand-group"> <span class="brand-badge">Daily_Plan</span> <span id="live-clock" class="live-clock">--:--</span> </div> <button type="button" class="reset-btn" onclick="openResetConfirmModal()">초기화</button> </header>  <main id="app-content" class="content"></main>  <nav class="bottom-nav" aria-label="하단 메뉴"> <button type="button" class="nav-btn active" id="nav-schedule" onclick="switchTab('schedule')"> <span class="nav-icon">📅</span> <span>일정</span> </button> <button type="button" class="nav-btn" id="nav-workout" onclick="switchTab('workout')"> <span class="nav-icon">🚶</span> <span>운동</span> </button> <button type="button" class="nav-btn" id="nav-weight" onclick="switchTab('weight')"> <span class="nav-icon">⚖️</span> <span>체중</span> </button> </nav> </div>  <!-- 연·월 선택 모달 (파란 체크 버튼을 눌러야 달력이 이동) --> <div class="modal-backdrop" id="year-month-modal" role="dialog" aria-modal="true" aria-labelledby="ym-modal-title"> <div class="ym-modal-card"> <div class="ym-modal-head"> <div> <h3 id="ym-modal-title" style="margin:0;font-size:15px;font-weight:800;">연·월 선택</h3> <p class="section-sub" style="margin-top:2px;font-size:11.5px;">변경 후 파란 체크를 누르면 이동합니다.</p> </div> <button type="button" class="ym-confirm-check-btn" id="ym-confirm-check-btn" aria-label="선택한 연·월로 이동" title="선택한 연·월로 이동" onclick="confirmYearMonthSelection()" >✓</button> </div> <div class="ym-picker-row"> <select id="ym-year-select" aria-label="연도 선택"></select> <select id="ym-month-select" aria-label="월 선택"></select> </div> </div> </div>  <div class="modal-backdrop" id="reset-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title"> <div class="modal-card"> <div> <h3 id="reset-modal-title" style="margin:0;font-size:17px;">전체 데이터 초기화</h3> <p class="section-sub" style="margin-top:6px;">저장된 일정, 운동 경로 기록, 체중 데이터를 모두 지우고 빈 초기 상태로 되돌립니다.</p> </div> <div class="action-row" style="justify-content:flex-end;"> <button type="button" class="sec-btn" onclick="closeModal('reset-confirm-modal')">취소</button> <button type="button" class="danger-btn" onclick="confirmResetAllData()">초기화</button> </div> </div> </div>  <div class="modal-backdrop" id="metric-edit-modal" role="dialog" aria-modal="true" aria-labelledby="metric-edit-title"> <div class="modal-card" id="metric-edit-card"> <div> <h3 id="metric-edit-title" style="margin:0;font-size:16px;">입력</h3> <p id="metric-edit-sub" class="section-sub" style="margin-top:4px;"></p> </div> <div id="metric-date-group" style="display:none;flex-direction:column;gap:4px;"> <label for="metric-date-input" class="time-slot-label">날짜 선택</label> <input type="date" id="metric-date-input" aria-label="체중 기록 날짜" /> </div> <div id="metric-ampm-group" class="input-row" style="display:none;"> <button type="button" id="ampm-am-btn" class="sec-btn" style="flex:1;" onclick="selectModalAmPm('AM')">오전</button> <button type="button" id="ampm-pm-btn" class="sec-btn" style="flex:1;" onclick="selectModalAmPm('PM')">오후</button> </div> <div class="input-row"> <input type="number" step="0.1" id="metric-edit-input" aria-label="수치 입력" /> <span id="metric-edit-unit" style="font-size:13px;font-weight:700;color:var(--text-secondary);">kg</span> </div> <p id="metric-edit-error" class="error-inline-text" style="display:none;"></p> <div class="action-row" style="justify-content:flex-end;"> <button type="button" class="sec-btn" onclick="closeModal('metric-edit-modal')">취소</button> <button type="button" class="primary-btn" id="metric-edit-save-btn">저장</button> </div> </div> </div>  <script> const STORAGE_KEY = 'dailyplan_v10_cal_reference'; const KAKAO_APP_KEY = 'c7812d9039ab233b0a8b9f6d1512d2a8'; const KAKAO_SDK_URL = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_APP_KEY}&autoload=false`;
+        const iconHref = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+
+        const iconLink = document.createElement('link');
+        iconLink.rel = 'icon';
+        iconLink.type = 'image/svg+xml';
+        iconLink.href = iconHref;
+        document.head.appendChild(iconLink);
+
+        const appleLink = document.createElement('link');
+        appleLink.rel = 'apple-touch-icon';
+        appleLink.href = iconHref;
+        document.head.appendChild(appleLink);
+
+        const manifest = {
+          name: 'Daily Plan',
+          short_name: 'Daily_Plan',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#ffffff',
+          theme_color: '#ffffff',
+          icons: [{ src: iconHref, sizes: '192x192', type: 'image/svg+xml' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(blob);
+        document.head.appendChild(manifestLink);
+      } catch (err) {
+        // 샌드박스 프리뷰 환경에서 Blob/Manifest 제한 시 안전하게 무시
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      /* 첨부 캘린더 레퍼런스 팔레트: 순백 + 딥네이비 + 라이트그레이 + 주말 슬레이트블루 */
+      --bg-outer: #f5f6f8;
+      --bg-app: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f3f5;
+      --bg-today-gray: #e6e8ec;
+      --border-calm: #e5e7eb;
+      --border-soft: #f0f1f4;
+
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+
+      /* 딥 네이비 (선택된 날짜 카드, 월 타이틀, 주요 버튼) */
+      --accent-navy: #1e4079;
+      --accent-navy-dark: #16315e;
+      --accent-navy-bg: rgba(30, 64, 121, 0.08);
+      --accent-navy-border: rgba(30, 64, 121, 0.26);
+
+      /* 주말 날짜 숫자 (슬레이트 블루) */
+      --weekend-blue: #3b6ea5;
+
+      /* 구분 1: 업무 - 연두색에 가까운 그린 */
+      --cat-work-bar: #84bd32;
+      --cat-work-text: #4d7c0f;
+      --cat-work-bg: #f3f9ea;
+      --cat-work-border: rgba(132, 189, 50, 0.42);
+
+      /* 구분 2: 일상 - 하늘색에 가까운 블루 */
+      --cat-life-bar: #3898ec;
+      --cat-life-text: #1d6fb8;
+      --cat-life-bg: #eef6fe;
+      --cat-life-border: rgba(56, 152, 236, 0.42);
+
+      /* 구분 3: 운동 - 상아/살구톤에 가까운 노랑 */
+      --cat-fit-bar: #eab676;
+      --cat-fit-text: #9a6523;
+      --cat-fit-bg: #fdf6ec;
+      --cat-fit-border: rgba(234, 182, 118, 0.52);
+
+      /* 포인트 컬러: 부드러운 코랄 (네이비 무드 위에 소량 사용) */
+      --accent-point: #e8685a;
+      --accent-point-dark: #d04f41;
+      --accent-point-bg: #fdeeec;
+      --accent-point-border: rgba(232, 104, 90, 0.35);
+
+      --accent-slate-act: #374151;
+      --accent-slate-border: rgba(55, 65, 81, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      touch-action: pan-x pan-y;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Inter", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      box-shadow: 0 0 24px rgba(17, 24, 39, 0.04);
+    }
+
+    /* 상단 바 */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-calm);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--accent-navy);
+    }
+
+    .brand-badge::after {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: var(--accent-point);
+      vertical-align: 2px;
+    }
+
+    .live-clock {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-calm);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reset-btn {
+      background: #ffffff;
+      border: 1px solid var(--text-primary);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reset-btn:active {
+      background: var(--bg-subtle);
+      transform: scale(0.97);
+    }
+
+    .content {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-calm);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .schedule-brand-hero {
+      background: #ffffff;
+      border: 1px solid var(--border-calm);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .schedule-brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      color: var(--accent-navy);
+      line-height: 1.15;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .primary-btn {
+      background: var(--accent-navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .primary-btn.slate {
+      background: var(--weekend-blue);
+      color: #ffffff;
+    }
+
+    .primary-btn:active, .sec-btn:active, .danger-btn:active {
+      transform: scale(0.98);
+    }
+
+    .sec-btn {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-calm);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .danger-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--accent-slate-border);
+      color: var(--accent-slate-act);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    /* 구분 1: 업무 (연두색에 가까운 그린) */
+    .pill-work {
+      background: var(--cat-work-bg);
+      border-color: var(--cat-work-border);
+      color: var(--cat-work-text);
+    }
+
+    /* 구분 2: 일상 (하늘색에 가까운 블루) */
+    .pill-life {
+      background: var(--cat-life-bg);
+      border-color: var(--cat-life-border);
+      color: var(--cat-life-text);
+    }
+
+    /* 구분 3: 운동 (상아/살구톤에 가까운 노랑) */
+    .pill-fit {
+      background: var(--cat-fit-bg);
+      border-color: var(--cat-fit-border);
+      color: var(--cat-fit-text);
+    }
+
+    .pill-point {
+      background: var(--accent-point-bg);
+      border-color: var(--accent-point-border);
+      color: var(--accent-point);
+    }
+
+    .pill-navy {
+      background: var(--accent-navy-bg);
+      border-color: var(--accent-navy-border);
+      color: var(--accent-navy);
+    }
+
+    .pill-gray {
+      background: var(--bg-subtle);
+      border-color: var(--border-calm);
+      color: var(--text-secondary);
+    }
+
+    /* 탭 1: 월간 캘린더 (첨부 레퍼런스 스타일) */
+    .calendar-card {
+      padding: 14px 10px 12px;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 0 6px 12px;
+    }
+
+    .cal-month-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-navy);
+    }
+
+    .cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--text-primary);
+      color: var(--text-primary);
+      border-radius: 999px;
+      min-width: 32px;
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-nav-btn:active {
+      background: var(--bg-subtle);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+      margin-bottom: 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-calm);
+      padding-bottom: 5px;
+    }
+
+    .cal-weekday {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 2px 0;
+    }
+
+    .cal-weekday.sat,
+    .cal-weekday.sun {
+      color: var(--weekend-blue);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+
+    .cal-cell {
+      min-height: 86px;
+      background: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .cal-cell.outside {
+      opacity: 0.38;
+    }
+
+    /* 오늘 날짜: 첨부 이미지의 8번 칸처럼 부드러운 라이트 그레이 박스 */
+    .cal-cell.today:not(.selected) {
+      background: var(--accent-point-bg);
+      border-color: var(--accent-point-border);
+    }
+
+    .cal-cell.today:not(.selected) .cal-day-num {
+      color: var(--accent-point);
+    }
+
+    /* 선택된 날짜: 첨부 이미지의 30번 칸처럼 딥 네이비 카드 + 흰색 텍스트 */
+    .cal-cell.selected {
+      background: var(--accent-navy);
+      border-color: var(--accent-navy);
+    }
+
+    .cal-day-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 2px 2px;
+    }
+
+    .cal-day-num {
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .cal-cell.sat .cal-day-num,
+    .cal-cell.sun .cal-day-num,
+    .cal-cell.holiday-day .cal-day-num {
+      color: var(--weekend-blue);
+    }
+
+    .cal-cell.selected .cal-day-num {
+      color: #ffffff !important;
+    }
+
+    /* 공휴일 배지: 첨부 이미지의 '25 크리스마스' 스타일 */
+    .cal-holiday-badge {
+      font-size: 9px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--cat-fit-text);
+      background: var(--cat-fit-bg);
+      border-left: 2.5px solid var(--cat-fit-bar);
+      border-radius: 3px;
+      padding: 1.5px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .cal-cell.selected .cal-holiday-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .cal-items {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+      min-width: 0;
+    }
+
+    /* 캘린더 일정 칩: 좌측 세로 컬러 바 (업무=연두, 일상=하늘, 운동=살구노랑) */
+    .cal-chip {
+      font-size: 10px;
+      line-height: 1.25;
+      font-weight: 700;
+      padding: 1.5px 3px 1.5px 4px;
+      border-radius: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      background: transparent;
+      color: var(--text-primary);
+      border-left: 3px solid var(--cat-work-bar);
+    }
+
+    .cal-chip.cat-업무 {
+      border-left-color: var(--cat-work-bar);
+    }
+
+    .cal-chip.cat-일상 {
+      border-left-color: var(--cat-life-bar);
+    }
+
+    .cal-chip.cat-운동 {
+      border-left-color: var(--cat-fit-bar);
+    }
+
+    .cal-cell.selected .cal-chip {
+      color: #ffffff;
+    }
+
+    .cal-chip.done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .cal-more {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--accent-navy);
+      padding: 0 3px;
+    }
+
+    .cal-cell.selected .cal-more {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .selected-date-card {
+      border-color: var(--border-calm);
+    }
+
+    .selected-holiday-tag {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--weekend-blue);
+      background: var(--cat-life-bg);
+      border: 1px solid var(--cat-life-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--text-primary);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-point);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .inline-add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .inline-add-top-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* 시작/종료 일시 입력: 세로 1열 배치로 좁은 화면에서도 겹치지 않음 */
+    .time-range-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .time-slot-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-calm);
+      border-radius: 12px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .time-slot-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .time-slot-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
+      min-width: 0;
+    }
+
+    /* 컴팩트 날짜 입력란 */
+    input.date-compact {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      height: 36px;
+      padding: 6px 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 10px;
+      -webkit-appearance: none;
+      appearance: none;
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    input.date-compact::-webkit-date-and-time-value {
+      text-align: left;
+      min-height: 1.2em;
+    }
+
+    select.compact-select {
+      min-width: 0;
+      height: 36px;
+      padding: 6px 8px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    /* 다중 선택 캘린더 알람 옵션 영역 */
+    .alarm-multi-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-calm);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .alarm-multi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .alarm-chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .alarm-chip-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-calm);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+
+    .alarm-chip-btn.selected {
+      background: var(--accent-navy);
+      border-color: var(--accent-navy);
+      color: #ffffff;
+    }
+
+    .error-inline-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-navy);
+      margin: 0;
+    }
+
+    input, select, textarea {
+      background: #ffffff;
+      color: var(--text-primary);
+      border: 1px solid var(--border-calm);
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 15px;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      touch-action: manipulation;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-navy);
+      box-shadow: 0 0 0 2.5px rgba(30, 64, 121, 0.14);
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .task-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-calm);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .task-card.editing-target {
+      background: var(--bg-subtle);
+      border-color: var(--accent-navy);
+    }
+
+    /* 일정 리스트 좌측 세로 바: 업무(연두), 일상(하늘), 운동(살구노랑) */
+    .task-card.cat-업무 { border-left: 4px solid var(--cat-work-bar); }
+    .task-card.cat-일상 { border-left: 4px solid var(--cat-life-bar); }
+    .task-card.cat-운동 { border-left: 4px solid var(--cat-fit-bar); }
+
+    .task-card-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .task-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      word-break: break-word;
+      color: var(--text-primary);
+    }
+
+    .task-title.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      border: 1px solid var(--accent-navy-border);
+      background: var(--accent-navy-bg);
+      color: var(--accent-navy);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .status-badge.done {
+      background: var(--bg-subtle);
+      border-color: var(--border-calm);
+      color: var(--text-secondary);
+    }
+
+    .task-drawer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .cal-alarm-act-btn {
+      border: 1px solid var(--accent-navy);
+      background: var(--accent-navy);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .icon-del-btn {
+      border: 1px solid var(--border-calm);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 20px 14px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-calm);
+      border-radius: 14px;
+      line-height: 1.5;
+    }
+
+    /* 탭 2: 운동 (걷기 / 러닝) & 카카오맵 */
+    .workout-type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .type-chip-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-calm);
+      color: var(--text-secondary);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .type-chip-btn.active {
+      background: var(--accent-navy);
+      border-color: var(--accent-navy);
+      color: #ffffff;
+    }
+
+    .replay-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--accent-navy-border);
+      color: var(--accent-navy);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    #kakao-map-wrap.kakao-map-wrap {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-calm);
+      background: var(--bg-subtle);
+      margin: 12px 0 10px;
+      touch-action: none;
+    }
+
+    #kakao-map.kakao-map-canvas {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .map-fallback-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18px;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .map-info-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-calm);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metrics-grid-four {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin: 10px 0 12px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 12px 0 6px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-calm);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .metric-box.highlight-navy { border-color: var(--accent-navy-border); background: #f8fafd; }
+    .metric-box.highlight-work { border-color: var(--cat-work-border); background: var(--cat-work-bg); }
+    .metric-box.highlight-life { border-color: var(--cat-life-border); background: var(--cat-life-bg); }
+    .metric-box.highlight-fit { border-color: var(--cat-fit-border); background: var(--cat-fit-bg); }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-calm);
+      border-radius: 13px;
+      padding: 11px 12px;
+      cursor: pointer;
+    }
+
+    .history-item.active-route {
+      border-color: var(--accent-navy);
+      background: #f4f7fb;
+    }
+
+    .history-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .history-delete-reveal {
+      display: none;
+    }
+
+    .history-item.delete-revealed .history-delete-reveal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .history-item.delete-revealed {
+      border-color: var(--accent-navy);
+      background: #eef2f8;
+    }
+
+    /* 탭 3: 체중 & BMI */
+    .goal-hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin: 8px 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .goal-big-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent-point);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tappable-surface {
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .tappable-surface:active {
+      transform: scale(0.985);
+    }
+
+    .report-period-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-calm);
+    }
+
+    .report-period-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .report-period-btn.active {
+      background: var(--accent-navy);
+      border-color: var(--accent-navy);
+      color: #ffffff;
+    }
+
+    .report-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .report-mini-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-calm);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .report-mini-label {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+
+    .report-mini-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .chart-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border-calm);
+      border-radius: 15px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .report-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* 하단 3탭 내비게이션 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-calm);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      background: var(--accent-navy);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.42);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid var(--border-calm);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.14);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* 상단 + 버튼 */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-point);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .add-btn:active {
+      background: var(--accent-point-dark);
+      transform: scale(0.95);
+    }
+
+    /* 일정 입력창 (하단 시트) */
+    .modal-backdrop.sheet {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--border-calm);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 -12px 32px rgba(17, 24, 39, 0.14);
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--border-calm);
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 제목 글자 위에 얹는 투명 연·월 선택 입력 (디자인 변화 없음) */
+    .cal-pick {
+      position: relative;
+      display: inline-block;
+    }
+
+    input.cal-pick-input {
+      position: absolute;
+      left: -6px;
+      top: -10px;
+      width: calc(100% + 12px);
+      height: calc(100% + 20px);
+      margin: 0;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: transparent;
+      opacity: 0;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: none;
+    }
+
+    /* 체중 입력창: 날짜 칸과 몸무게 칸의 높이를 동일하게 고정 */
+    #metric-date-input,
+    #metric-edit-input {
+      height: 42px;
+      min-height: 42px;
+      padding-top: 0;
+      padding-bottom: 0;
+      line-height: 1.2;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    #metric-date-input {
+      display: block;
+      text-align: left;
+    }
+
+    #metric-date-input::-webkit-date-and-time-value {
+      text-align: left;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 상단 바 -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-badge">Daily_Plan</span>
+        <span id="live-clock" class="live-clock">--:--</span>
+      </div>
+      <button type="button" class="reset-btn" onclick="openResetConfirmModal()">초기화</button>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main id="app-content" class="content"></main>
+
+    <!-- 하단 3탭 내비게이션 -->
+    <nav class="bottom-nav" aria-label="하단 메뉴">
+      <button type="button" class="nav-btn active" id="nav-schedule" onclick="switchTab('schedule')">
+        <span class="nav-icon">📅</span>
+        <span>일정</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-workout" onclick="switchTab('workout')">
+        <span class="nav-icon">🚶</span>
+        <span>운동</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-weight" onclick="switchTab('weight')">
+        <span class="nav-icon">⚖️</span>
+        <span>체중</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 전체 초기화 확인 모달 -->
+  <div class="modal-backdrop" id="reset-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card">
+      <div>
+        <h3 id="reset-modal-title" style="margin:0;font-size:17px;">전체 데이터 초기화</h3>
+        <p class="section-sub" style="margin-top:6px;">저장된 일정, 운동 경로 기록, 체중 데이터를 모두 지우고 빈 초기 상태로 되돌립니다.</p>
+      </div>
+      <div class="action-row" style="justify-content:flex-end;">
+        <button type="button" class="sec-btn" onclick="closeModal('reset-confirm-modal')">취소</button>
+        <button type="button" class="danger-btn" onclick="confirmResetAllData()">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 체중·목표·키 입력 모달 (날짜 및 오전/오후 선택 지원) -->
+  <div class="modal-backdrop" id="metric-edit-modal" role="dialog" aria-modal="true" aria-labelledby="metric-edit-title">
+    <div class="modal-card">
+      <div>
+        <h3 id="metric-edit-title" style="margin:0;font-size:17px;">입력</h3>
+        <p id="metric-edit-sub" class="section-sub" style="margin-top:4px;"></p>
+      </div>
+      <div id="metric-date-group" style="display:none;flex-direction:column;gap:4px;">
+        <label for="metric-date-input" class="time-slot-label">날짜 선택</label>
+        <div class="input-row">
+          <input type="date" id="metric-date-input" aria-label="체중 기록 날짜" />
+          <span aria-hidden="true" style="font-size:14px;font-weight:700;visibility:hidden;">kg</span>
+        </div>
+      </div>
+      <div id="metric-ampm-group" class="input-row" style="display:none;">
+        <button type="button" id="ampm-am-btn" class="sec-btn" style="flex:1;" onclick="selectModalAmPm('AM')">오전</button>
+        <button type="button" id="ampm-pm-btn" class="sec-btn" style="flex:1;" onclick="selectModalAmPm('PM')">오후</button>
+      </div>
+      <div class="input-row">
+        <input type="number" step="0.1" id="metric-edit-input" aria-label="수치 입력" />
+        <span id="metric-edit-unit" style="font-size:14px;font-weight:700;color:var(--text-secondary);">kg</span>
+      </div>
+      <p id="metric-edit-error" class="error-inline-text" style="display:none;"></p>
+      <div class="action-row" style="justify-content:flex-end;">
+        <button type="button" class="sec-btn" onclick="closeModal('metric-edit-modal')">취소</button>
+        <button type="button" class="primary-btn" id="metric-edit-save-btn">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'dailyplan_v10_cal_reference';
+    const KAKAO_APP_KEY = 'c7812d9039ab233b0a8b9f6d1512d2a8';
+    const KAKAO_SDK_URL = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_APP_KEY}&autoload=false`;
     const DEFAULT_CENTER = { lat: 37.5665, lng: 126.9780 };
 
+    // 알람 옵션 (중복 선택 가능: 정시, 10분 전, 30분 전, 1시간 전, 1일 전)
     const ALARM_OPTIONS = [
       { id: '0', label: '정시', minutes: 0 },
       { id: '10', label: '10분 전', minutes: 10 },
@@ -23,11 +1431,13 @@
       { id: '1440', label: '1일 전', minutes: 1440 }
     ];
 
+    // 걷기 기본, 러닝과 함께 제공
     const WORKOUT_TYPES = [
       { id: 'walking', label: '걷기', icon: '🚶', met: 4.0, distFactor: 0.56 },
       { id: 'running', label: '러닝', icon: '🏃', met: 8.8, distFactor: 1.03 }
     ];
 
+    // 대한민국 공휴일 및 대체공휴일 데이터
     const KOREAN_HOLIDAYS_BY_DATE = {
       '2026-01-01': '신정',
       '2026-02-16': '설날 연휴',
@@ -51,6 +1461,7 @@
       '2026-10-05': '대체공휴일',
       '2026-10-09': '한글날',
       '2026-12-25': '크리스마스',
+
       '2027-01-01': '신정',
       '2027-02-06': '설날 연휴',
       '2027-02-07': '설날',
@@ -99,7 +1510,159 @@
 
     function getTodayIso() {
       const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; }  function createEmptyState() { const now = new Date(); return { tab: 'schedule', calendarYear: now.getFullYear(), calendarMonth: now.getMonth() + 1, selectedDate: getTodayIso(), draftTitle: '', draftCategory: '', draftStartDate: '', draftEndDate: '', draftStartHour: '', draftStartMinute: '', draftEndHour: '', draftEndMinute: '', draftAlarmOffsets: [], editingScheduleId: null, scheduleModalOpen: false, scheduleError: '', expandedTaskId: null, tasks: [], workoutType: 'walking', workoutStatus: 'idle', elapsedSeconds: 0, distanceKm: 0, liveCoordsByType: { walking: [], running: [] }, selectedWorkoutRecordIdByType: { walking: null, running: null }, activeDeleteWorkoutId: null, gpsStatus: 'GPS 대기 중', workoutRecords: [], targetWeightKg: null, weightKg: null, heightCm: null, weightHistory: [], weightReportPeriod: 'daily', activeDeleteWeightId: null, modalAmPm: '', modalDate: '' }; }  let state = loadState(); let timerInterval = null; let geoWatchId = null;  let kakaoMap = null; let kakaoPolyline = null; let kakaoStartMarker = null; let kakaoEndMarker = null; let kakaoMapReady = false; let kakaoLoadError = false; let kakaoScriptPromise = null;  let editingMetricField = null;  function normalizeAlarmOffsets(rawList) { if (!Array.isArray(rawList)) return []; const validIds = new Set(ALARM_OPTIONS.map(o => o.id)); const unique = Array.from(new Set(rawList.map(String).filter(id => validIds.has(id)))); return unique.sort((a, b) => Number(a) - Number(b)); }  function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return createEmptyState(); const parsed = JSON.parse(raw); const base = createEmptyState(); return { ...base, tab: ['schedule', 'workout', 'weight'].includes(parsed.tab) ? parsed.tab : 'schedule', calendarYear: Number(parsed.calendarYear) \vert{}\vert{} base.calendarYear, calendarMonth: (Number(parsed.calendarMonth) >= 1 && Number(parsed.calendarMonth) <= 12) ? Number(parsed.calendarMonth) : base.calendarMonth, selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(parsed.selectedDate \vert{}\vert{} '') ? parsed.selectedDate : base.selectedDate, tasks: Array.isArray(parsed.tasks) ? parsed.tasks.map(t => ({ ...t, endDate: /^\d{4}-\d{2}-\d{2}$/.test(t.endDate \vert{}\vert{} '') ? t.endDate : t.date, rev: Number(t.rev) \vert{}\vert{} 0, alarmOffsets: normalizeAlarmOffsets(t.alarmOffsets \vert{}\vert{} (t.alarmOffset ? [t.alarmOffset] : [])) })) : [], workoutType: WORKOUT_TYPES.some(t => t.id === parsed.workoutType) ? parsed.workoutType : 'walking', workoutRecords: Array.isArray(parsed.workoutRecords) ? parsed.workoutRecords : [], targetWeightKg: typeof parsed.targetWeightKg === 'number' && !Number.isNaN(parsed.targetWeightKg) ? parsed.targetWeightKg : null, weightKg: typeof parsed.weightKg === 'number' && !Number.isNaN(parsed.weightKg) ? parsed.weightKg : null, heightCm: typeof parsed.heightCm === 'number' && !Number.isNaN(parsed.heightCm) ? parsed.heightCm : null, weightHistory: Array.isArray(parsed.weightHistory) ? parsed.weightHistory : [], weightReportPeriod: ['daily', 'weekly', 'monthly'].includes(parsed.weightReportPeriod) ? parsed.weightReportPeriod : 'daily', activeDeleteWeightId: null, activeDeleteWorkoutId: null, expandedTaskId: null, editingScheduleId: null, draftAlarmOffsets: [], modalAmPm: '', modalDate: '' }; } catch (err) { return createEmptyState(); } }  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ tab: state.tab, calendarYear: state.calendarYear, calendarMonth: state.calendarMonth, selectedDate: state.selectedDate, tasks: state.tasks, workoutType: state.workoutType, workoutRecords: state.workoutRecords, targetWeightKg: state.targetWeightKg, weightKg: state.weightKg, heightCm: state.heightCm, weightHistory: state.weightHistory, weightReportPeriod: state.weightReportPeriod })); } catch (err) { // 저장 공간 제한 시 안전하게 무시 } }  function updateClock() { const el = document.getElementById('live-clock'); if (!el) return; const now = new Date(); el.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`; }  function formatIsoKorean(iso) { const [y, m, d] = iso.split('-').map(Number); const dt = new Date(y, m - 1, d); const days = ['일', '월', '화', '수', '목', '금', '토']; return `${y}년 ${m}월 ${d}일 (${days[dt.getDay()]})`; }  function formatHMS(totalSec) { const s = Math.max(0, Math.floor(Number(totalSec) \vert{}\vert{} 0)); const hh = Math.floor(s / 3600); const mm = Math.floor((s \% 3600) / 60); const ss = s \% 60; return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    // 모든 입력값 및 선택값은 빈 상태('') 또는 미선택([], '')으로 시작
+    // draftStartDate / draftEndDate 가 비어 있으면 선택된 날짜를 기본값으로 사용
+    function createEmptyState() {
+      const now = new Date();
+      return {
+        tab: 'schedule',
+        calendarYear: now.getFullYear(),
+        calendarMonth: now.getMonth() + 1,
+        selectedDate: getTodayIso(),
+        draftTitle: '',
+        draftCategory: '',
+        draftStartDate: '',
+        draftEndDate: '',
+        draftStartHour: '',
+        draftStartMinute: '',
+        draftEndHour: '',
+        draftEndMinute: '',
+        draftAlarmOffsets: [],
+        editingScheduleId: null,
+        scheduleModalOpen: false,
+        calendarPending: '',
+        scheduleError: '',
+        expandedTaskId: null,
+        tasks: [],
+        workoutType: 'walking',
+        workoutStatus: 'idle',
+        elapsedSeconds: 0,
+        distanceKm: 0,
+        liveCoordsByType: {
+          walking: [],
+          running: []
+        },
+        selectedWorkoutRecordIdByType: {
+          walking: null,
+          running: null
+        },
+        activeDeleteWorkoutId: null,
+        gpsStatus: 'GPS 대기 중',
+        workoutRecords: [],
+        targetWeightKg: null,
+        weightKg: null,
+        heightCm: null,
+        weightHistory: [],
+        weightReportPeriod: 'daily',
+        activeDeleteWeightId: null,
+        modalAmPm: '',
+        modalDate: ''
+      };
+    }
+
+    let state = loadState();
+    let timerInterval = null;
+    let geoWatchId = null;
+
+    let kakaoMap = null;
+    let kakaoPolyline = null;
+    let kakaoStartMarker = null;
+    let kakaoEndMarker = null;
+    let kakaoMapReady = false;
+    let kakaoLoadError = false;
+    let kakaoScriptPromise = null;
+
+    let editingMetricField = null;
+
+    function normalizeAlarmOffsets(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      const validIds = new Set(ALARM_OPTIONS.map(o => o.id));
+      const unique = Array.from(new Set(rawList.map(String).filter(id => validIds.has(id))));
+      return unique.sort((a, b) => Number(a) - Number(b));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createEmptyState();
+        const parsed = JSON.parse(raw);
+        const base = createEmptyState();
+        return {
+          ...base,
+          tab: ['schedule', 'workout', 'weight'].includes(parsed.tab) ? parsed.tab : 'schedule',
+          calendarYear: Number(parsed.calendarYear) || base.calendarYear,
+          calendarMonth: (Number(parsed.calendarMonth) >= 1 && Number(parsed.calendarMonth) <= 12) ? Number(parsed.calendarMonth) : base.calendarMonth,
+          selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(parsed.selectedDate || '') ? parsed.selectedDate : base.selectedDate,
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks.map(t => ({
+            ...t,
+            endDate: /^\d{4}-\d{2}-\d{2}$/.test(t.endDate || '') ? t.endDate : t.date,
+            rev: Number(t.rev) || 0,
+            alarmOffsets: normalizeAlarmOffsets(t.alarmOffsets || (t.alarmOffset ? [t.alarmOffset] : []))
+          })) : [],
+          workoutType: WORKOUT_TYPES.some(t => t.id === parsed.workoutType) ? parsed.workoutType : 'walking',
+          workoutRecords: Array.isArray(parsed.workoutRecords) ? parsed.workoutRecords : [],
+          targetWeightKg: typeof parsed.targetWeightKg === 'number' && !Number.isNaN(parsed.targetWeightKg) ? parsed.targetWeightKg : null,
+          weightKg: typeof parsed.weightKg === 'number' && !Number.isNaN(parsed.weightKg) ? parsed.weightKg : null,
+          heightCm: typeof parsed.heightCm === 'number' && !Number.isNaN(parsed.heightCm) ? parsed.heightCm : null,
+          weightHistory: Array.isArray(parsed.weightHistory) ? parsed.weightHistory : [],
+          weightReportPeriod: ['daily', 'weekly', 'monthly'].includes(parsed.weightReportPeriod) ? parsed.weightReportPeriod : 'daily',
+          activeDeleteWeightId: null,
+          activeDeleteWorkoutId: null,
+          expandedTaskId: null,
+          editingScheduleId: null,
+          draftAlarmOffsets: [],
+          modalAmPm: '',
+          modalDate: ''
+        };
+      } catch (err) {
+        return createEmptyState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          tab: state.tab,
+          calendarYear: state.calendarYear,
+          calendarMonth: state.calendarMonth,
+          selectedDate: state.selectedDate,
+          tasks: state.tasks,
+          workoutType: state.workoutType,
+          workoutRecords: state.workoutRecords,
+          targetWeightKg: state.targetWeightKg,
+          weightKg: state.weightKg,
+          heightCm: state.heightCm,
+          weightHistory: state.weightHistory,
+          weightReportPeriod: state.weightReportPeriod
+        }));
+      } catch (err) {
+        // 저장 공간 제한 시 안전하게 무시
+      }
+    }
+
+    function updateClock() {
+      const el = document.getElementById('live-clock');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function formatIsoKorean(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      return `${y}년 ${m}월 ${d}일 (${days[dt.getDay()]})`;
+    }
+
+    function formatHMS(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const hh = Math.floor(s / 3600);
+      const mm = Math.floor((s % 3600) / 60);
+      const ss = s % 60;
+      return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
     }
 
     function formatPace(seconds, distKm) {
@@ -158,6 +1721,7 @@
 
     function switchTab(nextTab) {
       if (!['schedule', 'workout', 'weight'].includes(nextTab)) return;
+      state.calendarPending = '';
       state.tab = nextTab;
       state.activeDeleteWeightId = null;
       state.activeDeleteWorkoutId = null;
@@ -185,7 +1749,21 @@
 
     function dayNumToIso(n) {
       const dt = new Date(n * 86400000);
-      return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`; }  function toAbsMinutes(iso, hour, minute) { const h = parseInt(hour, 10); const m = parseInt(minute, 10); return dateToDayNum(iso) * 1440 + (Number.isNaN(h) ? 0 : h) * 60 + (Number.isNaN(m) ? 0 : m); }  function stampFromAbs(abs) { const days = Math.floor(abs / 1440); const rem = abs - days * 1440; const iso = dayNumToIso(days).replace(/-/g, ''); return `${iso}T${pad2(Math.floor(rem / 60))}${pad2(rem % 60)}00`;
+      return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+    }
+
+    // 날짜 + 시·분을 하나의 절대 분 값으로 변환 (24:00 은 다음날 00:00 과 동일)
+    function toAbsMinutes(iso, hour, minute) {
+      const h = parseInt(hour, 10);
+      const m = parseInt(minute, 10);
+      return dateToDayNum(iso) * 1440 + (Number.isNaN(h) ? 0 : h) * 60 + (Number.isNaN(m) ? 0 : m);
+    }
+
+    function stampFromAbs(abs) {
+      const days = Math.floor(abs / 1440);
+      const rem = abs - days * 1440;
+      const iso = dayNumToIso(days).replace(/-/g, '');
+      return `${iso}T${pad2(Math.floor(rem / 60))}${pad2(rem % 60)}00`;
     }
 
     function getTaskEndDate(task) {
@@ -217,7 +1795,7 @@
       if (startDate === endDate) {
         return `${sh}:${sm} - ${eh}:${em}`;
       }
-      return `${shortMonthDay(startDate)}${sh}:${sm} →${shortMonthDay(endDate)} ${eh}:${em}`;
+      return `${shortMonthDay(startDate)} ${sh}:${sm} → ${shortMonthDay(endDate)} ${eh}:${em}`;
     }
 
     /* ==================== TAB 1: 월간 캘린더 일정 ==================== */
@@ -246,6 +1824,7 @@
       render();
     }
 
+    // 시작 날짜 변경 시 종료 날짜가 비었거나 더 빠르면 시작 날짜로 맞춤
     function onDraftStartDateChange(value) {
       state.draftStartDate = value;
       if (value && (!state.draftEndDate || state.draftEndDate < value)) {
@@ -254,7 +1833,22 @@
       render();
     }
 
+    function changeCalendarMonth(delta) {
+      let y = state.calendarYear;
+      let m = state.calendarMonth + delta;
+      if (m < 1) { m = 12; y -= 1; }
+      else if (m > 12) { m = 1; y += 1; }
+      state.calendarYear = y;
+      state.calendarMonth = m;
+      state.selectedDate = `${y}-${String(m).padStart(2, '0')}-01`;
+      state.expandedTaskId = null;
+      clearScheduleDraftAndEdit();
+      saveState();
+      render();
+    }
+
     function goCalendarToday() {
+      state.calendarPending = '';
       const today = getTodayIso();
       const [y, m] = today.split('-').map(Number);
       state.calendarYear = y;
@@ -267,6 +1861,7 @@
     }
 
     function selectCalendarDate(isoDate) {
+      state.calendarPending = '';
       const [y, m] = isoDate.split('-').map(Number);
       state.selectedDate = isoDate;
       state.calendarYear = y;
@@ -371,6 +1966,7 @@
       };
       state.tasks.push(newTask);
 
+      // 저장한 일정의 시작 날짜로 캘린더 이동
       const [y, m] = vals.sd.split('-').map(Number);
       state.selectedDate = vals.sd;
       state.calendarYear = y;
@@ -430,15 +2026,18 @@
       saveState();
       render();
 
+      // 변경된 알람을 저장한 뒤, 선택된 알람이 있으면 .ics 캘린더 알람 파일도 내보냄
       if (updatedTask && updatedTask.alarmOffsets.length > 0) {
         exportScheduleToCalendarAlarm(updatedTask);
       }
     }
 
+    // 캘린더의 연·월을 눌러 선택한 값으로 이동
     function jumpCalendarTo(year, month) {
       const y = Number(year);
       const m = Number(month);
       if (!y || !m) return;
+      state.calendarPending = '';
       const todayIso = getTodayIso();
       state.calendarYear = y;
       state.calendarMonth = m;
@@ -449,42 +2048,32 @@
       render();
     }
 
-    // 연·월 선택기 모달을 연다 (선택 변경만으로는 달력이 바뀌지 않음)
-    function openYearMonthModal() {
-      const yearSel = document.getElementById('ym-year-select');
-      const monthSel = document.getElementById('ym-month-select');
-      const modalEl = document.getElementById('year-month-modal');
-      if (!yearSel || !monthSel || !modalEl) return;
-
-      const yearOpts = [];
-      for (let y = 1970; y <= 2100; y += 1) {
-        yearOpts.push(`<option value="${y}" ${state.calendarYear === y ? 'selected' : ''}>${y}년</option>`);
-      }
-      yearSel.innerHTML = yearOpts.join('');
-
-      const monthOpts = [];
-      for (let m = 1; m <= 12; m += 1) {
-        monthOpts.push(`<option value="${m}" ${state.calendarMonth === m ? 'selected' : ''}>${m}월</option>`);
-      }
-      monthSel.innerHTML = monthOpts.join('');
-
-      modalEl.classList.add('open');
+    function isIosDevice() {
+      const ua = navigator.userAgent || '';
+      return /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     }
 
-    // 파란 체크(✓) 버튼을 눌렀을 때만 선택한 연·월로 캘린더 이동
-    function confirmYearMonthSelection() {
-      const yearSel = document.getElementById('ym-year-select');
-      const monthSel = document.getElementById('ym-month-select');
-      const nextYear = yearSel ? Number(yearSel.value) : state.calendarYear;
-      const nextMonth = monthSel ? Number(monthSel.value) : state.calendarMonth;
-
-      closeModal('year-month-modal');
-      if (!nextYear || !nextMonth) return;
-      if (nextYear === state.calendarYear && nextMonth === state.calendarMonth) return;
-
-      jumpCalendarTo(nextYear, nextMonth);
+    // 연·월 선택창에서 확정(✓)했을 때만 달력을 이동
+    // - 안드로이드 등: 선택창의 확인(✓)을 눌러야 change 가 발생하므로 그때 이동
+    // - 아이폰: 휠을 돌릴 때마다 change 가 발생하므로 값만 보관하고, 선택창이 닫힐 때 이동
+    function onCalendarMonthInput(value) {
+      if (!/^\d{4}-\d{2}$/.test(value || '')) return;
+      if (isIosDevice()) {
+        state.calendarPending = value;
+        return;
+      }
+      jumpCalendarTo(value.slice(0, 4), value.slice(5, 7));
     }
 
+    function onCalendarMonthBlur() {
+      const v = state.calendarPending;
+      state.calendarPending = '';
+      if (/^\d{4}-\d{2}$/.test(v || '')) {
+        jumpCalendarTo(v.slice(0, 4), v.slice(5, 7));
+      }
+    }
+
+    // 캘린더 + 버튼: 선택한 날짜 기준으로 새 일정 입력창 열기
     function openScheduleSheet() {
       state.expandedTaskId = null;
       clearScheduleDraftAndEdit();
@@ -503,6 +2092,10 @@
       render();
     }
 
+    function cancelScheduleEdit() {
+      closeScheduleSheet();
+    }
+
     function escapeCalendarText(text) {
       return String(text || '')
         .replace(/\\/g, '\\\\')
@@ -519,6 +2112,7 @@
       }).filter(Boolean);
     }
 
+    // 스마트폰 기본 캘린더(iOS·Samsung·Google Calendar)용 다중 알람 일정(.ics) 내보내기
     function exportScheduleToCalendarAlarm(taskOrId) {
       const task = typeof taskOrId === 'object'
         ? taskOrId
@@ -541,13 +2135,19 @@
 
       const offsets = normalizeAlarmOffsets(task.alarmOffsets);
       const effectiveOffsets = offsets.length > 0 ? offsets : ['10'];
-      const summary = `[${task.category \vert{}\vert{} '일정'}] ${task.title}`;
+      const summary = `[${task.category || '일정'}] ${task.title}`;
       const rangeText = task.date === endDate
-        ? `${task.date}${startH}:${startM} -${task.endHour || startH}:${task.endMinute \vert{}\vert{} startM}` : `${task.date} ${startH}:${startM} ~ ${endDate}${task.endHour || startH}:${task.endMinute \vert{}\vert{} startM}`;  const valarmBlocks = effectiveOffsets.map(id => { const mins = Math.max(0, parseInt(id, 10) \vert{}\vert{} 0); const triggerStr = mins === 0 ? '-PT0M' : `-PT${mins}M`;
+        ? `${task.date} ${startH}:${startM} - ${task.endHour || startH}:${task.endMinute || startM}`
+        : `${task.date} ${startH}:${startM} ~ ${endDate} ${task.endHour || startH}:${task.endMinute || startM}`;
+
+      const valarmBlocks = effectiveOffsets.map(id => {
+        const mins = Math.max(0, parseInt(id, 10) || 0);
+        const triggerStr = mins === 0 ? '-PT0M' : `-PT${mins}M`;
         return [
           'BEGIN:VALARM',
           'ACTION:DISPLAY',
-          `DESCRIPTION:${escapeCalendarText(summary)}`, `TRIGGER:${triggerStr}`,
+          `DESCRIPTION:${escapeCalendarText(summary)}`,
+          `TRIGGER:${triggerStr}`,
           'END:VALARM'
         ].join('\r\n');
       }).join('\r\n');
@@ -559,10 +2159,24 @@
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
-        `UID:dailyplan-${task.id}@dailyplan.local`, `SEQUENCE:${Number(task.rev) || 0}`,
-        `DTSTAMP:${dtStamp}`, `DTSTART:${dtStart}`,
-        `DTEND:${dtEnd}`, `SUMMARY:${escapeCalendarText(summary)}`,
-        `DESCRIPTION:${escapeCalendarText(`Daily_Plan 일정 (${rangeText})`)}`, valarmBlocks, 'END:VEVENT', 'END:VCALENDAR' ].join('\r\n');  try { const blob = new Blob([calLines], { type: 'text/calendar;charset=utf-8' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `DailyPlan_${task.date}_${startH}${startM}.ics`;
+        `UID:dailyplan-${task.id}@dailyplan.local`,
+        `SEQUENCE:${Number(task.rev) || 0}`,
+        `DTSTAMP:${dtStamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${escapeCalendarText(summary)}`,
+        `DESCRIPTION:${escapeCalendarText(`Daily_Plan 일정 (${rangeText})`)}`,
+        valarmBlocks,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      try {
+        const blob = new Blob([calLines], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `DailyPlan_${task.date}_${startH}${startM}.ics`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -572,6 +2186,7 @@
       }
     }
 
+    // 일정 항목 클릭 시 해당 일정이 채워진 수정 입력창 열기
     function handleScheduleItemTap(id) {
       const task = state.tasks.find(t => t.id === id);
       if (!task) return;
@@ -610,6 +2225,7 @@
       render();
     }
 
+    // 시: 00 ~ 24시
     function buildHourOptions(selectedVal) {
       const opts = ['<option value="">시</option>'];
       for (let h = 0; h <= 24; h += 1) {
@@ -619,11 +2235,54 @@
       return opts.join('');
     }
 
+    // 분: 00 ~ 50분 (10분 단위)
     function buildMinute10Options(selectedVal) {
       const opts = ['<option value="">분</option>'];
       for (let m = 0; m <= 50; m += 10) {
         const mm = pad2(m);
-        opts.push(`<option value="${mm}" ${selectedVal === mm ? 'selected' : ''}>${mm}분</option>`); } return opts.join(''); }  function buildCalendarCells(year, month) { const rawDow = new Date(year, month - 1, 1).getDay(); const firstDow = rawDow === 0 ? 6 : rawDow - 1; const daysInMonth = new Date(year, month, 0).getDate(); const prevDays = new Date(year, month - 1, 0).getDate(); const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;  const byDate = new Map(); for (const t of state.tasks) { const startNum = dateToDayNum(t.date); const endNum = Math.min(dateToDayNum(getTaskEndDate(t)), startNum + 366); for (let n = startNum; n <= endNum; n += 1) { const iso = dayNumToIso(n); if (!byDate.has(iso)) byDate.set(iso, []); byDate.get(iso).push(t); } }  const today = getTodayIso(); const cells = []; for (let i = 0; i < totalCells; i++) { let cy = year, cm = month, day = 1, outside = false; if (i < firstDow) { outside = true; day = prevDays - (firstDow - 1 - i); cm -= 1; if (cm < 1) { cm = 12; cy -= 1; } } else if (i >= firstDow + daysInMonth) { outside = true; day = i - (firstDow + daysInMonth) + 1; cm += 1; if (cm > 12) { cm = 1; cy += 1; } } else { day = i - firstDow + 1; } const iso = `${cy}-${String(cm).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        opts.push(`<option value="${mm}" ${selectedVal === mm ? 'selected' : ''}>${mm}분</option>`);
+      }
+      return opts.join('');
+    }
+
+    function buildCalendarCells(year, month) {
+      // 첨부 레퍼런스처럼 월요일 시작 주간 배열 (월 화 수 목 금 토 일)
+      const rawDow = new Date(year, month - 1, 1).getDay();
+      const firstDow = rawDow === 0 ? 6 : rawDow - 1;
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const prevDays = new Date(year, month - 1, 0).getDate();
+      const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+
+      // 여러 날에 걸친 일정은 시작일~종료일의 모든 날짜 칸에 표시
+      const byDate = new Map();
+      for (const t of state.tasks) {
+        const startNum = dateToDayNum(t.date);
+        const endNum = Math.min(dateToDayNum(getTaskEndDate(t)), startNum + 366);
+        for (let n = startNum; n <= endNum; n += 1) {
+          const iso = dayNumToIso(n);
+          if (!byDate.has(iso)) byDate.set(iso, []);
+          byDate.get(iso).push(t);
+        }
+      }
+
+      const today = getTodayIso();
+      const cells = [];
+      for (let i = 0; i < totalCells; i++) {
+        let cy = year, cm = month, day = 1, outside = false;
+        if (i < firstDow) {
+          outside = true;
+          day = prevDays - (firstDow - 1 - i);
+          cm -= 1;
+          if (cm < 1) { cm = 12; cy -= 1; }
+        } else if (i >= firstDow + daysInMonth) {
+          outside = true;
+          day = i - (firstDow + daysInMonth) + 1;
+          cm += 1;
+          if (cm > 12) { cm = 1; cy += 1; }
+        } else {
+          day = i - firstDow + 1;
+        }
+        const iso = `${cy}-${String(cm).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         const holidayName = getHolidayName(iso);
         const sortedDayTasks = sortTasksAsc(byDate.get(iso) || []);
         cells.push({
@@ -648,6 +2307,11 @@
       const totalCount = dayTasks.length;
       const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
       const weekdays = ['월', '화', '수', '목', '금', '토', '일'];
+      const isEditing = Boolean(state.editingScheduleId);
+      const selectedAlarms = normalizeAlarmOffsets(state.draftAlarmOffsets);
+
+      const startDateVal = state.draftStartDate || state.selectedDate;
+      const endDateVal = state.draftEndDate || startDateVal;
 
       return `
         <section class="schedule-brand-hero">
@@ -659,9 +2323,7 @@
 
         <section class="card calendar-card">
           <div class="cal-header">
-            <button type="button" class="cal-month-trigger" aria-label="연도와 월 선택" onclick="openYearMonthModal()">
-              ${state.calendarMonth}월 <span style="font-size:13px;font-weight:600;color:var(--text-muted);">${state.calendarYear}</span>
-            </button>
+            <h2 class="cal-month-title cal-pick">${state.calendarMonth}월 <span style="font-size:13px;font-weight:600;color:var(--text-muted);">${state.calendarYear}</span><input type="month" class="cal-pick-input" id="cal-month-input" aria-label="연도와 월 선택" value="${state.calendarYear}-${pad2(state.calendarMonth)}" min="1970-01" max="2100-12" onclick="try{this.showPicker()}catch(e){}" onchange="onCalendarMonthInput(this.value)" onblur="onCalendarMonthBlur()" /></h2>
             <div class="cal-nav-group">
               <button type="button" class="cal-nav-btn" onclick="goCalendarToday()">TODAY</button>
               <button type="button" class="add-btn" style="width:30px;height:30px;font-size:20px;" aria-label="일정 추가" onclick="openScheduleSheet()">+</button>
@@ -695,7 +2357,7 @@
                   ${hasHoliday ? `<span class="cal-holiday-badge">${escapeHtml(cell.holidayName)}</span>` : ''}
                   <div class="cal-items">
                     ${preview.map(item => `
-                      <span class="cal-chip cat-${item.category}${item.done ? 'done' : ''}">${item.date !== cell.iso ? '↳ ' : ''}${escapeHtml(item.title)}</span>
+                      <span class="cal-chip cat-${item.category} ${item.done ? 'done' : ''}">${item.date !== cell.iso ? '↳ ' : ''}${escapeHtml(item.title)}</span>
                     `).join('')}
                     ${extra > 0 ? `<span class="cal-more">+${extra}</span>` : ''}
                   </div>
@@ -706,4 +2368,1165 @@
         </section>
 
         <section class="card selected-date-card">
-          <div class="progress-
+          <div class="progress-header">
+            <div>
+              <span>${formatIsoKorean(state.selectedDate)}</span>
+              ${selectedHoliday ? `<div><span class="selected-holiday-tag">★ ${escapeHtml(selectedHoliday)}</span></div>` : ''}
+            </div>
+            <span style="color:var(--accent-point);">완료 ${doneCount}/${totalCount} (${pct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+
+          <div class="task-list" style="margin-top:12px;">
+            ${dayTasks.length > 0 ? dayTasks.map(t => {
+              const rangeText = buildTimeLabel(t.date, getTaskEndDate(t), t.startHour, t.startMinute, t.endHour, t.endMinute) || t.timeLabel || '';
+              const alarmBadges = getAlarmBadgesList(t.alarmOffsets);
+              return `
+                <article class="task-card cat-${t.category}" onclick="handleScheduleItemTap(${t.id})">
+                  <div class="task-card-main">
+                    <div style="min-width:0;flex:1;">
+                      <h3 class="task-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</h3>
+                      <div class="task-meta">
+                        <span class="pill ${t.category === '업무' ? 'pill-work' : t.category === '일상' ? 'pill-life' : 'pill-fit'}">${escapeHtml(t.category)}</span>
+                        ${rangeText ? `<span>${escapeHtml(rangeText)}</span>` : ''}
+                        ${alarmBadges.map(label => `<span class="pill pill-gray">🔔 ${escapeHtml(label)}</span>`).join('')}
+                      </div>
+                    </div>
+                    <span class="status-badge ${t.done ? 'done' : ''}">${t.done ? '완료' : '예정'}</span>
+                  </div>
+                </article>
+              `;
+            }).join('') : `
+              <div class="empty-state">${formatIsoKorean(state.selectedDate)} 일정이 없습니다.<br>상단의 + 버튼으로 일정을 추가하세요.</div>
+            `}
+          </div>
+        </section>
+
+        ${state.scheduleModalOpen ? renderScheduleSheet() : ''}
+      `;
+    }
+
+    // 일정 추가/수정 입력창 (하단 시트)
+    function renderScheduleSheet() {
+      const isEditing = Boolean(state.editingScheduleId);
+      const editingTask = isEditing ? state.tasks.find(t => t.id === state.editingScheduleId) : null;
+      const selectedAlarms = normalizeAlarmOffsets(state.draftAlarmOffsets);
+      const startDateVal = state.draftStartDate || state.selectedDate;
+      const endDateVal = state.draftEndDate || startDateVal;
+
+      return `
+        <div class="modal-backdrop sheet open" onclick="if(event.target===this)closeScheduleSheet()">
+          <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="schedule-sheet-title">
+            <div class="sheet-head">
+              <div>
+                <h3 id="schedule-sheet-title" style="margin:0;font-size:17px;">${isEditing ? '일정 수정' : '일정 추가'}</h3>
+                <p class="section-sub" style="margin-top:3px;">${formatIsoKorean(state.selectedDate)}</p>
+              </div>
+              <button type="button" class="sheet-close" aria-label="닫기" onclick="closeScheduleSheet()">✕</button>
+            </div>
+
+            <div class="inline-add-top-row">
+              <input
+                type="text"
+                id="schedule-title-input"
+                value="${escapeHtml(state.draftTitle)}"
+                placeholder="일정 제목 입력"
+                oninput="state.draftTitle=this.value;"
+              />
+              <select id="schedule-cat-select" aria-label="일정 구분" style="max-width:110px;" onchange="state.draftCategory=this.value;">
+                <option value="" ${state.draftCategory === '' ? 'selected' : ''}>구분</option>
+                <option value="업무" ${state.draftCategory === '업무' ? 'selected' : ''}>업무</option>
+                <option value="일상" ${state.draftCategory === '일상' ? 'selected' : ''}>일상</option>
+                <option value="운동" ${state.draftCategory === '운동' ? 'selected' : ''}>운동</option>
+              </select>
+            </div>
+
+            <div class="time-range-grid">
+              <div class="time-slot-box">
+                <span class="time-slot-label">시작 일시</span>
+                <input
+                  type="date"
+                  class="date-compact"
+                  id="start-date-input"
+                  aria-label="시작 날짜"
+                  value="${escapeHtml(startDateVal)}"
+                  onchange="onDraftStartDateChange(this.value)"
+                />
+                <div class="time-slot-pair">
+                  <select id="start-hour-select" class="compact-select" aria-label="시작 시" onchange="state.draftStartHour=this.value;">
+                    ${buildHourOptions(state.draftStartHour)}
+                  </select>
+                  <select id="start-minute-select" class="compact-select" aria-label="시작 분" onchange="state.draftStartMinute=this.value;">
+                    ${buildMinute10Options(state.draftStartMinute)}
+                  </select>
+                </div>
+              </div>
+
+              <div class="time-slot-box">
+                <span class="time-slot-label">종료 일시</span>
+                <input
+                  type="date"
+                  class="date-compact"
+                  id="end-date-input"
+                  aria-label="종료 날짜"
+                  value="${escapeHtml(endDateVal)}"
+                  onchange="state.draftEndDate=this.value;"
+                />
+                <div class="time-slot-pair">
+                  <select id="end-hour-select" class="compact-select" aria-label="종료 시" onchange="state.draftEndHour=this.value;">
+                    ${buildHourOptions(state.draftEndHour)}
+                  </select>
+                  <select id="end-minute-select" class="compact-select" aria-label="종료 분" onchange="state.draftEndMinute=this.value;">
+                    ${buildMinute10Options(state.draftEndMinute)}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="alarm-multi-box">
+              <div class="alarm-multi-header">
+                <span class="time-slot-label">🔔 캘린더 알람 (중복 선택 가능)</span>
+                ${selectedAlarms.length > 0 ? `<span class="pill pill-navy" style="padding:2px 8px;font-size:11px;">${selectedAlarms.length}개 선택</span>` : ''}
+              </div>
+              <div class="alarm-chips-grid">
+                ${ALARM_OPTIONS.map(opt => {
+                  const isSelected = selectedAlarms.includes(opt.id);
+                  return `
+                    <button
+                      type="button"
+                      class="alarm-chip-btn ${isSelected ? 'selected' : ''}"
+                      onclick="toggleDraftAlarmOption('${opt.id}')"
+                    >${isSelected ? '✓ ' : ''}${opt.label}</button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${state.scheduleError ? `<p class="error-inline-text">${escapeHtml(state.scheduleError)}</p>` : ''}
+
+            ${isEditing ? `
+              <div class="action-row">
+                <button type="button" class="primary-btn slate" style="flex:1;" onclick="updateScheduleFromInput()">수정</button>
+                <button type="button" class="sec-btn" onclick="closeScheduleSheet()">취소</button>
+              </div>
+              ${editingTask ? `
+                <div class="task-drawer-actions">
+                  <button type="button" class="cal-alarm-act-btn" onclick="exportScheduleToCalendarAlarm(${editingTask.id});">🔔 캘린더 알람</button>
+                  <button type="button" class="sec-btn" onclick="toggleTaskDone(${editingTask.id});">${editingTask.done ? '예정' : '완료'}</button>
+                  <button type="button" class="icon-del-btn" onclick="deleteTaskItem(${editingTask.id});">삭제</button>
+                </div>
+              ` : ''}
+            ` : `
+              <button type="button" class="primary-btn" style="width:100%;" onclick="addScheduleForSelectedDate()">저장</button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== TAB 2: 운동 (걷기 / 러닝) & 카카오맵 ==================== */
+    function getActiveLiveCoords() {
+      return state.liveCoordsByType[state.workoutType] || [];
+    }
+
+    function loadKakaoMapsSdk(forceReload = false) {
+      if (window.kakao && window.kakao.maps && typeof window.kakao.maps.load === 'function') {
+        return Promise.resolve();
+      }
+      if (forceReload) {
+        kakaoScriptPromise = null;
+        const existing = document.getElementById('kakao-maps-sdk-script');
+        if (existing) existing.remove();
+      }
+      if (kakaoScriptPromise) return kakaoScriptPromise;
+
+      kakaoScriptPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.id = 'kakao-maps-sdk-script';
+        script.src = `${KAKAO_SDK_URL}${forceReload ? `&_t=${Date.now()}` : ''}`;
+        script.async = true;
+
+        const timeoutId = setTimeout(() => {
+          reject(new Error('Kakao Maps SDK load timeout'));
+        }, 9000);
+
+        script.onload = () => {
+          clearTimeout(timeoutId);
+          if (!window.kakao || !window.kakao.maps || typeof window.kakao.maps.load !== 'function') {
+            reject(new Error('Kakao Maps namespace unavailable'));
+            return;
+          }
+          try {
+            window.kakao.maps.load(() => resolve());
+          } catch (err) {
+            reject(err);
+          }
+        };
+
+        script.onerror = () => {
+          clearTimeout(timeoutId);
+          reject(new Error('Kakao Maps SDK script error'));
+        };
+
+        document.head.appendChild(script);
+      }).catch((err) => {
+        kakaoScriptPromise = null;
+        throw err;
+      });
+
+      return kakaoScriptPromise;
+    }
+
+    function initOrRelayoutKakaoMap(forceReload = false) {
+      const container = document.getElementById('kakao-map');
+      if (!container) return;
+
+      loadKakaoMapsSdk(forceReload)
+        .then(() => {
+          try {
+            kakaoLoadError = false;
+            updateMapFallbackUI();
+            if (!kakaoMap || kakaoMap.getNode() !== container) {
+              const center = new kakao.maps.LatLng(DEFAULT_CENTER.lat, DEFAULT_CENTER.lng);
+              kakaoMap = new kakao.maps.Map(container, {
+                center,
+                level: 4
+              });
+              kakaoMapReady = true;
+              centerOnUserCurrentLocation(false);
+            } else {
+              kakaoMap.relayout();
+            }
+            renderKakaoMapRoute();
+          } catch (err) {
+            kakaoLoadError = true;
+            updateMapFallbackUI();
+          }
+        })
+        .catch(() => {
+          kakaoLoadError = true;
+          updateMapFallbackUI();
+        });
+    }
+
+    function retryKakaoMapConnection() {
+      kakaoLoadError = false;
+      updateMapFallbackUI();
+      initOrRelayoutKakaoMap(true);
+    }
+
+    function updateMapFallbackUI() {
+      const overlay = document.getElementById('kakao-map-fallback');
+      if (!overlay) return;
+      overlay.style.display = kakaoLoadError ? 'flex' : 'none';
+    }
+
+    function clearKakaoOverlays() {
+      if (kakaoPolyline) { kakaoPolyline.setMap(null); kakaoPolyline = null; }
+      if (kakaoStartMarker) { kakaoStartMarker.setMap(null); kakaoStartMarker = null; }
+      if (kakaoEndMarker) { kakaoEndMarker.setMap(null); kakaoEndMarker = null; }
+    }
+
+    function renderKakaoMapRoute() {
+      if (!kakaoMap || !kakaoMapReady || typeof window.kakao === 'undefined') return;
+      clearKakaoOverlays();
+
+      const currentType = state.workoutType;
+      const selectedRecId = state.selectedWorkoutRecordIdByType[currentType];
+      let coords = [];
+      let fitBounds = false;
+
+      if (selectedRecId) {
+        const saved = state.workoutRecords.find(r => r.id === selectedRecId && r.typeId === currentType);
+        if (saved && Array.isArray(saved.coords)) {
+          coords = saved.coords;
+          fitBounds = true;
+        }
+      } else {
+        coords = getActiveLiveCoords();
+      }
+
+      if (!coords || coords.length === 0) return;
+
+      const path = coords.map(pt => new kakao.maps.LatLng(pt.lat, pt.lng));
+      const strokeColor = currentType === 'walking' ? '#84bd32' : '#1e4079';
+
+      if (path.length >= 2) {
+        kakaoPolyline = new kakao.maps.Polyline({
+          path,
+          strokeWeight: 5,
+          strokeColor,
+          strokeOpacity: 0.92,
+          strokeStyle: 'solid'
+        });
+        kakaoPolyline.setMap(kakaoMap);
+      }
+
+      kakaoStartMarker = new kakao.maps.Marker({
+        position: path[0],
+        title: '출발 지점'
+      });
+      kakaoStartMarker.setMap(kakaoMap);
+
+      if (path.length >= 2) {
+        kakaoEndMarker = new kakao.maps.Marker({
+          position: path[path.length - 1],
+          title: selectedRecId ? '도착 지점' : '현재 위치'
+        });
+        kakaoEndMarker.setMap(kakaoMap);
+      }
+
+      if (fitBounds && path.length >= 2) {
+        const bounds = new kakao.maps.LatLngBounds();
+        path.forEach(latLng => bounds.extend(latLng));
+        kakaoMap.setBounds(bounds);
+      } else {
+        kakaoMap.setCenter(path[path.length - 1]);
+      }
+    }
+
+    function centerOnUserCurrentLocation(recordPoint = false) {
+      if (!navigator.geolocation) {
+        state.gpsStatus = 'GPS 미지원 기기';
+        updateGpsStripText();
+        return;
+      }
+
+      state.gpsStatus = '위치 확인 중...';
+      updateGpsStripText();
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lng = Number(pos.coords.longitude.toFixed(6));
+          state.gpsStatus = `현재 위치 (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+          updateGpsStripText();
+
+          if (kakaoMap && kakaoMapReady && !state.selectedWorkoutRecordIdByType[state.workoutType]) {
+            kakaoMap.setCenter(new kakao.maps.LatLng(lat, lng));
+          }
+          if (recordPoint) {
+            appendGpsPoint(lat, lng);
+          }
+        },
+        () => {
+          state.gpsStatus = '기본 중심 (서울시청)';
+          updateGpsStripText();
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 3000 }
+      );
+    }
+
+    function updateGpsStripText() {
+      const el = document.getElementById('gps-status-label');
+      if (el) el.textContent = state.gpsStatus;
+    }
+
+    function appendGpsPoint(lat, lng) {
+      const list = getActiveLiveCoords();
+      if (list.length === 0) {
+        list.push({ lat, lng });
+      } else {
+        const prev = list[list.length - 1];
+        const dist = haversineKm(prev.lat, prev.lng, lat, lng);
+        if (dist >= 0.003) {
+          list.push({ lat, lng });
+          state.distanceKm = Number((state.distanceKm + dist).toFixed(3));
+        }
+      }
+      renderKakaoMapRoute();
+    }
+
+    function selectWorkoutType(typeId) {
+      if (state.workoutStatus !== 'idle') return;
+      if (!WORKOUT_TYPES.some(t => t.id === typeId)) return;
+      state.workoutType = typeId;
+      state.activeDeleteWorkoutId = null;
+      saveState();
+      render();
+      setTimeout(() => initOrRelayoutKakaoMap(), 50);
+    }
+
+    function startOrResumeWorkout() {
+      const currentType = state.workoutType;
+      state.selectedWorkoutRecordIdByType[currentType] = null;
+      state.activeDeleteWorkoutId = null;
+      state.workoutStatus = 'running';
+      state.gpsStatus = '실시간 GPS 기록 중';
+
+      if (!timerInterval) {
+        timerInterval = setInterval(() => {
+          if (state.workoutStatus === 'running') {
+            state.elapsedSeconds += 1;
+            updateWorkoutLiveMetricsDOM();
+          }
+        }, 1000);
+      }
+
+      if (navigator.geolocation && geoWatchId === null) {
+        geoWatchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            if (state.workoutStatus !== 'running') return;
+            const lat = Number(pos.coords.latitude.toFixed(6));
+            const lng = Number(pos.coords.longitude.toFixed(6));
+            state.gpsStatus = `실시간 추적 (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+            updateGpsStripText();
+            appendGpsPoint(lat, lng);
+            updateWorkoutLiveMetricsDOM();
+          },
+          () => {
+            state.gpsStatus = 'GPS 신호 대기 중';
+            updateGpsStripText();
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 2000 }
+        );
+      }
+
+      centerOnUserCurrentLocation(true);
+      render();
+      setTimeout(() => initOrRelayoutKakaoMap(), 50);
+    }
+
+    function pauseWorkout() {
+      state.workoutStatus = 'paused';
+      state.gpsStatus = '일시정지';
+      render();
+      setTimeout(() => initOrRelayoutKakaoMap(), 50);
+    }
+
+    function finishAndSaveWorkout() {
+      const currentType = state.workoutType;
+      const typeInfo = WORKOUT_TYPES.find(t => t.id === currentType) || WORKOUT_TYPES[0];
+      const kcal = calculateCalories(currentType, state.elapsedSeconds, state.distanceKm);
+      const paceText = formatPace(state.elapsedSeconds, state.distanceKm);
+      const savedCoords = [...getActiveLiveCoords()];
+
+      const newRecord = {
+        id: `wo-${Date.now()}`,
+        date: getTodayIso(),
+        typeId: typeInfo.id,
+        typeLabel: typeInfo.label,
+        elapsedSeconds: state.elapsedSeconds,
+        distanceKm: Number(state.distanceKm.toFixed(2)),
+        paceText,
+        calories: kcal,
+        coords: savedCoords
+      };
+
+      state.workoutRecords.unshift(newRecord);
+      stopWorkoutTrackingCleanup();
+      state.workoutStatus = 'idle';
+      state.elapsedSeconds = 0;
+      state.distanceKm = 0;
+      state.liveCoordsByType[currentType] = [];
+      state.selectedWorkoutRecordIdByType[currentType] = newRecord.id;
+      state.activeDeleteWorkoutId = null;
+      state.gpsStatus = '기록 저장 완료';
+      saveState();
+      render();
+      setTimeout(() => initOrRelayoutKakaoMap(), 50);
+    }
+
+    function stopWorkoutTrackingCleanup() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      if (geoWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(geoWatchId);
+        geoWatchId = null;
+      }
+    }
+
+    // 운동 기록 클릭 시 경로 보기 및 삭제 버튼 노출 토글
+    function handleWorkoutRecordTap(recordId) {
+      const currentType = state.workoutType;
+      state.selectedWorkoutRecordIdByType[currentType] = recordId;
+      state.activeDeleteWorkoutId = state.activeDeleteWorkoutId === recordId ? null : recordId;
+      render();
+      setTimeout(() => initOrRelayoutKakaoMap(), 50);
+    }
+
+    function exitSavedRouteView() {
+      const currentType = state.workoutType;
+      state.selectedWorkoutRecordIdByType[currentType] = null;
+      state.activeDeleteWorkoutId = null;
+      render();
+      setTimeout(() => {
+        initOrRelayoutKakaoMap();
+        centerOnUserCurrentLocation(false);
+      }, 50);
+    }
+
+    function deleteWorkoutRecord(recordId) {
+      const currentType = state.workoutType;
+      state.workoutRecords = state.workoutRecords.filter(r => r.id !== recordId);
+      if (state.selectedWorkoutRecordIdByType[currentType] === recordId) {
+        state.selectedWorkoutRecordIdByType[currentType] = null;
+      }
+      if (state.activeDeleteWorkoutId === recordId) {
+        state.activeDeleteWorkoutId = null;
+      }
+      saveState();
+      render();
+      setTimeout(() => initOrRelayoutKakaoMap(), 50);
+    }
+
+    function updateWorkoutLiveMetricsDOM() {
+      const tEl = document.getElementById('live-elapsed-val');
+      const dEl = document.getElementById('live-dist-val');
+      const pEl = document.getElementById('live-pace-val');
+      const kEl = document.getElementById('live-kcal-val');
+      if (tEl) tEl.textContent = formatHMS(state.elapsedSeconds);
+      if (dEl) dEl.textContent = `${state.distanceKm.toFixed(2)} km`;
+      if (pEl) pEl.textContent = formatPace(state.elapsedSeconds, state.distanceKm);
+      if (kEl) kEl.textContent = `${calculateCalories(state.workoutType, state.elapsedSeconds, state.distanceKm)} kcal`;
+    }
+
+    function renderWorkoutTab() {
+      const currentType = state.workoutType;
+      const activeType = WORKOUT_TYPES.find(t => t.id === currentType) || WORKOUT_TYPES[0];
+      const liveKcal = calculateCalories(currentType, state.elapsedSeconds, state.distanceKm);
+      const selectedRecId = state.selectedWorkoutRecordIdByType[currentType];
+      const savedRec = selectedRecId
+        ? state.workoutRecords.find(r => r.id === selectedRecId && r.typeId === currentType)
+        : null;
+
+      // 선택한 종목(걷기 또는 러닝)의 기록만 단독 표시
+      const filteredRecords = state.workoutRecords.filter(r => r.typeId === currentType);
+
+      return `
+        <section class="card">
+          <div class="header-row">
+            <div>
+              <h1 class="section-title">운동 · 카카오맵</h1>
+              <p class="section-sub">${activeType.label} 경로 및 기록</p>
+            </div>
+            <span class="pill pill-fit">${activeType.icon} ${activeType.label}</span>
+          </div>
+
+          <div class="workout-type-grid">
+            ${WORKOUT_TYPES.map(t => `
+              <button
+                type="button"
+                class="type-chip-btn ${currentType === t.id ? 'active' : ''}"
+                onclick="selectWorkoutType('${t.id}')"
+              >
+                <span style="font-size:16px;">${t.icon}</span>
+                <span>${t.label}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          ${savedRec ? `
+            <div class="replay-banner">
+              <span>${savedRec.typeLabel} 저장 경로: ${savedRec.date} (${savedRec.distanceKm.toFixed(2)} km)</span>
+              <button type="button" class="sec-btn" style="padding:5px 10px;font-size:11px;" onclick="exitSavedRouteView()">실시간 지도</button>
+            </div>
+          ` : ''}
+
+          <div id="kakao-map-wrap" class="kakao-map-wrap">
+            <div id="kakao-map" class="kakao-map-canvas"></div>
+            <div id="kakao-map-fallback" class="map-fallback-overlay" style="display:${kakaoLoadError ? 'flex' : 'none'};">
+              <strong style="color:var(--accent-navy);font-size:14px;">카카오맵 연결 확인 필요</strong>
+              <p class="section-sub" style="margin:0;">
+                도메인(<code style="color:var(--accent-navy);">https://surie7880.github.io</code>) 및 카카오맵 활성화를 확인해 주세요.
+              </p>
+              <button type="button" class="sec-btn" style="margin-top:4px;" onclick="retryKakaoMapConnection()">다시 시도</button>
+            </div>
+          </div>
+
+          <div class="map-info-strip">
+            <span id="gps-status-label">${escapeHtml(state.gpsStatus)}</span>
+            <button type="button" class="sec-btn" style="padding:5px 9px;font-size:11px;" onclick="centerOnUserCurrentLocation(state.workoutStatus==='running')">내 위치</button>
+          </div>
+
+          <div class="metrics-grid-four">
+            <div class="metric-box highlight-navy">
+              <div class="metric-label">경과 시간</div>
+              <div class="metric-val" id="live-elapsed-val">${formatHMS(state.elapsedSeconds)}</div>
+            </div>
+            <div class="metric-box highlight-work">
+              <div class="metric-label">이동 거리</div>
+              <div class="metric-val" id="live-dist-val">${state.distanceKm.toFixed(2)} km</div>
+            </div>
+            <div class="metric-box highlight-life">
+              <div class="metric-label">평균 페이스</div>
+              <div class="metric-val" id="live-pace-val">${formatPace(state.elapsedSeconds, state.distanceKm)}</div>
+            </div>
+            <div class="metric-box highlight-fit">
+              <div class="metric-label">소모 칼로리</div>
+              <div class="metric-val" id="live-kcal-val">${liveKcal} kcal</div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            ${state.workoutStatus === 'idle' ? `
+              <button type="button" class="primary-btn" style="flex:1;" onclick="startOrResumeWorkout()">${activeType.label} 시작</button>
+            ` : state.workoutStatus === 'running' ? `
+              <button type="button" class="primary-btn slate" style="flex:1;" onclick="pauseWorkout()">일시정지</button>
+              <button type="button" class="primary-btn" style="flex:1;" onclick="finishAndSaveWorkout()">종료 및 저장</button>
+            ` : `
+              <button type="button" class="primary-btn" style="flex:1;" onclick="startOrResumeWorkout()">계속하기</button>
+              <button type="button" class="primary-btn slate" style="flex:1;" onclick="finishAndSaveWorkout()">종료 및 저장</button>
+            `}
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="header-row">
+            <h2 class="section-title" style="font-size:16px;">${activeType.label} 기록</h2>
+            <span class="pill pill-fit">${filteredRecords.length}건</span>
+          </div>
+
+          <div class="history-list">
+            ${filteredRecords.length > 0 ? filteredRecords.map(rec => {
+              const isRevealed = state.activeDeleteWorkoutId === rec.id;
+              return `
+                <div
+                  class="history-item ${selectedRecId === rec.id ? 'active-route' : ''} ${isRevealed ? 'delete-revealed' : ''}"
+                  onclick="event.stopPropagation();handleWorkoutRecordTap('${rec.id}');"
+                >
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">${rec.date} · ${escapeHtml(rec.typeLabel)}</div>
+                    <div class="section-sub" style="margin-top:3px;font-size:12px;">
+                      ${rec.distanceKm.toFixed(2)} km · ${formatHMS(rec.elapsedSeconds)} · ${rec.paceText} · ${rec.calories} kcal
+                    </div>
+                  </div>
+                  <div class="history-item-actions">
+                    <button
+                      type="button"
+                      class="icon-del-btn history-delete-reveal"
+                      onclick="event.stopPropagation();deleteWorkoutRecord('${rec.id}');"
+                    >삭제</button>
+                  </div>
+                </div>
+              `;
+            }).join('') : `
+              <div class="empty-state">${activeType.label} 기록이 없습니다.</div>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ==================== TAB 3: 체중 & BMI ==================== */
+    function selectModalAmPm(ampm) {
+      state.modalAmPm = ampm;
+      syncModalAmPmButtons();
+      const errEl = document.getElementById('metric-edit-error');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.style.display = 'none';
+      }
+    }
+
+    function syncModalAmPmButtons() {
+      const amBtn = document.getElementById('ampm-am-btn');
+      const pmBtn = document.getElementById('ampm-pm-btn');
+      if (!amBtn || !pmBtn) return;
+
+      amBtn.style.borderColor = state.modalAmPm === 'AM' ? 'var(--accent-navy)' : 'var(--border-calm)';
+      amBtn.style.background = state.modalAmPm === 'AM' ? 'var(--accent-navy)' : 'var(--bg-subtle)';
+      amBtn.style.color = state.modalAmPm === 'AM' ? '#ffffff' : 'var(--text-primary)';
+
+      pmBtn.style.borderColor = state.modalAmPm === 'PM' ? 'var(--weekend-blue)' : 'var(--border-calm)';
+      pmBtn.style.background = state.modalAmPm === 'PM' ? 'var(--weekend-blue)' : 'var(--bg-subtle)';
+      pmBtn.style.color = state.modalAmPm === 'PM' ? '#ffffff' : 'var(--text-primary)';
+    }
+
+    function openMetricModal(field) {
+      state.activeDeleteWeightId = null;
+      editingMetricField = field;
+      state.modalAmPm = '';
+      state.modalDate = '';
+
+      const titleEl = document.getElementById('metric-edit-title');
+      const subEl = document.getElementById('metric-edit-sub');
+      const dateGroup = document.getElementById('metric-date-group');
+      const dateInput = document.getElementById('metric-date-input');
+      const ampmGroup = document.getElementById('metric-ampm-group');
+      const inputEl = document.getElementById('metric-edit-input');
+      const unitEl = document.getElementById('metric-edit-unit');
+      const errEl = document.getElementById('metric-edit-error');
+
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.style.display = 'none';
+      }
+
+      inputEl.value = '';
+      inputEl.placeholder = '';
+      dateInput.value = '';
+
+      if (field === 'targetWeightKg') {
+        titleEl.textContent = '목표 체중';
+        subEl.textContent = '목표 체중 (kg)';
+        unitEl.textContent = 'kg';
+        dateGroup.style.display = 'none';
+        ampmGroup.style.display = 'none';
+      } else if (field === 'heightCm') {
+        titleEl.textContent = '키';
+        subEl.textContent = '키 (cm)';
+        unitEl.textContent = 'cm';
+        dateGroup.style.display = 'none';
+        ampmGroup.style.display = 'none';
+      } else {
+        titleEl.textContent = '현재 체중';
+        subEl.textContent = '날짜 및 오전 / 오후 선택 후 체중 (kg) 입력';
+        unitEl.textContent = 'kg';
+        dateGroup.style.display = 'flex';
+        ampmGroup.style.display = 'flex';
+        syncModalAmPmButtons();
+      }
+
+      document.getElementById('metric-edit-save-btn').onclick = () => {
+        const chosenDate = dateInput.value;
+        if (editingMetricField === 'weightKg' && !chosenDate) {
+          if (errEl) {
+            errEl.textContent = '날짜를 선택하세요.';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+        if (editingMetricField === 'weightKg' && !state.modalAmPm) {
+          if (errEl) {
+            errEl.textContent = '오전 또는 오후를 선택하세요.';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+
+        const val = parseFloat(inputEl.value);
+        if (Number.isNaN(val) || val <= 0) {
+          if (errEl) {
+            errEl.textContent = '올바른 수치를 입력하세요.';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+        const rounded = Number(val.toFixed(1));
+
+        if (editingMetricField === 'targetWeightKg' && rounded < 350) {
+          state.targetWeightKg = rounded;
+        } else if (editingMetricField === 'heightCm' && rounded <= 280) {
+          state.heightCm = rounded;
+        } else if (editingMetricField === 'weightKg' && rounded < 350) {
+          state.weightKg = rounded;
+          const now = new Date();
+          const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          state.weightHistory.unshift({
+            id: `wh-${Date.now()}`,
+            date: chosenDate,
+            time: timeStr,
+            ampm: state.modalAmPm,
+            weightKg: rounded
+          });
+          state.weightHistory.sort((a, b) => {
+            if (a.date !== b.date) return b.date.localeCompare(a.date);
+            return String(b.id).localeCompare(String(a.id));
+          });
+        }
+
+        state.modalAmPm = '';
+        state.modalDate = '';
+        saveState();
+        closeModal('metric-edit-modal');
+        render();
+      };
+
+      document.getElementById('metric-edit-modal').classList.add('open');
+      setTimeout(() => {
+        if (field === 'weightKg' && dateInput) dateInput.focus();
+        else inputEl.focus();
+      }, 40);
+    }
+
+    function setWeightReportPeriod(period) {
+      if (!['daily', 'weekly', 'monthly'].includes(period)) return;
+      state.weightReportPeriod = period;
+      state.activeDeleteWeightId = null;
+      saveState();
+      render();
+    }
+
+    function toggleWeightItemDelete(id) {
+      state.activeDeleteWeightId = state.activeDeleteWeightId === id ? null : id;
+      render();
+    }
+
+    function deleteWeightHistoryItem(id) {
+      state.weightHistory = state.weightHistory.filter(w => w.id !== id);
+      state.weightKg = state.weightHistory.length > 0 ? state.weightHistory[0].weightKg : null;
+      if (state.activeDeleteWeightId === id) {
+        state.activeDeleteWeightId = null;
+      }
+      saveState();
+      render();
+    }
+
+    function getWeekKey(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dayOfWeek = dt.getDay();
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(y, m - 1, d + diffToMonday);
+      const wy = monday.getFullYear();
+      const wm = String(monday.getMonth() + 1).padStart(2, '0');
+      const wd = String(monday.getDate()).padStart(2, '0');
+      return `${wy}-${wm}-${wd}`;
+    }
+
+    function buildWeightSeriesByPeriod(period) {
+      const chrono = [...state.weightHistory].sort((a, b) => a.date.localeCompare(b.date));
+      if (chrono.length === 0) return [];
+
+      if (period === 'daily') {
+        const grouped = new Map();
+        for (const item of chrono) {
+          const apLabel = item.ampm === 'AM' ? '오전' : item.ampm === 'PM' ? '오후' : '';
+          grouped.set(item.id, {
+            label: `${item.date.slice(5)} ${apLabel}`.trim(),
+            fullLabel: `${item.date} ${apLabel} ${item.time}`.trim(),
+            weightKg: item.weightKg
+          });
+        }
+        return Array.from(grouped.values());
+      }
+
+      if (period === 'weekly') {
+        const buckets = new Map();
+        for (const item of chrono) {
+          const wk = getWeekKey(item.date);
+          if (!buckets.has(wk)) buckets.set(wk, []);
+          buckets.get(wk).push(item.weightKg);
+        }
+        return Array.from(buckets.entries()).map(([wk, vals]) => {
+          const avg = Number((vals.reduce((acc, v) => acc + v, 0) / vals.length).toFixed(1));
+          return {
+            label: `${wk.slice(5)}주`,
+            fullLabel: `${wk} 주간 평균`,
+            weightKg: avg
+          };
+        });
+      }
+
+      const monthBuckets = new Map();
+      for (const item of chrono) {
+        const ym = item.date.slice(0, 7);
+        if (!monthBuckets.has(ym)) monthBuckets.set(ym, []);
+        monthBuckets.get(ym).push(item.weightKg);
+      }
+      return Array.from(monthBuckets.entries()).map(([ym, vals]) => {
+        const avg = Number((vals.reduce((acc, v) => acc + v, 0) / vals.length).toFixed(1));
+        const [, mm] = ym.split('-');
+        return {
+          label: `${Number(mm)}월`,
+          fullLabel: `${ym} 월간 평균`,
+          weightKg: avg
+        };
+      });
+    }
+
+    function renderWeightReportSection() {
+      const period = state.weightReportPeriod || 'daily';
+      const series = buildWeightSeriesByPeriod(period);
+      const periodLabels = {
+        daily: '일별',
+        weekly: '주별',
+        monthly: '월별'
+      };
+
+      const switcherHtml = `
+        <div class="report-period-bar" role="tablist" aria-label="체중 리포트 기간">
+          <button type="button" class="report-period-btn ${period === 'daily' ? 'active' : ''}" onclick="setWeightReportPeriod('daily')">일별</button>
+          <button type="button" class="report-period-btn ${period === 'weekly' ? 'active' : ''}" onclick="setWeightReportPeriod('weekly')">주별</button>
+          <button type="button" class="report-period-btn ${period === 'monthly' ? 'active' : ''}" onclick="setWeightReportPeriod('monthly')">월별</button>
+        </div>
+      `;
+
+      if (series.length === 0) {
+        return `
+          ${switcherHtml}
+          <div class="empty-state" style="margin-top:10px;">${periodLabels[period]} 리포트를 표시할 체중 기록이 없습니다.</div>
+        `;
+      }
+
+      const vals = series.map(p => p.weightKg);
+      const minRecorded = Math.min(...vals);
+      const maxRecorded = Math.max(...vals);
+      const delta = Number((vals[vals.length - 1] - vals[0]).toFixed(1));
+      const deltaStr = delta > 0 ? `+${delta.toFixed(1)} kg` : `${delta.toFixed(1)} kg`;
+
+      const summaryHtml = `
+        <div class="report-summary-strip">
+          <div class="report-mini-box">
+            <div class="report-mini-label">${periodLabels[period]} 최저</div>
+            <div class="report-mini-val">${minRecorded.toFixed(1)} kg</div>
+          </div>
+          <div class="report-mini-box">
+            <div class="report-mini-label">${periodLabels[period]} 최고</div>
+            <div class="report-mini-val">${maxRecorded.toFixed(1)} kg</div>
+          </div>
+          <div class="report-mini-box">
+            <div class="report-mini-label">${periodLabels[period]} 변화</div>
+            <div class="report-mini-val" style="color:${delta <= 0 ? 'var(--cat-work-text)' : 'var(--accent-navy)'};">${deltaStr}</div>
+          </div>
+        </div>
+      `;
+
+      if (series.length < 2) {
+        return `
+          ${switcherHtml}
+          ${summaryHtml}
+          <div class="chart-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">
+              <span>${escapeHtml(series[0].fullLabel)}</span>
+              <strong style="color:var(--accent-navy);font-size:14px;">${series[0].weightKg.toFixed(1)} kg</strong>
+            </div>
+          </div>
+        `;
+      }
+
+      const width = 400;
+      const height = 165;
+      const padL = 38, padR = 14, padT = 18, padB = 26;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      const minVal = Math.max(0, Math.floor((minRecorded - 0.8) * 2) / 2);
+      const maxVal = Math.max(minVal + 1.5, Math.ceil((maxRecorded + 0.8) * 2) / 2);
+      const span = maxVal - minVal;
+
+      const pts = series.map((d, idx) => {
+        const x = padL + (idx / (series.length - 1)) * plotW;
+        const y = padT + plotH - ((d.weightKg - minVal) / span) * plotH;
+        return { x, y, label: d.label, val: d.weightKg };
+      });
+
+      const polyPoints = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPoints = `${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${polyPoints} ${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
+      const ticks = [minVal, (minVal + maxVal) / 2, maxVal].map(v => {
+        const y = padT + plotH - ((v - minVal) / span) * plotH;
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="rgba(107,114,128,0.18)" stroke-dasharray="3 3" />
+          <text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#6b7280" font-size="10">${v.toFixed(1)}</text>
+        `;
+      }).join('');
+
+      return `
+        ${switcherHtml}
+        ${summaryHtml}
+        <div class="chart-wrap">
+          <svg class="report-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${periodLabels[period]} 체중 추이 그래프">
+            <defs>
+              <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e4079" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#1e4079" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            ${ticks}
+            <polygon fill="url(#weightAreaGrad)" points="${areaPoints}" />
+            <polyline fill="none" stroke="#1e4079" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />
+            ${pts.map((p, idx) => `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${idx === pts.length - 1 ? 5.5 : 4}" fill="${idx === pts.length - 1 ? '#e8685a' : '#1e4079'}" stroke="#ffffff" stroke-width="1.5" />
+              <text x="${p.x.toFixed(1)}" y="${height - 7}" text-anchor="middle" fill="#4b5563" font-size="10">${escapeHtml(p.label)}</text>
+            `).join('')}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderWeightTab() {
+      const hasTarget = typeof state.targetWeightKg === 'number';
+      const hasWeight = typeof state.weightKg === 'number';
+      const hasHeight = typeof state.heightCm === 'number';
+
+      let diffText = '';
+      if (hasTarget && hasWeight) {
+        const diff = Number((state.weightKg - state.targetWeightKg).toFixed(1));
+        if (diff === 0) diffText = '목표 체중 달성';
+        else if (diff > 0) diffText = `목표까지 ${diff.toFixed(1)} kg`;
+        else diffText = `목표 대비 -${Math.abs(diff).toFixed(1)} kg`;
+      }
+
+      let bmiVal = null;
+      let bmiLabel = '미계산';
+      let bmiBadge = 'pill-gray';
+      if (hasWeight && hasHeight && state.heightCm > 0) {
+        const hm = state.heightCm / 100;
+        bmiVal = (state.weightKg / (hm * hm)).toFixed(1);
+        const b = parseFloat(bmiVal);
+        if (b < 18.5) { bmiLabel = '저체중'; bmiBadge = 'pill-life'; }
+        else if (b < 23) { bmiLabel = '정상'; bmiBadge = 'pill-work'; }
+        else if (b < 25) { bmiLabel = '과체중'; bmiBadge = 'pill-fit'; }
+        else { bmiLabel = '관리 필요'; bmiBadge = 'pill-navy'; }
+      }
+
+      return `
+        <section class="card tappable-surface" onclick="openMetricModal('targetWeightKg')">
+          <div class="header-row">
+            <div>
+              <span class="pill pill-point">목표 체중</span>
+              <div class="goal-hero-row">
+                <span class="goal-big-num">${hasTarget ? `${state.targetWeightKg.toFixed(1)} kg` : '-'}</span>
+              </div>
+              ${diffText ? `<p class="section-sub" style="margin:0;color:var(--accent-point);font-weight:700;">${diffText}</p>` : ''}
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="header-row">
+            <h1 class="section-title">체중 및 BMI</h1>
+            <span class="pill ${bmiBadge}">${bmiLabel}</span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box highlight-navy tappable-surface" onclick="openMetricModal('weightKg')">
+              <div class="metric-label">현재 체중</div>
+              <div class="metric-val">${hasWeight ? `${state.weightKg.toFixed(1)} kg` : '-'}</div>
+            </div>
+            <div class="metric-box tappable-surface" onclick="openMetricModal('heightCm')">
+              <div class="metric-label">키</div>
+              <div class="metric-val">${hasHeight ? `${state.heightCm.toFixed(1)} cm` : '-'}</div>
+            </div>
+            <div class="metric-box highlight-life">
+              <div class="metric-label">BMI</div>
+              <div class="metric-val">${bmiVal !== null ? bmiVal : '-'}</div>
+            </div>
+          </div>
+
+          ${renderWeightReportSection()}
+        </section>
+
+        <section class="card">
+          <div class="header-row">
+            <h2 class="section-title" style="font-size:16px;">체중 기록</h2>
+            <span class="pill pill-navy">${state.weightHistory.length}건</span>
+          </div>
+
+          <div class="history-list">
+            ${state.weightHistory.length > 0 ? state.weightHistory.map(item => {
+              const isRevealed = state.activeDeleteWeightId === item.id;
+              const apLabel = item.ampm === 'AM' ? '오전' : item.ampm === 'PM' ? '오후' : '';
+              return `
+                <div
+                  class="history-item ${isRevealed ? 'delete-revealed' : ''}"
+                  onclick="event.stopPropagation();toggleWeightItemDelete('${item.id}');"
+                >
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">${item.weightKg.toFixed(1)} kg ${apLabel ? `<span class="pill ${item.ampm === 'AM' ? 'pill-life' : 'pill-navy'}" style="margin-left:6px;">${apLabel}</span>` : ''}</div>
+                    <div class="section-sub" style="margin-top:2px;font-size:12px;">${item.date} · ${item.time}</div>
+                  </div>
+                  <div class="history-item-actions">
+                    <button
+                      type="button"
+                      class="icon-del-btn history-delete-reveal"
+                      onclick="event.stopPropagation();deleteWeightHistoryItem('${item.id}');"
+                    >삭제</button>
+                  </div>
+                </div>
+              `;
+            }).join('') : `
+              <div class="empty-state">등록된 체중 기록이 없습니다.</div>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const container = document.getElementById('app-content');
+      if (!container) return;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      const activeNav = document.getElementById(`nav-${state.tab}`);
+      if (activeNav) activeNav.classList.add('active');
+
+      const prevSheet = container.querySelector('.sheet-card');
+      const prevScroll = prevSheet ? prevSheet.scrollTop : 0;
+
+      if (state.tab === 'workout') {
+        container.innerHTML = renderWorkoutTab();
+      } else if (state.tab === 'weight') {
+        container.innerHTML = renderWeightTab();
+      } else {
+        container.innerHTML = renderScheduleTab();
+      }
+
+      const nextSheet = container.querySelector('.sheet-card');
+      if (nextSheet && prevScroll) nextSheet.scrollTop = prevScroll;
+    }
+
+    ['reset-confirm-modal', 'metric-edit-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.tab === 'workout' && kakaoMap && kakaoMapReady) {
+        kakaoMap.relayout();
+      }
+    });
+
+    function isInsideKakaoMap(target) {
+      return Boolean(target && target.closest && target.closest('#kakao-map-wrap, #kakao-map'));
+    }
+
+    document.addEventListener('touchmove', (e) => {
+      if (isInsideKakaoMap(e.target)) return;
+      if (e.touches && e.touches.length > 1) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    let lastNonMapTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      if (isInsideKakaoMap(e.target)) return;
+      const now = Date.now();
+      if (now - lastNonMapTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastNonMapTouchEnd = now;
+    }, { passive: false });
+
+    document.addEventListener('click', (e) => {
+      if ((state.activeDeleteWeightId || state.activeDeleteWorkoutId) && !e.target.closest('.history-item')) {
+        state.activeDeleteWeightId = null;
+        state.activeDeleteWorkoutId = null;
+        render();
+      }
+    });
+
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((evtName) => {
+      document.addEventListener(evtName, (e) => {
+        if (isInsideKakaoMap(e.target)) return;
+        e.preventDefault();
+      }, { passive: false });
+    });
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    render();
+    if (state.tab === 'workout') {
+      setTimeout(() => initOrRelayoutKakaoMap(), 60);
+    }
+  </script>
+</body>
+</html>
